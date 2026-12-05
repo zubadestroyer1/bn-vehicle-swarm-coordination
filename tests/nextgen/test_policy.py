@@ -6,6 +6,7 @@ from dataclasses import replace
 import json
 import math
 from pathlib import Path
+from types import SimpleNamespace
 
 import numpy as np
 import pytest
@@ -451,6 +452,41 @@ def test_meu_zero_risk_under_empty_edges() -> None:
         if checked_with_parents >= 20:
             break
     assert checked_with_parents >= 10
+
+
+@pytest.mark.parametrize(
+    ("stock_risk", "faster_risk", "expected_accel"),
+    [
+        pytest.param(1e-8, 1e-8, 1.0, id="equal-negligible-risk"),
+        pytest.param(1e-8, 2e-8, 0.0, id="reject-higher-risk"),
+        pytest.param(2e-6, 2e-6, 0.0, id="retain-stock-at-higher-risk"),
+    ],
+)
+def test_risk_matched_meu_progress(
+    monkeypatch: pytest.MonkeyPatch, stock_risk: float, faster_risk: float, expected_accel: float
+) -> None:
+    # At 1.5 s these actions have normalized progress 0.20 and 0.31.
+    # The higher acceleration incurs 0.15 of stock tracking cost, or 0.075 when relaxed.
+    distances = np.zeros((16, 2))
+    distances[-1] = [3.0, 4.65]
+    state = SimpleNamespace(a_min=-2.0, a_max=2.0, a=0.0, v=2.0, v_max=10.0)
+    parent = SimpleNamespace(omega=1.0, edge_type=EDGE_TYPE_CONFLICT)
+    ctx = SimpleNamespace(state=state, parents=(parent,))
+    monkeypatch.setattr("nextgen.policy.meu.build_candidate_accelerations", lambda *args: np.array([0.0, 1.0]))
+    monkeypatch.setattr(
+        "nextgen.policy.meu._rollout_ego_candidates",
+        lambda *args: (distances, np.zeros_like(distances), np.zeros_like(distances)),
+    )
+    monkeypatch.setattr(
+        "nextgen.policy.meu._conflict_parent_risk", lambda *args: np.array([stock_risk, faster_risk])
+    )
+
+    stock = select_meu_action(ctx, None, 0.0, config=MEUConfig())
+    candidate = select_meu_action(ctx, None, 0.0, config=MEUConfig(risk_matched_progress=True))
+    assert stock.a_star == 0.0
+    assert candidate.a_star == expected_accel
+    assert candidate.p_coll_star <= stock.p_coll_star + 1e-12
+    assert candidate.progress_star >= stock.progress_star
 
 
 def test_pure_meu_calibrated_safety_mu_guidance_and_uniform_cpd_breaks_safety() -> None:

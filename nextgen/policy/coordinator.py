@@ -47,6 +47,7 @@ from nextgen.env.network import RoadNetwork
 from nextgen.env.pedestrians import PedestrianV2XState
 from nextgen.env.simulator import TrafficSimulator, VehicleV2VState
 from nextgen.policy.meu import MEUConfig, MEUResult, select_meu_action
+from nextgen.policy.occupied_crossing import OccupiedCrossings
 from nextgen.policy.weaving_policy import (
     DBNWeavingPolicy,
     PARENT_FEAT_DIM,
@@ -257,6 +258,7 @@ def _extract_graph_parent_messages(
             )
             msgs.append(
                 ParentBeliefMessage(
+                    junction_id=g.junction_id,
                     parent_id=g.node_ids[j_use],
                     edge_type=etype,
                     conflict_subtype=csub,
@@ -345,6 +347,16 @@ class EmergentDBNCoordinator:
         self.ablation_seed = int(ablation_seed)
         self.r_comm_m = float(r_comm_m)
         self.meu_config = meu_config if meu_config is not None else MEUConfig()
+        track_crossings = (
+            self.meu_config.check_occupied_crossing
+            or self.meu_config.check_arrival_overlap
+            or self.meu_config.preserve_stopping_room
+        )
+        self._occupied_crossings = (
+            OccupiedCrossings(cell_boundary=self.meu_config.cell_crossing_boundary, j_max_mps3=self.meu_config.j_max_mps3,
+                              yield_to_braking_entry=self.meu_config.yield_to_braking_entry)
+            if track_crossings else None
+        )
         self.deterministic = bool(deterministic)
         self.hold_crossing_priority = hold_crossing_priority
         self._prior_crossings: dict[str, set[tuple[str, str]]] = {}
@@ -359,6 +371,8 @@ class EmergentDBNCoordinator:
         self.upstream_mod_distances_m: list[float] = []
 
     def reset(self, network: RoadNetwork | None = None) -> None:
+        if self._occupied_crossings is not None:
+            self._occupied_crossings.reset()
         if network is not None:
             self._network = network
         self.dbn_cache.reset()
@@ -378,6 +392,8 @@ class EmergentDBNCoordinator:
         )
 
     def _clear_active_caches(self) -> None:
+        if self._occupied_crossings is not None:
+            self._occupied_crossings.reset()
         self._prior_crossings.clear()
         self.dbn_cache.prune(set())
         self._junction_caches.clear()
@@ -682,6 +698,14 @@ class EmergentDBNCoordinator:
         acc: _StepBeliefAccumulator,
     ) -> dict[str, VehicleDBNContext]:
         contexts: dict[str, VehicleDBNContext] = {}
+        crossing_yielders: dict[str, set[tuple[str, str]]] = {}
+        occupied_entries = (
+            self._occupied_crossings.entry_distances(
+                network, v2v_states, self.r_comm_m,
+                crossing_yielders=crossing_yielders if self.meu_config.clear_occupied_crossing else None,
+            )
+            if self._occupied_crossings is not None else {}
+        )
         for vid in sorted(v2v_states.keys()):
             if vid not in acc.b_A or vid not in acc.b_T or vid not in acc.p_yield:
                 msg = (
@@ -729,6 +753,8 @@ class EmergentDBNCoordinator:
                 parents=p_list,
                 parent_feats=pf_arr,
                 parent_omegas=po_arr,
+                occupied_crossing_distance_m=occupied_entries.get(vid, math.inf),
+                crossing_yielders=frozenset(crossing_yielders.get(vid, ())),
             )
         return contexts
 
@@ -891,7 +917,6 @@ class EmergentDBNCoordinator:
         cmds: dict[str, float] = {}
         pure_actions: dict[str, float] = {}
         meu_results: dict[str, MEUResult] = {}
-        step_mod: dict[str, float | None] = {}
         for idx, vid in enumerate(ordered_vids):
             ctx = ctx_list[idx]
             st = ctx.state
@@ -904,7 +929,34 @@ class EmergentDBNCoordinator:
             else:
                 a_final = max(float(st.a_min), min(float(st.a_max), a_pure))
             cmds[vid] = a_final
-            step_mod[vid] = self._update_upstream_anticipation(ctx, a_final)
+        forecast_crossings = self.meu_config.check_arrival_overlap or self.meu_config.preserve_stopping_room
+        if forecast_crossings and self._occupied_crossings is not None:
+            forecasts = {
+                vid: res.predicted_travel_m for vid, res in meu_results.items()
+                if res.predicted_travel_m is not None
+            }
+            if self.meu_config.preserve_stopping_room:
+                accelerating = {
+                    vid: res.accelerating_travel_m for vid, res in meu_results.items()
+                    if res.accelerating_travel_m is not None
+                }
+                limits = self._occupied_crossings.arrival_constraints(
+                    network, v2v_states, forecasts, timestamp, accelerating_forecasts=accelerating,
+                )
+            else:
+                limits = self._occupied_crossings.arrival_constraints(network, v2v_states, forecasts, timestamp)
+            for vid, constraints in limits.items():
+                res = select_meu_action(
+                    bundle.contexts[vid], network, pure_actions[vid], config=self.meu_config,
+                    arrival_constraints=constraints,
+                )
+                cmds[vid] = res.a_star
+                meu_results[vid] = res
+
+        step_mod = {
+            vid: self._update_upstream_anticipation(bundle.contexts[vid], cmds[vid])
+            for vid in ordered_vids
+        }
 
         if self.record_snapshots:
             self._record_step_snapshot(

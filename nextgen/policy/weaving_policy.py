@@ -94,6 +94,7 @@ class ParentBeliefMessage:
     follow_a_min_j: float
     follow_v_max_j: float
     feature_vec: np.ndarray    # float32 [PARENT_FEAT_DIM]
+    junction_id: str | None = None
 
 
 @dataclass(frozen=True)
@@ -111,6 +112,8 @@ class VehicleDBNContext:
     parents: tuple[ParentBeliefMessage, ...]
     parent_feats: np.ndarray                # float32 [K_p, PARENT_FEAT_DIM]
     parent_omegas: np.ndarray               # float32 [K_p]
+    occupied_crossing_distance_m: float = math.inf
+    crossing_yielders: frozenset[tuple[str, str]] = frozenset()
 
 
 def build_ego_feature_vector(

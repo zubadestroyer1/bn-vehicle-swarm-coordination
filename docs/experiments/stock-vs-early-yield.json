@@ -1,0 +1,1251 @@
+{
+  "initial_checkout": "e30980240072035b132ea724d3eee2b72ad5d866",
+  "current_controller_commit": "17cd559a693f76bb2b4f0f95e048ad58d965d82f",
+  "before_arm": "neural_dbn_meu",
+  "current_arm": "neural_dbn_meu_early_yield",
+  "checkpoint_sha256": {
+    "dbn_updater_v22.pt": "15e85acb0f341badd8b04ab4a15f5fb2121808bb1418b1f0b84132391f275257",
+    "dbn_updater_v22_meta.json": "a25f3fa5cdbae6ed5b3b1ec0ab0216143b9e46b6191738084e6e6fa9b88ceb79",
+    "weaving_policy_v22.pt": "f420d1329a5a01a4074ab6fd48a3f1128839418982c3f9eec5d044cfe6ad3ceb",
+    "weaving_policy_v22_meta.json": "b78fe3d9f20e0923de3fc6bad1ed1c42a2cd205cd97018abd2c7c219af59fad8"
+  },
+  "aggregation": "Pooled individual simulated trips (all scheduled vehicles, lower-bound accrued delay for vehicles unfinished at 420 s). Unique colliding pairs per episode. Feeder delay starts at external release. The combined row weights this particular mixture of episodes.",
+  "panels": {
+    "historical_grid": {
+      "stock": {
+        "trips": 1013,
+        "finished": 1013,
+        "mean_delay_s": 9.067297334620246,
+        "p95_delay_s": 24.074306568150835,
+        "colliding_pairs": 34
+      },
+      "current": {
+        "trips": 1013,
+        "finished": 1013,
+        "mean_delay_s": 7.5140244511069625,
+        "p95_delay_s": 20.80117343911117,
+        "colliding_pairs": 12
+      },
+      "pct_lower_mean_delay": 17.130494635735218,
+      "added_pairs": 11,
+      "removed_pairs": 33,
+      "improved_episodes": 8
+    },
+    "diagnosed_grid": {
+      "stock": {
+        "trips": 113,
+        "finished": 113,
+        "mean_delay_s": 14.695053639732606,
+        "p95_delay_s": 43.0790040977659,
+        "colliding_pairs": 13
+      },
+      "current": {
+        "trips": 113,
+        "finished": 113,
+        "mean_delay_s": 8.722700269253572,
+        "p95_delay_s": 26.139133782463784,
+        "colliding_pairs": 0
+      },
+      "pct_lower_mean_delay": 40.64192970572721,
+      "added_pairs": 0,
+      "removed_pairs": 13,
+      "improved_episodes": 1
+    },
+    "fresh_grid": {
+      "stock": {
+        "trips": 318,
+        "finished": 318,
+        "mean_delay_s": 5.9290576226465594,
+        "p95_delay_s": 14.33727691351633,
+        "colliding_pairs": 1
+      },
+      "current": {
+        "trips": 318,
+        "finished": 318,
+        "mean_delay_s": 4.231929980016266,
+        "p95_delay_s": 10.346901954121163,
+        "colliding_pairs": 0
+      },
+      "pct_lower_mean_delay": 28.623901986514078,
+      "added_pairs": 0,
+      "removed_pairs": 1,
+      "improved_episodes": 3
+    },
+    "berlin": {
+      "stock": {
+        "trips": 499,
+        "finished": 497,
+        "mean_delay_s": 8.163377499993848,
+        "p95_delay_s": 18.634364471415857,
+        "colliding_pairs": 9
+      },
+      "current": {
+        "trips": 499,
+        "finished": 497,
+        "mean_delay_s": 7.0533822040247225,
+        "p95_delay_s": 16.044012944692028,
+        "colliding_pairs": 13
+      },
+      "pct_lower_mean_delay": 13.597255498351778,
+      "added_pairs": 9,
+      "removed_pairs": 5,
+      "improved_episodes": 5,
+      "added_pair_classifications": {
+        "in_junction_merging": 8,
+        "inter_junction_short_stub_or_adjacent_approach": 1
+      },
+      "verified_against_original_checkout": [
+        "W0",
+        "W1",
+        "W2",
+        "W3",
+        "W4"
+      ]
+    },
+    "feeder": {
+      "stock": {
+        "trips": 440,
+        "finished": 440,
+        "mean_delay_s": 5.9751999236397255,
+        "p95_delay_s": 13.64801442871029,
+        "colliding_pairs": 0
+      },
+      "current": {
+        "trips": 440,
+        "finished": 440,
+        "mean_delay_s": 5.205973833556331,
+        "p95_delay_s": 11.972230113834053,
+        "colliding_pairs": 0
+      },
+      "pct_lower_mean_delay": 12.873646068980893,
+      "added_pairs": 0,
+      "removed_pairs": 0,
+      "improved_episodes": 6
+    }
+  },
+  "combined": {
+    "stock": {
+      "trips": 2383,
+      "finished": 2381,
+      "mean_delay_s": 8.155168663096983,
+      "p95_delay_s": 21.49033667543165,
+      "colliding_pairs": 57
+    },
+    "current": {
+      "trips": 2383,
+      "finished": 2381,
+      "mean_delay_s": 6.610739336808772,
+      "p95_delay_s": 17.91444295105902,
+      "colliding_pairs": 25
+    },
+    "pct_lower_mean_delay": 18.938042732051898,
+    "added_pairs": 20,
+    "removed_pairs": 52,
+    "improved_episodes": 23
+  },
+  "original_pure_actor_six_grid_episodes": {
+    "seeds": [
+      5012,
+      5014,
+      5019,
+      5021,
+      5025,
+      5026
+    ],
+    "pure_mean_delay_s": 12.63150809940653,
+    "pure_colliding_pairs": 5,
+    "pure_finished": 674,
+    "stock": {
+      "trips": 674,
+      "finished": 674,
+      "mean_delay_s": 8.391054365151117,
+      "p95_delay_s": 20.914444495808496,
+      "colliding_pairs": 12
+    },
+    "current": {
+      "trips": 674,
+      "finished": 674,
+      "mean_delay_s": 7.0654841573607445,
+      "p95_delay_s": 17.941335504746295,
+      "colliding_pairs": 5
+    },
+    "pct_lower_mean_delay": 15.797421278732237,
+    "added_pairs": 5,
+    "removed_pairs": 12,
+    "improved_episodes": 5
+  },
+  "episodes": {
+    "historical_grid": {
+      "5004": {
+        "stock": {
+          "trips": 119,
+          "finished": 119,
+          "mean_delay_s": 8.853881862082028,
+          "p95_delay_s": 21.910454030493195,
+          "colliding_pairs": 1
+        },
+        "current": {
+          "trips": 119,
+          "finished": 119,
+          "mean_delay_s": 7.366259971156469,
+          "p95_delay_s": 19.732247325495315,
+          "colliding_pairs": 0
+        },
+        "pct_lower_mean_delay": 16.80191710368878,
+        "added_pairs": 0,
+        "removed_pairs": 1,
+        "improved_episodes": 1,
+        "files": [
+          "outputs/boundary_transfer/short_block/5004-neural_dbn_meu.json",
+          "outputs/stock-now/historical-grid/5004-neural_dbn_meu_early_yield.json"
+        ],
+        "schedule_sha256": "399df8e8b69ff0e0fdcb35b5cb4ad278488a6f420cd55e4225bd263cf255d580",
+        "vehicle_specs_sha256": "473ae5da9d9ad8fe940f677a372eb2dfc519aebbf52a5b86d6c060d8fe6042ee",
+        "cohort_sha256": "d8ef41487baf4e80c222a9c0bdd814cb0263af08ad6ecdbbe108b1fdf2e6b485",
+        "added_pair_ids": [],
+        "removed_pair_ids": [
+          [
+            "veh_00060",
+            "veh_00101"
+          ]
+        ],
+        "stock_unfinished": [],
+        "current_unfinished": []
+      },
+      "5011": {
+        "stock": {
+          "trips": 121,
+          "finished": 121,
+          "mean_delay_s": 15.88868633338716,
+          "p95_delay_s": 42.821893153378646,
+          "colliding_pairs": 20
+        },
+        "current": {
+          "trips": 121,
+          "finished": 121,
+          "mean_delay_s": 12.470402927622539,
+          "p95_delay_s": 32.0828969366133,
+          "colliding_pairs": 7
+        },
+        "pct_lower_mean_delay": 21.51394604966004,
+        "added_pairs": 6,
+        "removed_pairs": 19,
+        "improved_episodes": 1,
+        "files": [
+          "outputs/boundary_transfer/short_block/5011-neural_dbn_meu.json",
+          "outputs/early_yield/targets/b/grid/episode.json"
+        ],
+        "schedule_sha256": "fa9bdc076f81da3bd019f0b0342654a713832e05409c1167891d22a233de09ca",
+        "vehicle_specs_sha256": "cd374c8af02466d6c7c01274a7b888de173a7e8bea16900af3cab62c7fd17807",
+        "cohort_sha256": "c9419322a58c9782b9acbace38bfad17ea96eb7d3dd6c2e60eff185c6c2c7722",
+        "added_pair_ids": [
+          [
+            "veh_00013",
+            "veh_00038"
+          ],
+          [
+            "veh_00049",
+            "veh_00064"
+          ],
+          [
+            "veh_00055",
+            "veh_00064"
+          ],
+          [
+            "veh_00064",
+            "veh_00075"
+          ],
+          [
+            "veh_00074",
+            "veh_00108"
+          ],
+          [
+            "veh_00082",
+            "veh_00088"
+          ]
+        ],
+        "removed_pair_ids": [
+          [
+            "veh_00013",
+            "veh_00061"
+          ],
+          [
+            "veh_00013",
+            "veh_00065"
+          ],
+          [
+            "veh_00034",
+            "veh_00062"
+          ],
+          [
+            "veh_00038",
+            "veh_00040"
+          ],
+          [
+            "veh_00038",
+            "veh_00098"
+          ],
+          [
+            "veh_00043",
+            "veh_00108"
+          ],
+          [
+            "veh_00047",
+            "veh_00049"
+          ],
+          [
+            "veh_00049",
+            "veh_00055"
+          ],
+          [
+            "veh_00053",
+            "veh_00081"
+          ],
+          [
+            "veh_00061",
+            "veh_00065"
+          ],
+          [
+            "veh_00062",
+            "veh_00064"
+          ],
+          [
+            "veh_00062",
+            "veh_00073"
+          ],
+          [
+            "veh_00064",
+            "veh_00073"
+          ],
+          [
+            "veh_00071",
+            "veh_00076"
+          ],
+          [
+            "veh_00082",
+            "veh_00100"
+          ],
+          [
+            "veh_00088",
+            "veh_00104"
+          ],
+          [
+            "veh_00110",
+            "veh_00114"
+          ],
+          [
+            "veh_00111",
+            "veh_00114"
+          ],
+          [
+            "veh_00111",
+            "veh_00119"
+          ]
+        ],
+        "stock_unfinished": [],
+        "current_unfinished": []
+      },
+      "5012": {
+        "stock": {
+          "trips": 102,
+          "finished": 102,
+          "mean_delay_s": 6.43546713875242,
+          "p95_delay_s": 15.981805841411497,
+          "colliding_pairs": 0
+        },
+        "current": {
+          "trips": 102,
+          "finished": 102,
+          "mean_delay_s": 5.518604420567773,
+          "p95_delay_s": 13.849300076512941,
+          "colliding_pairs": 2
+        },
+        "pct_lower_mean_delay": 14.247026648051374,
+        "added_pairs": 2,
+        "removed_pairs": 0,
+        "improved_episodes": 1,
+        "files": [
+          "outputs/boundary_transfer/short_block/5012-neural_dbn_meu.json",
+          "outputs/stock-now/historical-grid/5012-neural_dbn_meu_early_yield.json"
+        ],
+        "schedule_sha256": "248bece7c6c5befbf1b38edd2fde759dc234067ee444effa380dab6b982f4cd7",
+        "vehicle_specs_sha256": "142a5762b87eb408c7a7d1fa677b99cf9635b50c8c34c90d7f6c0fdfe269f960",
+        "cohort_sha256": "891b98d9bb55144cb1d1edd858ffaa99db774bc65d9d6ffa0d4981e486995a38",
+        "added_pair_ids": [
+          [
+            "veh_00009",
+            "veh_00020"
+          ],
+          [
+            "veh_00042",
+            "veh_00044"
+          ]
+        ],
+        "removed_pair_ids": [],
+        "stock_unfinished": [],
+        "current_unfinished": []
+      },
+      "5014": {
+        "stock": {
+          "trips": 109,
+          "finished": 109,
+          "mean_delay_s": 9.345505113654434,
+          "p95_delay_s": 20.77336867969133,
+          "colliding_pairs": 1
+        },
+        "current": {
+          "trips": 109,
+          "finished": 109,
+          "mean_delay_s": 7.704009734472462,
+          "p95_delay_s": 17.30887582363182,
+          "colliding_pairs": 1
+        },
+        "pct_lower_mean_delay": 17.56454422975633,
+        "added_pairs": 1,
+        "removed_pairs": 1,
+        "improved_episodes": 1,
+        "files": [
+          "outputs/boundary_transfer/short_block/5014-neural_dbn_meu.json",
+          "outputs/stock-now/historical-grid/5014-neural_dbn_meu_early_yield.json"
+        ],
+        "schedule_sha256": "6d084b685f6828e5249eb19737aca224795f38fb7e6c78a1406aec09296a5806",
+        "vehicle_specs_sha256": "dbe9178ffe8c1612fdb9953fb3aa4af5705244a03fa0a184bc9c1da39f00fff7",
+        "cohort_sha256": "43a67d1d1b3735eccdd7e3ed6ac719fb94fdac772aad70107f39b620e7cdeafa",
+        "added_pair_ids": [
+          [
+            "veh_00001",
+            "veh_00017"
+          ]
+        ],
+        "removed_pair_ids": [
+          [
+            "veh_00038",
+            "veh_00052"
+          ]
+        ],
+        "stock_unfinished": [],
+        "current_unfinished": []
+      },
+      "5019": {
+        "stock": {
+          "trips": 121,
+          "finished": 121,
+          "mean_delay_s": 7.450398515457518,
+          "p95_delay_s": 17.25188161376137,
+          "colliding_pairs": 2
+        },
+        "current": {
+          "trips": 121,
+          "finished": 121,
+          "mean_delay_s": 5.23313693278779,
+          "p95_delay_s": 12.383537377545586,
+          "colliding_pairs": 0
+        },
+        "pct_lower_mean_delay": 29.760308499867804,
+        "added_pairs": 0,
+        "removed_pairs": 2,
+        "improved_episodes": 1,
+        "files": [
+          "outputs/boundary_transfer/short_block/5019-neural_dbn_meu.json",
+          "outputs/stock-now/historical-grid/5019-neural_dbn_meu_early_yield.json"
+        ],
+        "schedule_sha256": "63de4f413b52b5aaf563a94d2bf1a3d9eeedbf83a6c2ff4bf3e3efd31ca48fc2",
+        "vehicle_specs_sha256": "563222599f0162e0881ffee01e2cf3e8ec0c1eadccd91fde0f16fa0e543086c3",
+        "cohort_sha256": "c2b4c01915ab77be417cc2b1b078de42128a2d7834a5086f34d355000d03f5ce",
+        "added_pair_ids": [],
+        "removed_pair_ids": [
+          [
+            "veh_00016",
+            "veh_00045"
+          ],
+          [
+            "veh_00062",
+            "veh_00090"
+          ]
+        ],
+        "stock_unfinished": [],
+        "current_unfinished": []
+      },
+      "5021": {
+        "stock": {
+          "trips": 125,
+          "finished": 125,
+          "mean_delay_s": 7.896570595880893,
+          "p95_delay_s": 18.822171854528467,
+          "colliding_pairs": 2
+        },
+        "current": {
+          "trips": 125,
+          "finished": 125,
+          "mean_delay_s": 8.529452865192841,
+          "p95_delay_s": 21.308176543916733,
+          "colliding_pairs": 2
+        },
+        "pct_lower_mean_delay": -8.014647138620902,
+        "added_pairs": 2,
+        "removed_pairs": 2,
+        "improved_episodes": 0,
+        "files": [
+          "outputs/boundary_transfer/short_block/5021-neural_dbn_meu.json",
+          "outputs/stock-now/historical-grid/5021-neural_dbn_meu_early_yield.json"
+        ],
+        "schedule_sha256": "a73818c8b7d465d02ce2f20db26ed395ac329697094b5581422590c71a4ea4ce",
+        "vehicle_specs_sha256": "83cf232470bdcd3bf9d4542540c21c21e319ad49999e8d16e5f1311e1ba646ec",
+        "cohort_sha256": "7409b6791be3556abd0707b576b6f4bf1f44d5cd95e577b90c4c0262c5d2f7fe",
+        "added_pair_ids": [
+          [
+            "veh_00040",
+            "veh_00044"
+          ],
+          [
+            "veh_00040",
+            "veh_00082"
+          ]
+        ],
+        "removed_pair_ids": [
+          [
+            "veh_00026",
+            "veh_00033"
+          ],
+          [
+            "veh_00066",
+            "veh_00075"
+          ]
+        ],
+        "stock_unfinished": [],
+        "current_unfinished": []
+      },
+      "5025": {
+        "stock": {
+          "trips": 103,
+          "finished": 103,
+          "mean_delay_s": 8.745381551212143,
+          "p95_delay_s": 24.457289385525385,
+          "colliding_pairs": 2
+        },
+        "current": {
+          "trips": 103,
+          "finished": 103,
+          "mean_delay_s": 7.2957469610701144,
+          "p95_delay_s": 21.414798311875504,
+          "colliding_pairs": 0
+        },
+        "pct_lower_mean_delay": 16.576001649020146,
+        "added_pairs": 0,
+        "removed_pairs": 2,
+        "improved_episodes": 1,
+        "files": [
+          "outputs/boundary_transfer/short_block/5025-neural_dbn_meu.json",
+          "outputs/stock-now/historical-grid/5025-neural_dbn_meu_early_yield.json"
+        ],
+        "schedule_sha256": "d94cec88d9ceb100500119568c65582255ff2f6e8040bab2cde22bfe4190d879",
+        "vehicle_specs_sha256": "d4cc35cfd70f8ac1f68c84d9f97190ff54774e2846bb68b187b0e9d22e0d23ac",
+        "cohort_sha256": "c3e207afb42bb72ee172590eb8bea7f6ee301efaec2a795566862dd49a17ee59",
+        "added_pair_ids": [],
+        "removed_pair_ids": [
+          [
+            "veh_00033",
+            "veh_00078"
+          ],
+          [
+            "veh_00049",
+            "veh_00083"
+          ]
+        ],
+        "stock_unfinished": [],
+        "current_unfinished": []
+      },
+      "5026": {
+        "stock": {
+          "trips": 114,
+          "finished": 114,
+          "mean_delay_s": 10.448676245091667,
+          "p95_delay_s": 23.488712209605684,
+          "colliding_pairs": 5
+        },
+        "current": {
+          "trips": 114,
+          "finished": 114,
+          "mean_delay_s": 7.970600842974386,
+          "p95_delay_s": 17.94133550474629,
+          "colliding_pairs": 0
+        },
+        "pct_lower_mean_delay": 23.716644520222097,
+        "added_pairs": 0,
+        "removed_pairs": 5,
+        "improved_episodes": 1,
+        "files": [
+          "outputs/boundary_transfer/short_block/5026-neural_dbn_meu.json",
+          "outputs/stock-now/historical-grid/5026-neural_dbn_meu_early_yield.json"
+        ],
+        "schedule_sha256": "4fffb708dcffe238727e0fd8bd0b30930744e5a6735b72cb908614d08f66fabf",
+        "vehicle_specs_sha256": "0651d8d7602c8813a4a7e67e6b4233e4d0a7419fa9b88cfe784e308099af41f3",
+        "cohort_sha256": "38f892d5771058dcd4e407552a74f26081d2f6a0bb5e01f238abca57b75359ad",
+        "added_pair_ids": [],
+        "removed_pair_ids": [
+          [
+            "veh_00007",
+            "veh_00019"
+          ],
+          [
+            "veh_00048",
+            "veh_00067"
+          ],
+          [
+            "veh_00062",
+            "veh_00090"
+          ],
+          [
+            "veh_00062",
+            "veh_00094"
+          ],
+          [
+            "veh_00062",
+            "veh_00102"
+          ]
+        ],
+        "stock_unfinished": [],
+        "current_unfinished": []
+      },
+      "5028": {
+        "stock": {
+          "trips": 99,
+          "finished": 99,
+          "mean_delay_s": 5.590490605362121,
+          "p95_delay_s": 18.093751072961787,
+          "colliding_pairs": 1
+        },
+        "current": {
+          "trips": 99,
+          "finished": 99,
+          "mean_delay_s": 4.6875429909117665,
+          "p95_delay_s": 11.227522597872731,
+          "colliding_pairs": 0
+        },
+        "pct_lower_mean_delay": 16.151491491360204,
+        "added_pairs": 0,
+        "removed_pairs": 1,
+        "improved_episodes": 1,
+        "files": [
+          "outputs/boundary_transfer/short_block/5028-neural_dbn_meu.json",
+          "outputs/stock-now/historical-grid/5028-neural_dbn_meu_early_yield.json"
+        ],
+        "schedule_sha256": "81fe900c3d7d97269ea2d59dbe2f91f54759ad74ef316a5bb74ba02f640bb196",
+        "vehicle_specs_sha256": "7b3eac6e1cd83c344a79a8df3d2fc97898e2ec5cb1479e934bf9f41a1e2db92e",
+        "cohort_sha256": "981e50919b0c60683cd3f88ef774f884669101fde82cf1eaefa9a6c2f3a1fb3a",
+        "added_pair_ids": [],
+        "removed_pair_ids": [
+          [
+            "veh_00038",
+            "veh_00041"
+          ]
+        ],
+        "stock_unfinished": [],
+        "current_unfinished": []
+      }
+    },
+    "diagnosed_grid": {
+      "5024": {
+        "stock": {
+          "trips": 113,
+          "finished": 113,
+          "mean_delay_s": 14.695053639732606,
+          "p95_delay_s": 43.0790040977659,
+          "colliding_pairs": 13
+        },
+        "current": {
+          "trips": 113,
+          "finished": 113,
+          "mean_delay_s": 8.722700269253572,
+          "p95_delay_s": 26.139133782463784,
+          "colliding_pairs": 0
+        },
+        "pct_lower_mean_delay": 40.64192970572721,
+        "added_pairs": 0,
+        "removed_pairs": 13,
+        "improved_episodes": 1,
+        "files": [
+          "outputs/stock-now/grid/5024-stock.json",
+          "outputs/early_yield/5024/B.json"
+        ],
+        "schedule_sha256": "b30dcb96ed4327789ea1384b56b33f56fde2d5b07f248b18fc13f4fa949cab93",
+        "vehicle_specs_sha256": "df5469d255f5c4d8a2f13ec9fa3727d9d78d3729b5a7798979f9ee3319ebe906",
+        "cohort_sha256": "ac3a5117218469b15fb9e11c4bea9e6917069497be2bac5e0bebedd1ff76ddca",
+        "added_pair_ids": [],
+        "removed_pair_ids": [
+          [
+            "veh_00024",
+            "veh_00034"
+          ],
+          [
+            "veh_00037",
+            "veh_00083"
+          ],
+          [
+            "veh_00037",
+            "veh_00085"
+          ],
+          [
+            "veh_00043",
+            "veh_00087"
+          ],
+          [
+            "veh_00044",
+            "veh_00059"
+          ],
+          [
+            "veh_00044",
+            "veh_00064"
+          ],
+          [
+            "veh_00054",
+            "veh_00069"
+          ],
+          [
+            "veh_00054",
+            "veh_00080"
+          ],
+          [
+            "veh_00056",
+            "veh_00073"
+          ],
+          [
+            "veh_00059",
+            "veh_00087"
+          ],
+          [
+            "veh_00063",
+            "veh_00066"
+          ],
+          [
+            "veh_00080",
+            "veh_00091"
+          ],
+          [
+            "veh_00099",
+            "veh_00111"
+          ]
+        ],
+        "stock_unfinished": [],
+        "current_unfinished": []
+      }
+    },
+    "fresh_grid": {
+      "5002": {
+        "stock": {
+          "trips": 101,
+          "finished": 101,
+          "mean_delay_s": 5.024050127974403,
+          "p95_delay_s": 11.18661444550711,
+          "colliding_pairs": 1
+        },
+        "current": {
+          "trips": 101,
+          "finished": 101,
+          "mean_delay_s": 3.2709704853131747,
+          "p95_delay_s": 8.78418862408136,
+          "colliding_pairs": 0
+        },
+        "pct_lower_mean_delay": 34.89375300815391,
+        "added_pairs": 0,
+        "removed_pairs": 1,
+        "improved_episodes": 1,
+        "files": [
+          "outputs/stock-now/grid/5002-stock.json",
+          "outputs/early_yield/fresh/candidate-b/5002-neural_dbn_meu_early_yield.json"
+        ],
+        "schedule_sha256": "1e651800a2e6a61424bf6777a0d754f225cdf751257d83f0e5724f25fb801a4a",
+        "vehicle_specs_sha256": "0233da43764bc817cca5ae1d42f6c3c5fbdbf3b1e4c5adf846bb2675ed90a4b1",
+        "cohort_sha256": "821774a7bb920d2011f826739262409aac732964ef29aea2c7fdb1b55b3454b1",
+        "added_pair_ids": [],
+        "removed_pair_ids": [
+          [
+            "veh_00020",
+            "veh_00063"
+          ]
+        ],
+        "stock_unfinished": [],
+        "current_unfinished": []
+      },
+      "5006": {
+        "stock": {
+          "trips": 98,
+          "finished": 98,
+          "mean_delay_s": 6.332501951808118,
+          "p95_delay_s": 16.35670234626749,
+          "colliding_pairs": 0
+        },
+        "current": {
+          "trips": 98,
+          "finished": 98,
+          "mean_delay_s": 4.545912095905946,
+          "p95_delay_s": 11.24350675525872,
+          "colliding_pairs": 0
+        },
+        "pct_lower_mean_delay": 28.213017058637423,
+        "added_pairs": 0,
+        "removed_pairs": 0,
+        "improved_episodes": 1,
+        "files": [
+          "outputs/stock-now/grid/5006-stock.json",
+          "outputs/early_yield/fresh/candidate-b/5006-neural_dbn_meu_early_yield.json"
+        ],
+        "schedule_sha256": "d967d74e5cbeaf48bdbd457ef1b43a76fd5736987d1d3e5121b6d3a30857d0f3",
+        "vehicle_specs_sha256": "88b7594b4731adaa9b9be2f3933661117cf50381a76c7041bb261783dab1a213",
+        "cohort_sha256": "0effe2e96a9ff4dbb8a971c8b1a7c4c8fbb39b4f603c0bb2415f495fcbca638a",
+        "added_pair_ids": [],
+        "removed_pair_ids": [],
+        "stock_unfinished": [],
+        "current_unfinished": []
+      },
+      "5015": {
+        "stock": {
+          "trips": 119,
+          "finished": 119,
+          "mean_delay_s": 6.364924956294081,
+          "p95_delay_s": 14.431601032422574,
+          "colliding_pairs": 0
+        },
+        "current": {
+          "trips": 119,
+          "finished": 119,
+          "mean_delay_s": 4.788960749829911,
+          "p95_delay_s": 11.15414877962513,
+          "colliding_pairs": 0
+        },
+        "pct_lower_mean_delay": 24.76013805796322,
+        "added_pairs": 0,
+        "removed_pairs": 0,
+        "improved_episodes": 1,
+        "files": [
+          "outputs/stock-now/grid/5015-stock.json",
+          "outputs/early_yield/fresh/candidate-b/5015-neural_dbn_meu_early_yield.json"
+        ],
+        "schedule_sha256": "70c000b63243840e5905daa885366dd0527bab4d1bb8965aa67bd759f1ebf2af",
+        "vehicle_specs_sha256": "3103f841bd3351085b62a02df70e57a2b32e2178282df5cf937c1b03ba056ae1",
+        "cohort_sha256": "3b52041a29abf835288aae5dab3ef33d4783cbd47130c06caae7c0a4de18fe06",
+        "added_pair_ids": [],
+        "removed_pair_ids": [],
+        "stock_unfinished": [],
+        "current_unfinished": []
+      }
+    },
+    "berlin": {
+      "W0": {
+        "stock": {
+          "trips": 101,
+          "finished": 101,
+          "mean_delay_s": 7.472777234443245,
+          "p95_delay_s": 18.709233076332254,
+          "colliding_pairs": 3
+        },
+        "current": {
+          "trips": 101,
+          "finished": 101,
+          "mean_delay_s": 6.293528746147343,
+          "p95_delay_s": 14.726854776746961,
+          "colliding_pairs": 3
+        },
+        "pct_lower_mean_delay": 15.780592024884054,
+        "added_pairs": 1,
+        "removed_pairs": 1,
+        "improved_episodes": 1,
+        "files": [
+          "outputs/boundary_transfer/berlin/neural_dbn_meu-W0.json",
+          "outputs/stock-now/berlin/neural_dbn_meu_early_yield-W0.json"
+        ],
+        "schedule_sha256": "505f73ef119585942bae605460fabc01ed4aef5b1304d04586041fd418763743",
+        "vehicle_specs_sha256": "585e487beed296c008bd989bf52a09967c01e5f030f02e1efc738f74f22db2b1",
+        "cohort_sha256": "bd577d715d176eecaa894f7e7ce6327761287dabe27e7f6a410f2b4beef109e7",
+        "added_pair_ids": [
+          [
+            "berlin_doerpfeldstr_w0_0027",
+            "berlin_doerpfeldstr_w0_0051"
+          ]
+        ],
+        "removed_pair_ids": [
+          [
+            "berlin_doerpfeldstr_w0_0060",
+            "berlin_doerpfeldstr_w0_0067"
+          ]
+        ],
+        "stock_unfinished": [],
+        "current_unfinished": []
+      },
+      "W1": {
+        "stock": {
+          "trips": 103,
+          "finished": 102,
+          "mean_delay_s": 9.341770636995237,
+          "p95_delay_s": 18.26649286953177,
+          "colliding_pairs": 1
+        },
+        "current": {
+          "trips": 103,
+          "finished": 102,
+          "mean_delay_s": 8.189227433809338,
+          "p95_delay_s": 16.919543111364955,
+          "colliding_pairs": 1
+        },
+        "pct_lower_mean_delay": 12.337524094432418,
+        "added_pairs": 1,
+        "removed_pairs": 1,
+        "improved_episodes": 1,
+        "files": [
+          "outputs/boundary_transfer/berlin/neural_dbn_meu-W1.json",
+          "outputs/stock-now/berlin/neural_dbn_meu_early_yield-W1.json"
+        ],
+        "schedule_sha256": "d5a22a094d8a52937ebe2ace73fa449f3056b8b25f1011b2e5336390feb8399e",
+        "vehicle_specs_sha256": "377f16c08b4c91ee5bb008f0e65fbae3f627b3b39b182f0ff6ec1ef0a8b31045",
+        "cohort_sha256": "9f362dd177c3acbebfe3b6791263a88fef6f64095fb572b55e6589d8d4e4e8b1",
+        "added_pair_ids": [
+          [
+            "berlin_doerpfeldstr_w1_0077",
+            "berlin_doerpfeldstr_w1_0089"
+          ]
+        ],
+        "removed_pair_ids": [
+          [
+            "berlin_doerpfeldstr_w1_0005",
+            "berlin_doerpfeldstr_w1_0025"
+          ]
+        ],
+        "stock_unfinished": [
+          "berlin_doerpfeldstr_w1_0094"
+        ],
+        "current_unfinished": [
+          "berlin_doerpfeldstr_w1_0094"
+        ]
+      },
+      "W2": {
+        "stock": {
+          "trips": 101,
+          "finished": 101,
+          "mean_delay_s": 8.306873579303254,
+          "p95_delay_s": 18.372767331482933,
+          "colliding_pairs": 3
+        },
+        "current": {
+          "trips": 101,
+          "finished": 101,
+          "mean_delay_s": 7.2074831414931175,
+          "p95_delay_s": 13.979371303618336,
+          "colliding_pairs": 4
+        },
+        "pct_lower_mean_delay": 13.234707706992078,
+        "added_pairs": 4,
+        "removed_pairs": 3,
+        "improved_episodes": 1,
+        "files": [
+          "outputs/boundary_transfer/berlin/neural_dbn_meu-W2.json",
+          "outputs/early_yield/targets/b/berlin/episode.json"
+        ],
+        "schedule_sha256": "09c773c5aac5a58a82e71823c2a2348a0924ea412e1d5a3ad64c9e90c7bcea31",
+        "vehicle_specs_sha256": "69fdee626ab93340a161ccf61aab0d193c353a6681e9ccc0a84cf95f8b081037",
+        "cohort_sha256": "e8bdef9324080ecf822162af89b3b2fb23479efb62a1d2a19b67c2ee7812b2b0",
+        "added_pair_ids": [
+          [
+            "berlin_doerpfeldstr_w2_0011",
+            "berlin_doerpfeldstr_w2_0036"
+          ],
+          [
+            "berlin_doerpfeldstr_w2_0057",
+            "berlin_doerpfeldstr_w2_0068"
+          ],
+          [
+            "berlin_doerpfeldstr_w2_0057",
+            "berlin_doerpfeldstr_w2_0069"
+          ],
+          [
+            "berlin_doerpfeldstr_w2_0070",
+            "berlin_doerpfeldstr_w2_0079"
+          ]
+        ],
+        "removed_pair_ids": [
+          [
+            "berlin_doerpfeldstr_w2_0019",
+            "berlin_doerpfeldstr_w2_0023"
+          ],
+          [
+            "berlin_doerpfeldstr_w2_0027",
+            "berlin_doerpfeldstr_w2_0045"
+          ],
+          [
+            "berlin_doerpfeldstr_w2_0051",
+            "berlin_doerpfeldstr_w2_0071"
+          ]
+        ],
+        "stock_unfinished": [],
+        "current_unfinished": []
+      },
+      "W3": {
+        "stock": {
+          "trips": 93,
+          "finished": 92,
+          "mean_delay_s": 7.289345205940821,
+          "p95_delay_s": 17.029768452283367,
+          "colliding_pairs": 1
+        },
+        "current": {
+          "trips": 93,
+          "finished": 92,
+          "mean_delay_s": 6.306669784035969,
+          "p95_delay_s": 15.272166338286416,
+          "colliding_pairs": 3
+        },
+        "pct_lower_mean_delay": 13.480983464796958,
+        "added_pairs": 2,
+        "removed_pairs": 0,
+        "improved_episodes": 1,
+        "files": [
+          "outputs/boundary_transfer/berlin/neural_dbn_meu-W3.json",
+          "outputs/stock-now/berlin/neural_dbn_meu_early_yield-W3.json"
+        ],
+        "schedule_sha256": "990d9b2aa83fa9c0218c3e2c4981bb8b4f1af94f6b0d900846b2b07ad76edfef",
+        "vehicle_specs_sha256": "53f6c21e9a2f3f4c5190e13c64b81d1f4bb58abae8ccc789c6abe11b6440518a",
+        "cohort_sha256": "867aa45a3eee6cf58fbf9fc32f614ebefacfcb640e35b60e5655b291ba1ea611",
+        "added_pair_ids": [
+          [
+            "berlin_doerpfeldstr_w3_0015",
+            "berlin_doerpfeldstr_w3_0069"
+          ],
+          [
+            "berlin_doerpfeldstr_w3_0024",
+            "berlin_doerpfeldstr_w3_0069"
+          ]
+        ],
+        "removed_pair_ids": [],
+        "stock_unfinished": [
+          "berlin_doerpfeldstr_w3_0089"
+        ],
+        "current_unfinished": [
+          "berlin_doerpfeldstr_w3_0089"
+        ]
+      },
+      "W4": {
+        "stock": {
+          "trips": 101,
+          "finished": 101,
+          "mean_delay_s": 8.313556045005232,
+          "p95_delay_s": 19.545788844065015,
+          "colliding_pairs": 1
+        },
+        "current": {
+          "trips": 101,
+          "finished": 101,
+          "mean_delay_s": 7.188364391672698,
+          "p95_delay_s": 17.632254140413124,
+          "colliding_pairs": 2
+        },
+        "pct_lower_mean_delay": 13.534420736942609,
+        "added_pairs": 1,
+        "removed_pairs": 0,
+        "improved_episodes": 1,
+        "files": [
+          "outputs/boundary_transfer/berlin/neural_dbn_meu-W4.json",
+          "outputs/stock-now/berlin/neural_dbn_meu_early_yield-W4.json"
+        ],
+        "schedule_sha256": "b827274acb42ee06937ae6eefe568a68e9985105128d9603a05faae00a4e6b9b",
+        "vehicle_specs_sha256": "d8c98f7b4245769dfa7277a53981f11c59233655120e1bf72e81b66e3a6e217a",
+        "cohort_sha256": "59b2c966102e451eb4bff0e441a20a541a13a7feb232d6cf6bfbdd79c4856842",
+        "added_pair_ids": [
+          [
+            "berlin_doerpfeldstr_w4_0048",
+            "berlin_doerpfeldstr_w4_0070"
+          ]
+        ],
+        "removed_pair_ids": [],
+        "stock_unfinished": [],
+        "current_unfinished": []
+      }
+    },
+    "feeder": {
+      "passenger-5053": {
+        "stock": {
+          "trips": 77,
+          "finished": 77,
+          "mean_delay_s": 5.4775154903928245,
+          "p95_delay_s": 11.578300413688492,
+          "colliding_pairs": 0
+        },
+        "current": {
+          "trips": 77,
+          "finished": 77,
+          "mean_delay_s": 4.657428960093715,
+          "p95_delay_s": 10.541189336128031,
+          "colliding_pairs": 0
+        },
+        "pct_lower_mean_delay": 14.971870581424795,
+        "added_pairs": 0,
+        "removed_pairs": 0,
+        "improved_episodes": 1,
+        "files": [
+          "outputs/crossing_boundary/fresh/passenger-5053-neural_dbn_meu.json",
+          "outputs/stock-now/feeder/passenger-5053-neural_dbn_meu_early_yield.json"
+        ],
+        "schedule_sha256": "a92203014b3296fb1fd020580519297ff816bff52784cd0f65e361ccb90808e6",
+        "vehicle_specs_sha256": "0faa10b8a87875ca44122d0eb2f5b57e0873e5f515a465fca704bf527a11670e",
+        "cohort_sha256": "420e90b16dd6b8420b91d318a8b823e432825578f328d829678a9ba1d325d5f4",
+        "added_pair_ids": [],
+        "removed_pair_ids": [],
+        "stock_unfinished": [],
+        "current_unfinished": []
+      },
+      "mixed-5053": {
+        "stock": {
+          "trips": 77,
+          "finished": 77,
+          "mean_delay_s": 6.016484499597014,
+          "p95_delay_s": 12.600366840615644,
+          "colliding_pairs": 0
+        },
+        "current": {
+          "trips": 77,
+          "finished": 77,
+          "mean_delay_s": 5.1133151543955275,
+          "p95_delay_s": 11.180040888285486,
+          "colliding_pairs": 0
+        },
+        "pct_lower_mean_delay": 15.011579357712645,
+        "added_pairs": 0,
+        "removed_pairs": 0,
+        "improved_episodes": 1,
+        "files": [
+          "outputs/crossing_boundary/fresh/mixed-5053-neural_dbn_meu.json",
+          "outputs/stock-now/feeder/mixed-5053-neural_dbn_meu_early_yield.json"
+        ],
+        "schedule_sha256": "8d58a582801725dc1a3fcb3c65ce43573434bf8261497b70e63d5b3e6ca9a287",
+        "vehicle_specs_sha256": "57be1a407ebc3e613ccd4102185ab4a74dedf7460f063c48f83fc9f8e3914738",
+        "cohort_sha256": "c5acbcbb3b33ffa96f93d207264e30de00ad03aefdb549ff964f87e34366be25",
+        "added_pair_ids": [],
+        "removed_pair_ids": [],
+        "stock_unfinished": [],
+        "current_unfinished": []
+      },
+      "passenger-5062": {
+        "stock": {
+          "trips": 64,
+          "finished": 64,
+          "mean_delay_s": 4.398420935124232,
+          "p95_delay_s": 9.950146012216237,
+          "colliding_pairs": 0
+        },
+        "current": {
+          "trips": 64,
+          "finished": 64,
+          "mean_delay_s": 3.895059386288372,
+          "p95_delay_s": 8.52348621521618,
+          "colliding_pairs": 0
+        },
+        "pct_lower_mean_delay": 11.444142256058154,
+        "added_pairs": 0,
+        "removed_pairs": 0,
+        "improved_episodes": 1,
+        "files": [
+          "outputs/crossing_boundary/fresh/passenger-5062-neural_dbn_meu.json",
+          "outputs/stock-now/feeder/passenger-5062-neural_dbn_meu_early_yield.json"
+        ],
+        "schedule_sha256": "1efdcfcc54345d01eb1ba6d30ea359a9b62ed75e61e73b8afde70ecd0cea339d",
+        "vehicle_specs_sha256": "b39a2ad942c9a8f10529902be092abc89fb6b3c5c8432734eae01a2538519626",
+        "cohort_sha256": "78e6c3799f0219f0b125b5d2670fe9a07253699126041c4ff1590760cffddc76",
+        "added_pair_ids": [],
+        "removed_pair_ids": [],
+        "stock_unfinished": [],
+        "current_unfinished": []
+      },
+      "mixed-5062": {
+        "stock": {
+          "trips": 64,
+          "finished": 64,
+          "mean_delay_s": 5.161977228093646,
+          "p95_delay_s": 10.527839101471702,
+          "colliding_pairs": 0
+        },
+        "current": {
+          "trips": 64,
+          "finished": 64,
+          "mean_delay_s": 4.4334414046714405,
+          "p95_delay_s": 9.718506122025097,
+          "colliding_pairs": 0
+        },
+        "pct_lower_mean_delay": 14.11350324168823,
+        "added_pairs": 0,
+        "removed_pairs": 0,
+        "improved_episodes": 1,
+        "files": [
+          "outputs/crossing_boundary/fresh/mixed-5062-neural_dbn_meu.json",
+          "outputs/stock-now/feeder/mixed-5062-neural_dbn_meu_early_yield.json"
+        ],
+        "schedule_sha256": "e9d03ae5813862e7cdd50c4c77af6f880c5795ffd673092e0afc97a65ee1f832",
+        "vehicle_specs_sha256": "9c69006cea661b149ca66508563bf0b3c2f2d61267e87485a832fc534b4449f6",
+        "cohort_sha256": "06382de07eed5ed622cc89f1f7a194620899922f2aa79e3fef0eeeada640401d",
+        "added_pair_ids": [],
+        "removed_pair_ids": [],
+        "stock_unfinished": [],
+        "current_unfinished": []
+      },
+      "passenger-5067": {
+        "stock": {
+          "trips": 79,
+          "finished": 79,
+          "mean_delay_s": 6.742389330292178,
+          "p95_delay_s": 13.727175449613418,
+          "colliding_pairs": 0
+        },
+        "current": {
+          "trips": 79,
+          "finished": 79,
+          "mean_delay_s": 6.02722021438286,
+          "p95_delay_s": 13.366688696223763,
+          "colliding_pairs": 0
+        },
+        "pct_lower_mean_delay": 10.60705754110356,
+        "added_pairs": 0,
+        "removed_pairs": 0,
+        "improved_episodes": 1,
+        "files": [
+          "outputs/crossing_boundary/fresh/passenger-5067-neural_dbn_meu.json",
+          "outputs/stock-now/feeder/passenger-5067-neural_dbn_meu_early_yield.json"
+        ],
+        "schedule_sha256": "fe7e9b215645cbc5e0d77be8f0ccb82196cd77be14381e685701e4e9d87f19c5",
+        "vehicle_specs_sha256": "a4dc941412f4c8c2d86fa89bf6d59a55855681aceee1bc6b42463d8a70153147",
+        "cohort_sha256": "0989e8723c174c37d7ff9e05749c0aac99726e31734d06dd921b6346c3be4453",
+        "added_pair_ids": [],
+        "removed_pair_ids": [],
+        "stock_unfinished": [],
+        "current_unfinished": []
+      },
+      "mixed-5067": {
+        "stock": {
+          "trips": 79,
+          "finished": 79,
+          "mean_delay_s": 7.589059843458674,
+          "p95_delay_s": 18.747166906735842,
+          "colliding_pairs": 0
+        },
+        "current": {
+          "trips": 79,
+          "finished": 79,
+          "mean_delay_s": 6.6975537011574655,
+          "p95_delay_s": 16.75316338595237,
+          "colliding_pairs": 0
+        },
+        "pct_lower_mean_delay": 11.747254082725867,
+        "added_pairs": 0,
+        "removed_pairs": 0,
+        "improved_episodes": 1,
+        "files": [
+          "outputs/crossing_boundary/fresh/mixed-5067-neural_dbn_meu.json",
+          "outputs/stock-now/feeder/mixed-5067-neural_dbn_meu_early_yield.json"
+        ],
+        "schedule_sha256": "6d3c139c791de9021fea4b308bf30bacc2d91d0f90b3b1a08cd3e9b22f234def",
+        "vehicle_specs_sha256": "f75516a229c1a0c230b2641f66aefaa181670942a7407f5330df3793f30a9f2a",
+        "cohort_sha256": "d976e404fa423663a05149e6e7628bc028a835f3f7d222f13a3d34984a64e5e8",
+        "added_pair_ids": [],
+        "removed_pair_ids": [],
+        "stock_unfinished": [],
+        "current_unfinished": []
+      }
+    }
+  }
+}

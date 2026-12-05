@@ -11,12 +11,14 @@ independence, and picks:
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from collections.abc import Sequence
+from dataclasses import dataclass, field
 import math
 
 import numpy as np
 
 from nextgen.dbn.graph import (
+    CONFLICT_SUBTYPE_CROSSING,
     CONFLICT_SUBTYPE_MERGING,
     EDGE_TYPE_CONFLICT,
     EDGE_TYPE_FOLLOW,
@@ -38,6 +40,8 @@ _BIN_WIDTH: np.ndarray = _BIN_HI - _BIN_LO
 # Fine 0.10 s steps over 0..3.0 s for near-term braking/following, coarser 0.20 s out to 8.0 s.
 _ROLLOUT_DT: np.ndarray = np.concatenate([np.full(30, 0.10), np.full(25, 0.20)])
 _ROLLOUT_T: np.ndarray = np.concatenate([[0.0], np.cumsum(_ROLLOUT_DT)])
+# Use the existing fine portion of the MEU rollout for crossing forecasts.
+CROSSING_FORECAST_TIMES_S = _ROLLOUT_T[:31]
 _IDX_PROGRESS_1P5S, _IDX_FOLLOW_CHK, _IDX_FOLLOW_END = 15, 2, 15
 
 
@@ -51,6 +55,19 @@ class MEUConfig:
     j_max_mps3: float = 4.0
     mu_lat: float = 0.65
     follow_mode_accels: tuple[float, float, float, float] = (1.0, 0.0, -2.2, -5.5)
+    risk_matched_progress: bool = False
+    check_occupied_crossing: bool = False
+    check_arrival_overlap: bool = False
+    preserve_stopping_room: bool = False
+    cell_crossing_boundary: bool = False
+    clear_occupied_crossing: bool = False
+    yield_to_braking_entry: bool = False
+
+    def __post_init__(self) -> None:
+        if self.clear_occupied_crossing and not self.check_occupied_crossing:
+            raise ValueError("Clearing an occupied crossing requires the approaching car's occupied-entry check.")
+        if self.yield_to_braking_entry and not (self.clear_occupied_crossing and self.check_arrival_overlap):
+            raise ValueError("Early yielding requires occupied clearance and arrival forecasts.")
 
 
 @dataclass(frozen=True)
@@ -62,6 +79,8 @@ class MEUResult:
     p_coll_mu: float
     progress_star: float
     utility_star: float
+    predicted_travel_m: np.ndarray | None = field(default=None, repr=False, compare=False)
+    accelerating_travel_m: np.ndarray | None = field(default=None, repr=False, compare=False)
 
 
 def _movement_static_vcap_profile(
@@ -335,6 +354,7 @@ def select_meu_action(
     mu_theta: float,
     *,
     config: MEUConfig | None = None,
+    arrival_constraints: Sequence[tuple[float, float | None]] = (),
 ) -> MEUResult:
     """Maximize expected utility strictly over DBN posteriors `(b(T_j), b(A_j), omega)`."""
     cfg = config if config is not None else MEUConfig()
@@ -349,6 +369,11 @@ def select_meu_action(
     for parent in ctx.parents:
         if parent.omega <= 1e-9:
             continue
+        if (cfg.clear_occupied_crossing and parent.edge_type == EDGE_TYPE_CONFLICT
+                and parent.conflict_subtype == CONFLICT_SUBTYPE_CROSSING
+                and (parent.junction_id, parent.parent_id) in ctx.crossing_yielders):
+            # The other car is held outside this occupied interval by its own stopping constraint.
+            continue
         if parent.edge_type in (EDGE_TYPE_CONFLICT, EDGE_TYPE_PEDESTRIAN):
             p_edge = _conflict_parent_risk(parent, s_grid, v_grid, st.v, a_min)
         elif parent.edge_type == EDGE_TYPE_FOLLOW:
@@ -362,13 +387,53 @@ def select_meu_action(
     p_coll = np.clip(1.0 - np.exp(log_surv), 0.0, 1.0)
     progress_u = s_grid[_IDX_PROGRESS_1P5S] / (float(_ROLLOUT_T[_IDX_PROGRESS_1P5S]) * v_max)
     effort_u = float(cfg.effort_weight) * ((a_cands / a_scale) ** 2)
+    actor_deviation = ((a_cands - mu_c) / a_scale) ** 2
     utility = (
         progress_u
         - float(cfg.lambda_coll) * p_coll
-        - float(cfg.gamma_dev) * (((a_cands - mu_c) / a_scale) ** 2)
+        - float(cfg.gamma_dev) * actor_deviation
         - effort_u
     )
     best_idx = int(np.argmax(utility))
+    if cfg.risk_matched_progress and p_coll[best_idx] <= 1e-6:
+        # Keep the stock choice available while rewarding progress more heavily.
+        admissible = (
+            (p_coll <= p_coll[best_idx] + 1e-12)
+            & (progress_u >= progress_u[best_idx])
+            & (a_cands >= a_cands[best_idx])
+        )
+        relaxed_utility = (
+            progress_u - float(cfg.lambda_coll) * p_coll - effort_u
+            - 0.5 * float(cfg.gamma_dev) * actor_deviation
+        )
+        utility = relaxed_utility
+        best_idx = int(np.argmax(np.where(admissible, utility, -np.inf)))
+    occupied = cfg.check_occupied_crossing and math.isfinite(ctx.occupied_crossing_distance_m)
+    if occupied or arrival_constraints:
+        feasible = np.ones(len(a_cands), dtype=bool)
+        if occupied:
+            # Leave room to stop after the next 0.10 s control step.
+            stop_s = s_grid[1] + jerk_stopping_distance(v_grid[1], a_grid[1], a_min, cfg.j_max_mps3)
+            feasible &= stop_s < ctx.occupied_crossing_distance_m
+        for entry_m, clear_s in arrival_constraints:
+            if clear_s is None:
+                # Keep the option to stop if the priority vehicle accelerates.
+                # Allow one tick for replanning near the braking boundary.
+                stop_s = s_grid[1] + jerk_stopping_distance(
+                    v_grid[1], a_grid[1], a_min, cfg.j_max_mps3, dt_ctrl=float(_ROLLOUT_DT[0]),
+                )
+                feasible &= stop_s < entry_m
+                continue
+            # Monotone route travel stays outside the zone through clear_s
+            # precisely when it has not reached entry_m at that instant.
+            i = int(np.searchsorted(CROSSING_FORECAST_TIMES_S, clear_s, side="left"))
+            i = max(1, min(i, len(CROSSING_FORECAST_TIMES_S) - 1))
+            fraction = np.clip((clear_s - _ROLLOUT_T[i - 1]) / _ROLLOUT_DT[i - 1], 0.0, 1.0)
+            travel_at_clear = s_grid[i - 1] + fraction * (s_grid[i] - s_grid[i - 1])
+            feasible &= travel_at_clear < entry_m
+        if not feasible[best_idx]:
+            lower = np.flatnonzero(feasible[:best_idx])
+            best_idx = int(lower[-1]) if lower.size else 0
     mu_idx = int(np.argmin(np.abs(a_cands - mu_c)))
     return MEUResult(
         a_star=float(a_cands[best_idx]),
@@ -376,6 +441,13 @@ def select_meu_action(
         p_coll_mu=float(p_coll[mu_idx]),
         progress_star=float(progress_u[best_idx] - effort_u[best_idx]),
         utility_star=float(utility[best_idx]),
+        predicted_travel_m=(
+            s_grid[:len(CROSSING_FORECAST_TIMES_S), best_idx].copy()
+            if cfg.check_arrival_overlap or cfg.preserve_stopping_room else None
+        ),
+        accelerating_travel_m=(
+            s_grid[:len(CROSSING_FORECAST_TIMES_S), -1].copy() if cfg.preserve_stopping_room else None
+        ),
     )
 
 

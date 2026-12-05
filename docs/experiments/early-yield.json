@@ -1,0 +1,694 @@
+{
+  "reference_arm": "neural_dbn_meu_occupied_clearance",
+  "selected_arm": "neural_dbn_meu_early_yield",
+  "code_revisions": {
+    "previous": "29f86931191078c0e97d53bb8c799358c55407db",
+    "broad_candidate_A": "cfe281553f6bc24091dbb84ee41e0a44f43376fa",
+    "selected_candidate_B": "17cd559a693f76bb2b4f0f95e048ad58d965d82f"
+  },
+  "checkpoint_sha256": {
+    "dbn_updater_v22.pt": "15e85acb0f341badd8b04ab4a15f5fb2121808bb1418b1f0b84132391f275257",
+    "dbn_updater_v22_meta.json": "a25f3fa5cdbae6ed5b3b1ec0ab0216143b9e46b6191738084e6e6fa9b88ceb79",
+    "weaving_policy_v22.pt": "f420d1329a5a01a4074ab6fd48a3f1128839418982c3f9eec5d044cfe6ad3ceb",
+    "weaving_policy_v22_meta.json": "b78fe3d9f20e0923de3fc6bad1ed1c42a2cd205cd97018abd2c7c219af59fad8"
+  },
+  "protocol": {
+    "tuning": "5024 crossing trace and paired interventions. Berlin W2 and 5011 served as known regression cases.",
+    "confirmation": "Three previously unused short-block cohorts were reserved; the candidate was frozen before their outcomes were opened.",
+    "short_block": "Unsignalized 3-by-3 grid with the first east-west block shortened to 40 m, 90 s arrivals at 1.2 vehicles/s, 420 s cutoff.",
+    "berlin": "Berlin Doerpfeldstrasse W2 simulated replay of the fixed municipal demand sample, 420 s cutoff.",
+    "control_step_s": 0.1,
+    "physics_step_s": 0.02,
+    "metrics": "Mean and 95th percentile include all released trips. Delay is excess time over route free-flow time, floored at zero. Unfinished trips use the simulator's cutoff lower bound. Pooled fresh statistics weight every vehicle once. Contacts count distinct pairs per episode.",
+    "contact_format": "Each contact row shows [first time in seconds, simulated contact classification] for each controller."
+  },
+  "diagnostics_5024": {
+    "causes": {
+      "66/73": {
+        "first_old_contact_s": 97.28,
+        "junction": "J_1_1",
+        "type": "crossing",
+        "96.1s": {
+          "66_speed_m_s": 1.47076,
+          "66_realized_accel": 2.8,
+          "66_command": 2.8,
+          "66_entry_distance_m": 3.4899,
+          "66_stop_distance_m": 3.295,
+          "66_lane_front": "veh_00047",
+          "73_lane_front": "veh_00073",
+          "66_nominal_window_s": [
+            1.138,
+            2.197
+          ],
+          "73_nominal_window_s": [
+            0.736,
+            3.0
+          ]
+        },
+        "96.2s": {
+          "66_entry_distance_m": 3.329,
+          "66_stop_distance_m": 3.81
+        },
+        "96.9s": {
+          "66_entry_distance_m": 1.417,
+          "66_stop_distance_m": 7.847,
+          "66_command": -5.5,
+          "73_already_inside": true
+        }
+      },
+      "76/86": {
+        "first_old_contact_s": 104.22,
+        "junction": "J_1_1",
+        "type": "same_outgoing_lane_merge",
+        "directed_DBN_yielder": [
+          [
+            102,
+            86
+          ],
+          [
+            102.2,
+            76
+          ],
+          [
+            103,
+            86
+          ],
+          [
+            103.2,
+            76
+          ],
+          [
+            103.5,
+            86
+          ]
+        ],
+        "last_eligible_stop_before_conservative_shared_zone_s": {
+          "76": 103.1,
+          "86": 102.6
+        },
+        "104.2s_commands": {
+          "76": 2.8,
+          "86": 1.4
+        }
+      },
+      "66/107": {
+        "first_old_contact_s": 111.9,
+        "junction": "J_0_1",
+        "type": "same_outgoing_lane_merge",
+        "last_eligible_stop_before_conservative_shared_zone_s": {
+          "66": 110.3,
+          "107": 111.5
+        },
+        "111.8s": {
+          "107_entry_distance_m": 0.03,
+          "107_stop_distance_m": 0.12,
+          "107_command": -1.013387,
+          "66_speed_m_s": 7.51,
+          "66_command": 2.8
+        }
+      },
+      "only66_intervention": {
+        "scope": "Only 66 command was externally overridden at 96.0 s until 73 cleared at 100.3 s. All other decisions remained under V3 closed-loop control.",
+        "stopped_m_before_entry": 0.88457,
+        "76_changes_at_s": 96.5,
+        "86_changes_at_s": 97.0,
+        "causal_limit": "The single intervention removes both downstream contacts on this specific replay. Changed commands before the original impact establish a traffic-coordination change. No unique mediator was established."
+      }
+    },
+    "variants": {
+      "original": {
+        "n_total": 113,
+        "n_completed": 113,
+        "mean_delay_all_s": 8.641369,
+        "p95_delay_all_s": 24.544016,
+        "collision_pairs": 3,
+        "sim_time_s": 145.2,
+        "teleport_count": 0
+      },
+      "only66": {
+        "n_total": 113,
+        "n_completed": 113,
+        "mean_delay_all_s": 8.686328,
+        "p95_delay_all_s": 25.641353,
+        "collision_pairs": 0,
+        "sim_time_s": 145.2,
+        "teleport_count": 0
+      },
+      "A": {
+        "n_total": 113,
+        "n_completed": 113,
+        "mean_delay_all_s": 9.436109,
+        "p95_delay_all_s": 30.9223,
+        "collision_pairs": 2,
+        "sim_time_s": 149.0,
+        "teleport_count": 0
+      },
+      "pair-A": {
+        "n_total": 113,
+        "n_completed": 113,
+        "mean_delay_all_s": 8.641369,
+        "p95_delay_all_s": 24.544016,
+        "collision_pairs": 3,
+        "sim_time_s": 145.2,
+        "teleport_count": 0
+      },
+      "B": {
+        "n_total": 113,
+        "n_completed": 113,
+        "mean_delay_all_s": 8.7227,
+        "p95_delay_all_s": 26.139134,
+        "collision_pairs": 0,
+        "sim_time_s": 145.2,
+        "teleport_count": 0
+      },
+      "pair-B": {
+        "n_total": 113,
+        "n_completed": 113,
+        "mean_delay_all_s": 8.7227,
+        "p95_delay_all_s": 26.139134,
+        "collision_pairs": 0,
+        "sim_time_s": 145.2,
+        "teleport_count": 0
+      }
+    },
+    "variant_definitions": {
+      "original": "Previously selected occupied-clearance arm.",
+      "only66": "Diagnostic maximum braking for car 66 until car 73 cleared, starting at 96.0 s.",
+      "A": "General braking-entry priority for a lane leader. This could replace an existing yield.",
+      "pair-A": "Only the 73-to-66 intervention under A was enabled at J_1_1.",
+      "B": "General follower stopping-room rule. The existing lane-leader yields still apply.",
+      "pair-B": "Only the 73-to-66 intervention under B was enabled at J_1_1."
+    },
+    "broad_candidate_contacts": [
+      {
+        "pair": [
+          "veh_00076",
+          "veh_00092"
+        ],
+        "first_t_s": 105.8,
+        "category": "in_junction_diverging",
+        "junction": "J_1_1",
+        "x": 130.86495875348572,
+        "y": 218.3611264816417,
+        "min_d": -0.13470082179472342,
+        "count": 86,
+        "last_t_s": 107.48
+      },
+      {
+        "pair": [
+          "veh_00092",
+          "veh_00102"
+        ],
+        "first_t_s": 118.38,
+        "category": "in_junction_merging",
+        "junction": "J_1_1",
+        "x": 136.60930747926335,
+        "y": 215.94562843563747,
+        "min_d": -0.3744538393042802,
+        "count": 24,
+        "last_t_s": 118.82
+      }
+    ],
+    "previous_vs_selected": {
+      "cohort_sha256": "ac3a5117218469b15fb9e11c4bea9e6917069497be2bac5e0bebedd1ff76ddca",
+      "previous": {
+        "n_total": 113,
+        "n_completed": 113,
+        "mean_delay_all_s": 8.641369,
+        "p95_delay_all_s": 24.544016,
+        "collision_pairs": 3,
+        "sim_time_s": 145.2,
+        "teleport_count": 0
+      },
+      "selected": {
+        "n_total": 113,
+        "n_completed": 113,
+        "mean_delay_all_s": 8.7227,
+        "p95_delay_all_s": 26.139134,
+        "collision_pairs": 0,
+        "sim_time_s": 145.2,
+        "teleport_count": 0
+      },
+      "changed_trip_delays": 24,
+      "added_colliding_pairs": [],
+      "removed_colliding_pairs": [
+        [
+          "veh_00066",
+          "veh_00073"
+        ],
+        [
+          "veh_00066",
+          "veh_00107"
+        ],
+        [
+          "veh_00076",
+          "veh_00086"
+        ]
+      ],
+      "contacts": [
+        {
+          "pair": [
+            "veh_00066",
+            "veh_00073"
+          ],
+          "previous": [
+            97.28,
+            "in_junction_crossing"
+          ],
+          "selected": null
+        },
+        {
+          "pair": [
+            "veh_00066",
+            "veh_00107"
+          ],
+          "previous": [
+            111.9,
+            "in_junction_merging"
+          ],
+          "selected": null
+        },
+        {
+          "pair": [
+            "veh_00076",
+            "veh_00086"
+          ],
+          "previous": [
+            104.22,
+            "in_junction_merging"
+          ],
+          "selected": null
+        }
+      ]
+    },
+    "demand_hashes": {
+      "schedule_sha256": "b30dcb96ed4327789ea1384b56b33f56fde2d5b07f248b18fc13f4fa949cab93",
+      "spec_sha256": "df5469d255f5c4d8a2f13ec9fa3727d9d78d3729b5a7798979f9ee3319ebe906"
+    },
+    "closest_sampled_hulls": {
+      "66/73": [
+        98.06,
+        0.07555488859063075
+      ],
+      "76/86": [
+        106.94,
+        3.883216674379304
+      ]
+    },
+    "closest_sampled_hulls_units": [
+      "seconds",
+      "meters"
+    ],
+    "closest_sampled_hulls_scope": "50 Hz rectangle separation for nearby watched pairs. 66/107 did not simultaneously satisfy the 20 m x/y proximity filter under B.",
+    "first_yield_constraint_s": 95.3,
+    "first_command_change": {
+      "time_s": 96.1,
+      "car": 66,
+      "old_mps2": 2.8,
+      "new_mps2": 2.396841216087341
+    },
+    "first_negative_command_s": 96.8,
+    "stopped_s": 98.06,
+    "released_s": 101.3,
+    "original_queue_finish_times_s": {
+      "28": 93.45147053676595,
+      "31": 97.74130426237339,
+      "37": 92.2496810814706
+    },
+    "pair_B_identical_trip_delays": true,
+    "pair_A_identical_to_previous": true
+  },
+  "regressions": {
+    "Berlin_W2": {
+      "cohort_sha256": "e8bdef9324080ecf822162af89b3b2fb23479efb62a1d2a19b67c2ee7812b2b0",
+      "previous": {
+        "n_total": 101,
+        "n_completed": 101,
+        "mean_delay_all_s": 7.207483,
+        "p95_delay_all_s": 13.979371,
+        "collision_pairs": 4,
+        "sim_time_s": 362.1,
+        "teleport_count": 0
+      },
+      "selected": {
+        "n_total": 101,
+        "n_completed": 101,
+        "mean_delay_all_s": 7.207483,
+        "p95_delay_all_s": 13.979371,
+        "collision_pairs": 4,
+        "sim_time_s": 362.1,
+        "teleport_count": 0
+      },
+      "changed_trip_delays": 0,
+      "added_colliding_pairs": [],
+      "removed_colliding_pairs": [],
+      "contacts": [
+        {
+          "pair": [
+            "berlin_doerpfeldstr_w2_0011",
+            "berlin_doerpfeldstr_w2_0036"
+          ],
+          "previous": [
+            72.16,
+            "in_junction_merging"
+          ],
+          "selected": [
+            72.16,
+            "in_junction_merging"
+          ]
+        },
+        {
+          "pair": [
+            "berlin_doerpfeldstr_w2_0057",
+            "berlin_doerpfeldstr_w2_0068"
+          ],
+          "previous": [
+            158.12,
+            "in_junction_merging"
+          ],
+          "selected": [
+            158.12,
+            "in_junction_merging"
+          ]
+        },
+        {
+          "pair": [
+            "berlin_doerpfeldstr_w2_0057",
+            "berlin_doerpfeldstr_w2_0069"
+          ],
+          "previous": [
+            159.76,
+            "in_junction_merging"
+          ],
+          "selected": [
+            159.76,
+            "in_junction_merging"
+          ]
+        },
+        {
+          "pair": [
+            "berlin_doerpfeldstr_w2_0070",
+            "berlin_doerpfeldstr_w2_0079"
+          ],
+          "previous": [
+            178.0,
+            "in_junction_merging"
+          ],
+          "selected": [
+            178.0,
+            "in_junction_merging"
+          ]
+        }
+      ],
+      "matched_decision_ticks": {
+        "ticks_compared": 3621,
+        "changed_ticks": 0
+      },
+      "broad_candidate": {
+        "n_total": 101,
+        "n_completed": 101,
+        "mean_delay_all_s": 7.188543,
+        "p95_delay_all_s": 13.861234,
+        "collision_pairs": 4,
+        "sim_time_s": 361.9,
+        "teleport_count": 0
+      },
+      "input_hashes": {
+        "full_specs_sha256": "69fdee626ab93340a161ccf61aab0d193c353a6681e9ccc0a84cf95f8b081037",
+        "route_release_sha256": "09c773c5aac5a58a82e71823c2a2348a0924ea412e1d5a3ad64c9e90c7bcea31",
+        "raw_source_sha256": {
+          "net.net.xml.gz": "493cd39b79dceb620b9c33fa4a4f252957b8b223b4d18adf9698a29692298634",
+          "edge_data_cars.xml": "95d01735807aa96a9983da44be3807fa15d80d4a5a5596d5b6e18735c14a6ae9",
+          "turn_ratio.xml": "384923ec3bee9e0c6706234de625b9e0e1c4e84c364caca813a30f14bf25ddff",
+          "samplertrips.rou.xml": "f041c7ef941cfc7f1b6e4d9be80fedcb04fc15e7abd1ced2b6d88685aaaeb700",
+          "scenario.sumocfg": "fbabf24d71dc032c74d4205aa6627733163d2ca71de5c6647a027e876050be0f"
+        },
+        "manifest_sha256": "0741a206795205af6de2c273aa1e25b2671b69884e478e8bb6e0321ee62f4783",
+        "source_ids_sha256": "f62a14a80cd0b1f3ea5298f9981f9d871fc618a18f5b6772e89a9062611ddbd0"
+      },
+      "closest_19_23_m_and_time_s": {
+        "previous": [
+          0.016616649212739937,
+          71.80499999999999
+        ],
+        "selected": [
+          0.016616649212739937,
+          71.80499999999999
+        ]
+      }
+    },
+    "short_block_5011": {
+      "cohort_sha256": "c9419322a58c9782b9acbace38bfad17ea96eb7d3dd6c2e60eff185c6c2c7722",
+      "previous": {
+        "n_total": 121,
+        "n_completed": 121,
+        "mean_delay_all_s": 12.470403,
+        "p95_delay_all_s": 32.082897,
+        "collision_pairs": 7,
+        "sim_time_s": 155.3,
+        "teleport_count": 0
+      },
+      "selected": {
+        "n_total": 121,
+        "n_completed": 121,
+        "mean_delay_all_s": 12.470403,
+        "p95_delay_all_s": 32.082897,
+        "collision_pairs": 7,
+        "sim_time_s": 155.3,
+        "teleport_count": 0
+      },
+      "changed_trip_delays": 0,
+      "added_colliding_pairs": [],
+      "removed_colliding_pairs": [],
+      "contacts": [
+        {
+          "pair": [
+            "veh_00013",
+            "veh_00038"
+          ],
+          "previous": [
+            93.32,
+            "in_junction_diverging"
+          ],
+          "selected": [
+            93.32,
+            "in_junction_diverging"
+          ]
+        },
+        {
+          "pair": [
+            "veh_00036",
+            "veh_00040"
+          ],
+          "previous": [
+            42.72,
+            "in_junction_merging"
+          ],
+          "selected": [
+            42.72,
+            "in_junction_merging"
+          ]
+        },
+        {
+          "pair": [
+            "veh_00049",
+            "veh_00064"
+          ],
+          "previous": [
+            60.72,
+            "in_junction_merging"
+          ],
+          "selected": [
+            60.72,
+            "in_junction_merging"
+          ]
+        },
+        {
+          "pair": [
+            "veh_00055",
+            "veh_00064"
+          ],
+          "previous": [
+            61.8,
+            "in_junction_merging"
+          ],
+          "selected": [
+            61.8,
+            "in_junction_merging"
+          ]
+        },
+        {
+          "pair": [
+            "veh_00064",
+            "veh_00075"
+          ],
+          "previous": [
+            65.74,
+            "in_junction_merging"
+          ],
+          "selected": [
+            65.74,
+            "in_junction_merging"
+          ]
+        },
+        {
+          "pair": [
+            "veh_00074",
+            "veh_00108"
+          ],
+          "previous": [
+            99.68,
+            "in_junction_merging"
+          ],
+          "selected": [
+            99.68,
+            "in_junction_merging"
+          ]
+        },
+        {
+          "pair": [
+            "veh_00082",
+            "veh_00088"
+          ],
+          "previous": [
+            83.02,
+            "in_junction_merging"
+          ],
+          "selected": [
+            83.02,
+            "in_junction_merging"
+          ]
+        }
+      ],
+      "matched_decision_ticks": {
+        "ticks_compared": 1553,
+        "changed_ticks": 0
+      },
+      "broad_candidate": {
+        "n_total": 121,
+        "n_completed": 121,
+        "mean_delay_all_s": 15.690708,
+        "p95_delay_all_s": 48.605771,
+        "collision_pairs": 9,
+        "sim_time_s": 176.3,
+        "teleport_count": 0
+      },
+      "input_hashes": {
+        "schedule_sha256": "fa9bdc076f81da3bd019f0b0342654a713832e05409c1167891d22a233de09ca",
+        "spec_sha256": "cd374c8af02466d6c7c01274a7b888de173a7e8bea16900af3cab62c7fd17807"
+      }
+    }
+  },
+  "fresh_seeds": {
+    "5002": {
+      "cohort_sha256": "821774a7bb920d2011f826739262409aac732964ef29aea2c7fdb1b55b3454b1",
+      "previous": {
+        "n_total": 101,
+        "n_completed": 101,
+        "mean_delay_all_s": 3.27097,
+        "p95_delay_all_s": 8.784189,
+        "collision_pairs": 0,
+        "sim_time_s": 144.2,
+        "teleport_count": 0
+      },
+      "selected": {
+        "n_total": 101,
+        "n_completed": 101,
+        "mean_delay_all_s": 3.27097,
+        "p95_delay_all_s": 8.784189,
+        "collision_pairs": 0,
+        "sim_time_s": 144.2,
+        "teleport_count": 0
+      },
+      "changed_trip_delays": 0,
+      "added_colliding_pairs": [],
+      "removed_colliding_pairs": [],
+      "contacts": [],
+      "input_hashes": {
+        "schedule_sha256": "1e651800a2e6a61424bf6777a0d754f225cdf751257d83f0e5724f25fb801a4a",
+        "spec_sha256": "0233da43764bc817cca5ae1d42f6c3c5fbdbf3b1e4c5adf846bb2675ed90a4b1"
+      }
+    },
+    "5006": {
+      "cohort_sha256": "0effe2e96a9ff4dbb8a971c8b1a7c4c8fbb39b4f603c0bb2415f495fcbca638a",
+      "previous": {
+        "n_total": 98,
+        "n_completed": 98,
+        "mean_delay_all_s": 4.545912,
+        "p95_delay_all_s": 11.243507,
+        "collision_pairs": 0,
+        "sim_time_s": 135.1,
+        "teleport_count": 0
+      },
+      "selected": {
+        "n_total": 98,
+        "n_completed": 98,
+        "mean_delay_all_s": 4.545912,
+        "p95_delay_all_s": 11.243507,
+        "collision_pairs": 0,
+        "sim_time_s": 135.1,
+        "teleport_count": 0
+      },
+      "changed_trip_delays": 0,
+      "added_colliding_pairs": [],
+      "removed_colliding_pairs": [],
+      "contacts": [],
+      "input_hashes": {
+        "schedule_sha256": "d967d74e5cbeaf48bdbd457ef1b43a76fd5736987d1d3e5121b6d3a30857d0f3",
+        "spec_sha256": "88b7594b4731adaa9b9be2f3933661117cf50381a76c7041bb261783dab1a213"
+      }
+    },
+    "5015": {
+      "cohort_sha256": "3b52041a29abf835288aae5dab3ef33d4783cbd47130c06caae7c0a4de18fe06",
+      "previous": {
+        "n_total": 119,
+        "n_completed": 119,
+        "mean_delay_all_s": 4.788961,
+        "p95_delay_all_s": 11.154149,
+        "collision_pairs": 0,
+        "sim_time_s": 150.0,
+        "teleport_count": 0
+      },
+      "selected": {
+        "n_total": 119,
+        "n_completed": 119,
+        "mean_delay_all_s": 4.788961,
+        "p95_delay_all_s": 11.154149,
+        "collision_pairs": 0,
+        "sim_time_s": 150.0,
+        "teleport_count": 0
+      },
+      "changed_trip_delays": 0,
+      "added_colliding_pairs": [],
+      "removed_colliding_pairs": [],
+      "contacts": [],
+      "input_hashes": {
+        "schedule_sha256": "70c000b63243840e5905daa885366dd0527bab4d1bb8965aa67bd759f1ebf2af",
+        "spec_sha256": "3103f841bd3351085b62a02df70e57a2b32e2178282df5cf937c1b03ba056ae1"
+      }
+    }
+  },
+  "fresh_pooled": {
+    "previous": {
+      "n_total": 318,
+      "completed": 318,
+      "mean_all_s": 4.231929980016266,
+      "p95_all_s": 10.346901954121163,
+      "equal_weight_mean_s": 4.201947666666666,
+      "pairs": 0,
+      "contact_samples": 0
+    },
+    "candidate": {
+      "n_total": 318,
+      "completed": 318,
+      "mean_all_s": 4.231929980016266,
+      "p95_all_s": 10.346901954121163,
+      "equal_weight_mean_s": 4.201947666666666,
+      "pairs": 0,
+      "contact_samples": 0
+    },
+    "added_contacts": 0,
+    "removed_contacts": 0,
+    "changed_trip_delay_count": 0
+  }
+}

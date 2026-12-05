@@ -170,6 +170,8 @@ python -m nextgen.viz.pipeline --skip-blender
 
 ### Short-block comparison
 
+For the current early-yield controller, matched results, and open Berlin merge issue, see the [research status and replay commands](docs/CURRENT_STATE.md).
+
 Run the supplemental comparison with the frozen v2.2 checkpoints on `experimental`:
 
 ```bash
@@ -219,6 +221,78 @@ To repeat the heavy-traffic comparison, run the command above once per arm with
 `--output` for each run. For the moderate grid, use `--arrival-rate 0.80
 --seeds 5013 5016 5018` and read the `control` episodes. Delay, collisions,
 and completion are reported together in the [paired delay results](docs/RESULTS.md#paired-delay-experiment).
+
+### Upstream signal platoons
+
+This supplemental simulation releases vehicles from four upstream approaches
+into the asymmetric 3×3 grid. East–west and north–south approaches alternate
+16 s green windows on a 40 s cycle. Vehicles queue in arrival order on each
+feeder lane with at least 1.8 s between releases. Every controller sees the
+same release times and routes. The output reports time waiting at the feeder
+separately from delay after release.
+
+```bash
+python -m nextgen.eval.platoon --arms neural_dbn_meu neural_dbn_meu_risk_matched
+python -m nextgen.eval.platoon --arms neural_dbn_meu neural_dbn_meu_risk_matched --mixed-fleet
+```
+
+The second command replays the same trips with approximately 20% synthetic
+delivery vans. The vans are longer, accelerate more slowly, and have a lower
+top speed. Each command writes a separate JSON file in
+`outputs/delay_loop/platoon/` with the release schedules, cohort and checkpoint
+hashes, and per-seed results. [Delay research results](docs/RESULTS.md#delay-research-loop)
+
+To replay the occupied-crossing experiment, include the stock, faster and
+checked controllers on the same command. The checked arm computes the shared
+crossing interval from both vehicles' dimensions. While another vehicle
+occupies it, the approaching vehicle keeps its command if it can still stop
+short after the next control step. Otherwise it reduces acceleration.
+
+```bash
+python -m nextgen.eval.platoon --arms neural_dbn_meu neural_dbn_meu_risk_matched neural_dbn_meu_occupied_crossing --seeds 5041 5052 5058 5066 --output outputs/occupied-crossing-cars.json
+python -m nextgen.eval.platoon --mixed-fleet --arms neural_dbn_meu neural_dbn_meu_risk_matched neural_dbn_meu_occupied_crossing --seeds 5043 5052 5058 5066 --output outputs/occupied-crossing-mixed.json
+```
+
+Seeds 5041 and 5043 are the original contact replays. The other three seeds
+are the fresh comparison. [Occupied-crossing results](docs/RESULTS.md#occupied-crossing-check)
+
+The experimental arm `neural_dbn_meu_arrival_overlap` checks the next 3 s of
+both vehicles' planned travel before either enters the shared crossing.
+The mixed-fleet replay uses seed 5043. Its fresh comparison uses 5048, 5055
+and 5063 with each fleet. The following command reproduces the mixed-fleet
+episodes. For the passenger-only comparison, omit `--mixed-fleet` and seed
+5043 and choose a separate output file.
+
+```bash
+python -m nextgen.eval.platoon --mixed-fleet --arms neural_dbn_meu neural_dbn_meu_risk_matched neural_dbn_meu_occupied_crossing neural_dbn_meu_arrival_overlap --seeds 5043 5048 5055 5063 --output outputs/arrival-overlap-mixed.json
+```
+
+[Predicted crossing overlap results](docs/RESULTS.md#predicted-crossing-overlap)
+
+The experimental `neural_dbn_meu_stopping_room` arm also checks whether the
+vehicle with priority could accelerate into the crossing. The following runs
+the original car–van replay and the three fresh mixed-fleet episodes. To
+repeat the fresh passenger-only comparison, omit `--mixed-fleet` and seed
+5043 and use a separate output file.
+
+```bash
+python -m nextgen.eval.platoon --mixed-fleet --arms neural_dbn_meu neural_dbn_meu_arrival_overlap neural_dbn_meu_stopping_room --seeds 5043 5050 5060 5068 --output outputs/stopping-room-mixed.json
+```
+
+[Stopping-room replay and fresh-seed results](docs/RESULTS.md#preserving-stopping-room)
+
+The experimental `neural_dbn_meu_crossing_boundary` arm uses the previous
+arrival-overlap rule with revised crossing geometry. The following command
+compares it with stock and the previous rule on the car–van replay (5043),
+the five historical mixed-fleet contacts (5048, 5055, 5063), and three fresh
+seeds (5053, 5062, 5067). For the fresh passenger-only panel, use just the
+last three seeds, omit `--mixed-fleet`, and choose a separate output file.
+
+```bash
+python -m nextgen.eval.platoon --mixed-fleet --arms neural_dbn_meu neural_dbn_meu_arrival_overlap neural_dbn_meu_crossing_boundary --seeds 5043 5048 5055 5063 5053 5062 5067 --output outputs/crossing-boundary-mixed.json
+```
+
+[Crossing boundary results](docs/RESULTS.md#crossing-boundary)
 
 ---
 

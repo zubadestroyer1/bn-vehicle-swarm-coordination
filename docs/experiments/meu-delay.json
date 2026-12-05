@@ -1,0 +1,631 @@
+{
+  "base_commit": "dba672ec799e3bfaf1b39ab61a87db334c23efc2",
+  "checkpoint_sha256": {
+    "dbn_updater_v22.pt": "15e85acb0f341badd8b04ab4a15f5fb2121808bb1418b1f0b84132391f275257",
+    "dbn_updater_v22_meta.json": "a25f3fa5cdbae6ed5b3b1ec0ab0216143b9e46b6191738084e6e6fa9b88ceb79",
+    "weaving_policy_v22.pt": "f420d1329a5a01a4074ab6fd48a3f1128839418982c3f9eec5d044cfe6ad3ceb",
+    "weaving_policy_v22_meta.json": "b78fe3d9f20e0923de3fc6bad1ed1c42a2cd205cd97018abd2c7c219af59fad8"
+  },
+  "protocol": {
+    "reference": "neural_dbn_meu",
+    "base_commit": "dba672ec799e3bfaf1b39ab61a87db334c23efc2",
+    "frozen_checkpoints": "checkpoints/v2.2",
+    "control_dt_s": 0.1,
+    "physics_dt_s": 0.02,
+    "screen": {
+      "arterial": {
+        "seeds": [
+          2012,
+          2031,
+          2074
+        ],
+        "arrival_window_s": 45,
+        "rate_per_s": 1,
+        "time_limit_s": 300
+      },
+      "second_validation_grid": {
+        "seeds": [
+          2022,
+          2043,
+          2081
+        ],
+        "arrival_window_s": 60,
+        "rate_per_s": 1,
+        "time_limit_s": 300
+      },
+      "selection": "Prefer lower mean all-trip delay across both layouts, with no aggregate increase in collision pairs or drop in total completions within each validation layout. If no design clears these conditions, lock the most promising first-screen configuration as an exploratory finalist and label its validation regressions."
+    },
+    "confirmation": {
+      "40m_grid": {
+        "seeds": [
+          5004,
+          5011,
+          5028
+        ],
+        "arrival_window_s": 90,
+        "rate_per_s": 1.2,
+        "time_limit_s": 420
+      },
+      "synthetic_feeder": {
+        "seeds": [
+          5041,
+          5043,
+          5047
+        ],
+        "time_limit_s": 420
+      },
+      "synthetic_feeder_mixed_fleet": {
+        "seeds": [
+          5041,
+          5043,
+          5047
+        ],
+        "time_limit_s": 420,
+        "relationship": "Same schedules and routes as car-only feeder; additionally test a seeded 20% share of longer, slower delivery vans. These are paired fleet variants."
+      },
+      "berlin_doerpfeldstr": {
+        "windows": [
+          0,
+          1,
+          2
+        ],
+        "time_limit_s": 420
+      },
+      "decision": "Evaluate one locked finalist against stock on identical cohorts. For a general gain require lower average delay per scenario, with no more colliding pairs and no reduction in completed trips within each scenario. Report regressions, tail delay and per-episode results. Do not retune using these episodes."
+    }
+  },
+  "finalist": {
+    "arm": "neural_dbn_meu_risk_matched",
+    "prototype": "riskmatched",
+    "decision": "Exploratory finalist only. No tested design improved mean delay on both validation layouts with at least stock completion and no additional colliding pairs on each. This design improved both layouts' mean delays and produced the lowest first-screen delay among configurations that did not add collisions there. The second validation grid added one colliding pair (2 to 3).",
+    "rule": "If stock P(collision) <= 1e-6, rescore the same actions with half the checkpoint tracking cost. Admit only candidates with predicted risk <= stock+1e-12, progress >= stock, and acceleration >= stock. Use the stock action elsewhere. Freeze for all four confirmation conditions.",
+    "weights": "Frozen v2.2"
+  },
+  "units": "Mean all-trip delay in seconds, equal weight per episode. Tail is the mean of episode p95s. Collision pairs and completions are summed across episodes. Unfinished trips use the simulator delay lower bound.",
+  "screened_designs": {
+    "midpoints": "Add the midpoint between every consecutive pair in the stock acceleration grid.",
+    "near_commands": "Also evaluate actor acceleration +/-0.2 and current acceleration +/-0.2 and +/-0.4 m/s^2.",
+    "retuned": "Double the checkpoint collision cost and halve the tracking cost.",
+    "balanced": "Multiply collision cost by 1.5 and tracking cost by 0.75.",
+    "yield": "When stock risk is >=0.005 with a conflict parent, halve the tracking cost among accelerations at or below stock. Change only for lower predicted risk.",
+    "riskmatched": "The frozen finalist, described in selection.rule.",
+    "clearance": "Riskmatched with tracking cost 0.15, limited to already-positive stock actions with no parents or leader and either inside a junction or on the final segment.",
+    "emptyparents": "Halve the tracking cost when the DBN parent list is empty, without rescoring against stock.",
+    "slow_riskmatched": "Riskmatched only below half the lesser of the posted and vehicle maximum speeds.",
+    "parent_riskmatched": "Riskmatched only with at least one DBN parent."
+  },
+  "validation": {
+    "arterial": {
+      "clearance": {
+        "episodes": 3,
+        "trips": 140,
+        "completed": 140,
+        "collision_pairs": 2,
+        "mean_delay_s": 5.838235556034081,
+        "mean_episode_p95_s": 16.622008623079644,
+        "vehicle_weighted_delay_s": 5.926474944270254
+      },
+      "emptyparents": {
+        "episodes": 3,
+        "trips": 140,
+        "completed": 140,
+        "collision_pairs": 4,
+        "mean_delay_s": 5.457094729928926,
+        "mean_episode_p95_s": 15.887210317066009,
+        "vehicle_weighted_delay_s": 5.549629059215159
+      },
+      "parent_riskmatched": {
+        "episodes": 3,
+        "trips": 140,
+        "completed": 140,
+        "collision_pairs": 1,
+        "mean_delay_s": 4.630851320023724,
+        "mean_episode_p95_s": 14.573182351852806,
+        "vehicle_weighted_delay_s": 4.6810054313699965
+      },
+      "riskmatched": {
+        "episodes": 3,
+        "trips": 140,
+        "completed": 140,
+        "collision_pairs": 0,
+        "mean_delay_s": 4.507557919707537,
+        "mean_episode_p95_s": 13.939785956075344,
+        "vehicle_weighted_delay_s": 4.548924316012662
+      },
+      "slow_riskmatched": {
+        "episodes": 3,
+        "trips": 140,
+        "completed": 140,
+        "collision_pairs": 3,
+        "mean_delay_s": 4.700964465490867,
+        "mean_episode_p95_s": 14.340259217953475,
+        "vehicle_weighted_delay_s": 4.75944410191877
+      },
+      "stock": {
+        "episodes": 3,
+        "trips": 140,
+        "completed": 140,
+        "collision_pairs": 1,
+        "mean_delay_s": 5.324596735195937,
+        "mean_episode_p95_s": 14.379691857661387,
+        "vehicle_weighted_delay_s": 5.4165156184784
+      },
+      "midpoints": {
+        "episodes": 3,
+        "trips": 140,
+        "completed": 140,
+        "collision_pairs": 1,
+        "mean_delay_s": 5.365350265978347,
+        "mean_episode_p95_s": 15.920039511203496,
+        "vehicle_weighted_delay_s": 5.422422787927086
+      },
+      "near_commands": {
+        "episodes": 3,
+        "trips": 140,
+        "completed": 140,
+        "collision_pairs": 1,
+        "mean_delay_s": 5.410333252754427,
+        "mean_episode_p95_s": 15.55095706899526,
+        "vehicle_weighted_delay_s": 5.459029563592712
+      },
+      "balanced": {
+        "episodes": 3,
+        "trips": 140,
+        "completed": 140,
+        "collision_pairs": 2,
+        "mean_delay_s": 5.1020199902442664,
+        "mean_episode_p95_s": 14.044713299781252,
+        "vehicle_weighted_delay_s": 5.166718312380116
+      },
+      "retuned": {
+        "episodes": 3,
+        "trips": 140,
+        "completed": 140,
+        "collision_pairs": 2,
+        "mean_delay_s": 3.4993607653036403,
+        "mean_episode_p95_s": 9.782125012244096,
+        "vehicle_weighted_delay_s": 3.5128733899701916
+      },
+      "yield": {
+        "episodes": 3,
+        "trips": 140,
+        "completed": 140,
+        "collision_pairs": 1,
+        "mean_delay_s": 5.247632108920439,
+        "mean_episode_p95_s": 14.625084874897157,
+        "vehicle_weighted_delay_s": 5.321520229787654
+      }
+    },
+    "grid_val": {
+      "emptyparents": {
+        "episodes": 3,
+        "trips": 190,
+        "completed": 190,
+        "collision_pairs": 0,
+        "mean_delay_s": 8.952759679811987,
+        "mean_episode_p95_s": 19.27091228687053,
+        "vehicle_weighted_delay_s": 8.980697416254303
+      },
+      "parent_riskmatched": {
+        "episodes": 3,
+        "trips": 190,
+        "completed": 190,
+        "collision_pairs": 6,
+        "mean_delay_s": 7.112588054457115,
+        "mean_episode_p95_s": 16.28769830493396,
+        "vehicle_weighted_delay_s": 7.1446185960555555
+      },
+      "slow_riskmatched": {
+        "episodes": 3,
+        "trips": 190,
+        "completed": 190,
+        "collision_pairs": 3,
+        "mean_delay_s": 7.235479687023295,
+        "mean_episode_p95_s": 16.530567909856423,
+        "vehicle_weighted_delay_s": 7.262855007541438
+      },
+      "retuned": {
+        "episodes": 3,
+        "trips": 190,
+        "completed": 190,
+        "collision_pairs": 14,
+        "mean_delay_s": 5.216554849248377,
+        "mean_episode_p95_s": 12.42436836230422,
+        "vehicle_weighted_delay_s": 5.249825266729463
+      },
+      "riskmatched": {
+        "episodes": 3,
+        "trips": 190,
+        "completed": 190,
+        "collision_pairs": 3,
+        "mean_delay_s": 7.247581694564023,
+        "mean_episode_p95_s": 16.394148128759724,
+        "vehicle_weighted_delay_s": 7.271506816043034
+      },
+      "stock": {
+        "episodes": 3,
+        "trips": 190,
+        "completed": 190,
+        "collision_pairs": 2,
+        "mean_delay_s": 8.846133329640606,
+        "mean_episode_p95_s": 20.10009337703055,
+        "vehicle_weighted_delay_s": 8.87191507888743
+      },
+      "yield": {
+        "episodes": 3,
+        "trips": 190,
+        "completed": 190,
+        "collision_pairs": 2,
+        "mean_delay_s": 9.041786886880658,
+        "mean_episode_p95_s": 19.416514963620347,
+        "vehicle_weighted_delay_s": 9.07928018558155
+      }
+    }
+  },
+  "confirmation": {
+    "heavy": [
+      {
+        "seed_or_window": 5004,
+        "cohort_sha256": "d8ef41487baf4e80c222a9c0bdd814cb0263af08ad6ecdbbe108b1fdf2e6b485",
+        "trips": 119,
+        "stock_then_finalist": {
+          "mean_delay_all_s": [
+            8.853881862082028,
+            7.028824930404321
+          ],
+          "p95_delay_all_s": [
+            21.910454030493195,
+            18.421646090531965
+          ],
+          "collision_pairs": [
+            1,
+            1
+          ],
+          "n_completed": [
+            119,
+            119
+          ]
+        }
+      },
+      {
+        "seed_or_window": 5011,
+        "cohort_sha256": "c9419322a58c9782b9acbace38bfad17ea96eb7d3dd6c2e60eff185c6c2c7722",
+        "trips": 121,
+        "stock_then_finalist": {
+          "mean_delay_all_s": [
+            15.88868633338716,
+            11.280936641104976
+          ],
+          "p95_delay_all_s": [
+            42.821893153378646,
+            36.950293674713855
+          ],
+          "collision_pairs": [
+            20,
+            20
+          ],
+          "n_completed": [
+            121,
+            121
+          ]
+        }
+      },
+      {
+        "seed_or_window": 5028,
+        "cohort_sha256": "981e50919b0c60683cd3f88ef774f884669101fde82cf1eaefa9a6c2f3a1fb3a",
+        "trips": 99,
+        "stock_then_finalist": {
+          "mean_delay_all_s": [
+            5.590490605362121,
+            4.3799147221555215
+          ],
+          "p95_delay_all_s": [
+            18.093751072961787,
+            13.668704300957465
+          ],
+          "collision_pairs": [
+            1,
+            2
+          ],
+          "n_completed": [
+            99,
+            99
+          ]
+        }
+      }
+    ],
+    "Berlin": [
+      {
+        "seed_or_window": 0,
+        "cohort_sha256": "bd577d715d176eecaa894f7e7ce6327761287dabe27e7f6a410f2b4beef109e7",
+        "trips": 101,
+        "stock_then_finalist": {
+          "mean_delay_all_s": [
+            7.472777,
+            6.288888
+          ],
+          "p95_delay_all_s": [
+            18.709233,
+            14.726855
+          ],
+          "collision_pairs": [
+            3,
+            3
+          ],
+          "n_completed": [
+            101,
+            101
+          ]
+        }
+      },
+      {
+        "seed_or_window": 1,
+        "cohort_sha256": "9f362dd177c3acbebfe3b6791263a88fef6f64095fb572b55e6589d8d4e4e8b1",
+        "trips": 103,
+        "stock_then_finalist": {
+          "mean_delay_all_s": [
+            9.341771,
+            8.023398
+          ],
+          "p95_delay_all_s": [
+            18.266493,
+            15.274485
+          ],
+          "collision_pairs": [
+            1,
+            1
+          ],
+          "n_completed": [
+            102,
+            102
+          ]
+        }
+      },
+      {
+        "seed_or_window": 2,
+        "cohort_sha256": "e8bdef9324080ecf822162af89b3b2fb23479efb62a1d2a19b67c2ee7812b2b0",
+        "trips": 101,
+        "stock_then_finalist": {
+          "mean_delay_all_s": [
+            8.306874,
+            7.128402
+          ],
+          "p95_delay_all_s": [
+            18.372767,
+            13.801624
+          ],
+          "collision_pairs": [
+            3,
+            6
+          ],
+          "n_completed": [
+            101,
+            101
+          ]
+        }
+      }
+    ],
+    "alternating_feeder_platoons_mixed_fleet": [
+      {
+        "seed_or_window": 5041,
+        "cohort_sha256": "0d4457fda6e3180e2b79edfe598d9c0201e191232e2d37955518826c1fdcfcc7",
+        "trips": 77,
+        "stock_then_finalist": {
+          "mean_delay_all_s": [
+            5.48483,
+            4.577858
+          ],
+          "p95_delay_all_s": [
+            12.342907,
+            12.296832
+          ],
+          "collision_pairs": [
+            0,
+            0
+          ],
+          "n_completed": [
+            77,
+            77
+          ]
+        }
+      },
+      {
+        "seed_or_window": 5043,
+        "cohort_sha256": "a6fd1aa64cd9a74dd3c020114dc3826226237362e6d124ff5d04461e485cf939",
+        "trips": 66,
+        "stock_then_finalist": {
+          "mean_delay_all_s": [
+            7.656059,
+            6.250978
+          ],
+          "p95_delay_all_s": [
+            18.466531,
+            16.447666
+          ],
+          "collision_pairs": [
+            0,
+            1
+          ],
+          "n_completed": [
+            66,
+            66
+          ]
+        }
+      },
+      {
+        "seed_or_window": 5047,
+        "cohort_sha256": "ce2b3dd95ef9a10cd56327bf52537bcea8aa1f060bb927c24ba8015c5a447f6f",
+        "trips": 66,
+        "stock_then_finalist": {
+          "mean_delay_all_s": [
+            4.859981,
+            3.739209
+          ],
+          "p95_delay_all_s": [
+            12.239615,
+            9.502291
+          ],
+          "collision_pairs": [
+            0,
+            0
+          ],
+          "n_completed": [
+            66,
+            66
+          ]
+        }
+      }
+    ],
+    "alternating_feeder_platoons": [
+      {
+        "seed_or_window": 5041,
+        "cohort_sha256": "0a3e8e1961348818f7856ef016a6ed5028a9856afecd6526b65e8b2e8ca441e6",
+        "trips": 77,
+        "stock_then_finalist": {
+          "mean_delay_all_s": [
+            5.052306,
+            4.918881
+          ],
+          "p95_delay_all_s": [
+            10.447194,
+            11.092782
+          ],
+          "collision_pairs": [
+            0,
+            1
+          ],
+          "n_completed": [
+            77,
+            77
+          ]
+        }
+      },
+      {
+        "seed_or_window": 5043,
+        "cohort_sha256": "c22c576cc01dcac3c44fe5309bc8e2387f7383934430b35b5f5686d14a5529eb",
+        "trips": 66,
+        "stock_then_finalist": {
+          "mean_delay_all_s": [
+            7.477536,
+            6.109568
+          ],
+          "p95_delay_all_s": [
+            21.504686,
+            16.034014
+          ],
+          "collision_pairs": [
+            0,
+            0
+          ],
+          "n_completed": [
+            66,
+            66
+          ]
+        }
+      },
+      {
+        "seed_or_window": 5047,
+        "cohort_sha256": "8b2047f867b273b5be306a16699962b915c16fd2f3dfa11cfaa859d539cefe06",
+        "trips": 66,
+        "stock_then_finalist": {
+          "mean_delay_all_s": [
+            4.22931,
+            3.391913
+          ],
+          "p95_delay_all_s": [
+            10.338009,
+            8.248052
+          ],
+          "collision_pairs": [
+            0,
+            0
+          ],
+          "n_completed": [
+            66,
+            66
+          ]
+        }
+      }
+    ]
+  },
+  "posthoc_crossing_hold": [
+    {
+      "scenario": "alternating_feeder_platoons",
+      "feeder_seed": 5041,
+      "comparison": "post-hoc, selected on frozen finalist collision",
+      "cohort_sha256": "0a3e8e1961348818f7856ef016a6ed5028a9856afecd6526b65e8b2e8ca441e6",
+      "target_pair": [
+        "veh_00053",
+        "veh_00075"
+      ],
+      "same_pair_collides": true,
+      "all_colliding_pairs": [
+        [
+          "veh_00040",
+          "veh_00050"
+        ],
+        [
+          "veh_00053",
+          "veh_00075"
+        ]
+      ],
+      "frozen": {
+        "n_total": 77,
+        "n_completed": 77,
+        "collision_pairs": 1,
+        "mean_delay_all_s": 4.918881,
+        "p95_delay_all_s": 11.092782,
+        "mean_external_wait_s": 16.803374896103893,
+        "teleport_count": 0,
+        "nan_detected": false
+      },
+      "hold": {
+        "n_total": 77,
+        "n_completed": 77,
+        "collision_pairs": 2,
+        "mean_delay_all_s": 5.004107,
+        "p95_delay_all_s": 12.408552,
+        "mean_external_wait_s": 16.803374896103893,
+        "teleport_count": 0,
+        "nan_detected": false
+      }
+    },
+    {
+      "scenario": "alternating_feeder_platoons_mixed_fleet",
+      "feeder_seed": 5043,
+      "comparison": "post-hoc, selected on frozen finalist collision",
+      "cohort_sha256": "a6fd1aa64cd9a74dd3c020114dc3826226237362e6d124ff5d04461e485cf939",
+      "target_pair": [
+        "veh_00026",
+        "veh_00051"
+      ],
+      "same_pair_collides": false,
+      "all_colliding_pairs": [
+        [
+          "veh_00020",
+          "veh_00025"
+        ]
+      ],
+      "frozen": {
+        "n_total": 66,
+        "n_completed": 66,
+        "collision_pairs": 1,
+        "mean_delay_all_s": 6.250978,
+        "p95_delay_all_s": 16.447666,
+        "mean_external_wait_s": 12.944334984848485,
+        "teleport_count": 0,
+        "nan_detected": false
+      },
+      "hold": {
+        "n_total": 66,
+        "n_completed": 66,
+        "collision_pairs": 1,
+        "mean_delay_all_s": 6.400179,
+        "p95_delay_all_s": 15.348011,
+        "mean_external_wait_s": 12.944334984848485,
+        "teleport_count": 0,
+        "nan_detected": false
+      }
+    }
+  ]
+}

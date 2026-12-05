@@ -1,0 +1,1055 @@
+{
+  "base_commit": "fcc3d1f",
+  "checkpoint_sha256": {
+    "dbn_updater_v22.pt": "15e85acb0f341badd8b04ab4a15f5fb2121808bb1418b1f0b84132391f275257",
+    "dbn_updater_v22_meta.json": "a25f3fa5cdbae6ed5b3b1ec0ab0216143b9e46b6191738084e6e6fa9b88ceb79",
+    "weaving_policy_v22.pt": "f420d1329a5a01a4074ab6fd48a3f1128839418982c3f9eec5d044cfe6ad3ceb",
+    "weaving_policy_v22_meta.json": "b78fe3d9f20e0923de3fc6bad1ed1c42a2cd205cd97018abd2c7c219af59fad8"
+  },
+  "frozen_source_sha256": {
+    "nextgen/policy/occupied_crossing.py": "e75ac855e2ba91343374460bb8913e769b31b3e5b9c1e5e1a37da6c070699860",
+    "nextgen/policy/coordinator.py": "b2f5f9cf09c78ea4015115325859853b820eb6f25ae0db79849e83197f620ca6",
+    "nextgen/policy/meu.py": "f7493d66a84824d549c54c3095600ce91ba3126429cc7e60c0ae0877a37101d9",
+    "nextgen/eval/suites.py": "b2e32e7cb4696d587e1af32a85c5f0095c3db078a676156ec3544bd06b9a3725",
+    "nextgen/eval/platoon.py": "5d6429fd492ec48cca00a3a14645540efe23948f5ea0931b2975dd38fd176a5e",
+    "nextgen/env/simulator.py": "14fd06a321348c8472bd038a4c9aa526d529f667745532280ccc2b4d11bb3f1d",
+    "nextgen/env/geometry.py": "138c63eeeaae40e08e7050ea2d9b4c9e476e2e245b30214bcfd8154e42d7259b",
+    "nextgen/env/obb.py": "c2c25cbecc6a689b04c6e53e2441b608e8c446d02a5c98f10ea75f1fc90aeb29"
+  },
+  "method": "Only the crossing geometry changes from the previous arrival-overlap arm. Cells split at local path knots and at most 0.10 m apart bound the translating and rotating vehicle footprint. The simulator's independent collision detector is identical in all runs.",
+  "fresh_protocol": {
+    "feeder_seeds": [
+      5053,
+      5062,
+      5067
+    ],
+    "source_seeds": [
+      5013,
+      5022,
+      5027
+    ],
+    "archived_feeder_seeds": [
+      5041,
+      5043,
+      5047,
+      5048,
+      5050,
+      5052,
+      5055,
+      5058,
+      5060,
+      5063,
+      5066,
+      5068
+    ],
+    "scenarios": [
+      "alternating_feeder_platoons",
+      "alternating_feeder_platoons_mixed_fleet"
+    ],
+    "arms": [
+      "neural_dbn_meu",
+      "neural_dbn_meu_arrival_overlap",
+      "neural_dbn_meu_crossing_boundary"
+    ],
+    "network": "unseen_grid3x3_asym",
+    "max_time_s": 420,
+    "source_duration_s": 90,
+    "source_rate_veh_per_s": 0.8,
+    "cycle_s": 40,
+    "green_s": 16,
+    "headway_s": 1.8,
+    "mixed_van_fraction": 0.2,
+    "aggregate": "Pool individual trip delays within each fleet and across both fleets. Report equal-episode mean delay and episode p95 as separate summaries. Vehicle counts include all released vehicles. All-trip delay includes estimated lower bounds for unfinished vehicles. External feeder queueing is controller-independent and excluded from the reported delay."
+  },
+  "original_car_van_replay": {
+    "seed": 5043,
+    "target_pair": [
+      "veh_00026",
+      "veh_00051"
+    ],
+    "specs_sha256": "1a91bfa4ca9266ec5780821bc369188c524a7e75435757537e01b47ed2554704",
+    "schedule_sha256": "cd65eec68289f28c03ee030adc9a1fd2556403251d841b4646adfde4960e3ead",
+    "source_cohort_sha256": "4e3ee778df00640dd122024a3f564808c08e9eca0dc62b63ca58d8001519785f",
+    "cohort_sha256": "a6fd1aa64cd9a74dd3c020114dc3826226237362e6d124ff5d04461e485cf939",
+    "n_delivery_vans": 13,
+    "runs": {
+      "full": {
+        "previous": {
+          "mode": "full",
+          "variant": "previous",
+          "arm": "neural_dbn_meu_arrival_overlap",
+          "metrics": {
+            "n_total": 66,
+            "n_completed": 66,
+            "collision_pairs": 0,
+            "mean_delay_all_s": 6.400068,
+            "p95_delay_all_s": 18.825727,
+            "mean_external_wait_s": 12.944334984848485,
+            "teleport_count": 0,
+            "nan_detected": false
+          },
+          "target_first_contact_s": null,
+          "contacts": [],
+          "closest_at_physics_ticks": {
+            "t_s": 94.74,
+            "signed_hull_distance_m": 4.26302,
+            "speeds_mps": {
+              "veh_00026": 1.74013,
+              "veh_00051": 6.53542
+            }
+          },
+          "constraints_on_target": 0,
+          "target_first_yield_command": null,
+          "target_shared_geometry": {
+            "veh_00026": {
+              "junction_id": "J_1_0",
+              "movement_id": "J_0_0_to_J_1_0_0->J_1_0_to_W_1_0",
+              "enter_m": 3.973492443235668,
+              "exit_m": 12.665507162813691
+            },
+            "veh_00051": {
+              "junction_id": "J_1_0",
+              "movement_id": "W_1_to_J_1_0_0->J_1_0_to_J_1_1_0",
+              "enter_m": 2.5,
+              "exit_m": 13.0
+            }
+          }
+        },
+        "corrected": {
+          "mode": "full",
+          "variant": "corrected",
+          "arm": "neural_dbn_meu_crossing_boundary",
+          "metrics": {
+            "n_total": 66,
+            "n_completed": 66,
+            "collision_pairs": 0,
+            "mean_delay_all_s": 6.544662,
+            "p95_delay_all_s": 19.280289,
+            "mean_external_wait_s": 12.944334984848485,
+            "teleport_count": 0,
+            "nan_detected": false
+          },
+          "target_first_contact_s": null,
+          "contacts": [],
+          "closest_at_physics_ticks": {
+            "t_s": 96.06,
+            "signed_hull_distance_m": 3.846133,
+            "speeds_mps": {
+              "veh_00026": 2.32469,
+              "veh_00051": 5.60986
+            }
+          },
+          "constraints_on_target": 0,
+          "target_first_yield_command": null,
+          "target_shared_geometry": {
+            "veh_00026": {
+              "junction_id": "J_1_0",
+              "movement_id": "J_0_0_to_J_1_0_0->J_1_0_to_W_1_0",
+              "enter_m": 3.7971540211985824,
+              "exit_m": 12.790413545089962
+            },
+            "veh_00051": {
+              "junction_id": "J_1_0",
+              "movement_id": "W_1_to_J_1_0_0->J_1_0_to_J_1_1_0",
+              "enter_m": 2.2,
+              "exit_m": 13.200000000000001
+            }
+          }
+        }
+      },
+      "pair-only": {
+        "previous": {
+          "mode": "pair-only",
+          "variant": "previous",
+          "arm": "neural_dbn_meu_arrival_overlap",
+          "metrics": {
+            "n_total": 66,
+            "n_completed": 66,
+            "collision_pairs": 1,
+            "mean_delay_all_s": 6.342644,
+            "p95_delay_all_s": 16.447667,
+            "mean_external_wait_s": 12.944334984848485,
+            "teleport_count": 0,
+            "nan_detected": false
+          },
+          "target_first_contact_s": 93.14,
+          "contacts": [
+            {
+              "ids": [
+                "veh_00026",
+                "veh_00051"
+              ],
+              "first_s": 93.14,
+              "junction": "J_1_0",
+              "min_signed_dist_m": -0.08934113019680012
+            }
+          ],
+          "closest_at_physics_ticks": {
+            "t_s": 93.56,
+            "signed_hull_distance_m": -0.089341,
+            "speeds_mps": {
+              "veh_00026": 0.0,
+              "veh_00051": 5.23352
+            }
+          },
+          "constraints_on_target": 4,
+          "target_first_yield_command": {
+            "time_s": 91.4,
+            "id": "veh_00051",
+            "accel": -5.5,
+            "occupied_only_same_state_accel": 1.6,
+            "limits": [
+              [
+                0.8310823231851572,
+                3.0000000000000013
+              ]
+            ]
+          },
+          "target_shared_geometry": {
+            "veh_00026": {
+              "junction_id": "J_1_0",
+              "movement_id": "J_0_0_to_J_1_0_0->J_1_0_to_W_1_0",
+              "enter_m": 3.973492443235668,
+              "exit_m": 12.665507162813691
+            },
+            "veh_00051": {
+              "junction_id": "J_1_0",
+              "movement_id": "W_1_to_J_1_0_0->J_1_0_to_J_1_1_0",
+              "enter_m": 2.5,
+              "exit_m": 13.0
+            }
+          }
+        },
+        "corrected": {
+          "mode": "pair-only",
+          "variant": "corrected",
+          "arm": "neural_dbn_meu_crossing_boundary",
+          "metrics": {
+            "n_total": 66,
+            "n_completed": 66,
+            "collision_pairs": 0,
+            "mean_delay_all_s": 7.24083,
+            "p95_delay_all_s": 19.322952,
+            "mean_external_wait_s": 12.944334984848485,
+            "teleport_count": 0,
+            "nan_detected": false
+          },
+          "target_first_contact_s": null,
+          "contacts": [],
+          "closest_at_physics_ticks": {
+            "t_s": 108.1,
+            "signed_hull_distance_m": 0.053171,
+            "speeds_mps": {
+              "veh_00026": 6.048,
+              "veh_00051": 0.0
+            }
+          },
+          "constraints_on_target": 23,
+          "target_first_yield_command": {
+            "time_s": 90.1,
+            "id": "veh_00051",
+            "accel": -0.6599999999999999,
+            "occupied_only_same_state_accel": -0.5215416364371839,
+            "limits": [
+              [
+                2.8022452313277,
+                2.9746410199561764
+              ]
+            ]
+          },
+          "target_shared_geometry": {
+            "veh_00026": {
+              "junction_id": "J_1_0",
+              "movement_id": "J_0_0_to_J_1_0_0->J_1_0_to_W_1_0",
+              "enter_m": 3.7971540211985824,
+              "exit_m": 12.790413545089962
+            },
+            "veh_00051": {
+              "junction_id": "J_1_0",
+              "movement_id": "W_1_to_J_1_0_0->J_1_0_to_J_1_1_0",
+              "enter_m": 2.2,
+              "exit_m": 13.200000000000001
+            }
+          }
+        }
+      }
+    },
+    "method": "Full replays activate each controller for the entire matched fleet. Pair-only replays keep legacy occupied-crossing responses for non-target pairs and the prospective-arrival check only for car 26 and van 51. Only their pair's geometric envelope changes. Signed physical clearance is measured between the simulator's unshrunk vehicle footprints at 0.02 s endpoints throughout the episode. Collision IDs and times include the simulator's continuous substep checks."
+  },
+  "historical_mixed_replays": {
+    "episodes": [
+      {
+        "seed": 5048,
+        "metrics": {
+          "neural_dbn_meu": {
+            "mean_delay_all_s": 4.913186,
+            "p95_delay_all_s": 11.986805,
+            "n_total": 72,
+            "n_completed": 72,
+            "collision_pairs": 0,
+            "teleport_count": 0,
+            "nan_detected": false
+          },
+          "neural_dbn_meu_arrival_overlap": {
+            "mean_delay_all_s": 3.788539,
+            "p95_delay_all_s": 10.168719,
+            "n_total": 72,
+            "n_completed": 72,
+            "collision_pairs": 1,
+            "teleport_count": 0,
+            "nan_detected": false
+          },
+          "neural_dbn_meu_crossing_boundary": {
+            "mean_delay_all_s": 4.093299,
+            "p95_delay_all_s": 10.694739,
+            "n_total": 72,
+            "n_completed": 72,
+            "collision_pairs": 0,
+            "teleport_count": 0,
+            "nan_detected": false
+          }
+        },
+        "retained": [],
+        "removed": [
+          [
+            "veh_00016",
+            "veh_00042"
+          ]
+        ],
+        "introduced": [],
+        "prior_contacts": [
+          {
+            "pair": [
+              "veh_00016",
+              "veh_00042"
+            ],
+            "first_t_s": 77.38,
+            "junction": "J_1_2"
+          }
+        ],
+        "candidate_contacts": [],
+        "lost_completions": [],
+        "gained_completions": [],
+        "cohort_sha256": "1a364bec5ab20e888ceb5ba2a7d0a24b61b1a4a41e300523cfe5f2e00caa3d16",
+        "source_cohort_sha256": "bab2fa8b7988626f5d8074b632fff31d82294e65882467e4a790fd7dcb11e17a",
+        "specs_sha256": "ed046c166c9dfecf5851a536c34f5191cead31f4cb48bd7a099c8118a48db6ab",
+        "schedule_sha256": "986adc281f025228f46fdd96e4cdc65bb5198d4ceed513a10a84859a21a5e7c0",
+        "prior_archive_sha256": "592e34f84b23cfbc7903e679866f42413fa187c94d697548131203d4c911904e"
+      },
+      {
+        "seed": 5055,
+        "metrics": {
+          "neural_dbn_meu": {
+            "mean_delay_all_s": 8.011448,
+            "p95_delay_all_s": 18.024402,
+            "n_total": 88,
+            "n_completed": 88,
+            "collision_pairs": 1,
+            "teleport_count": 0,
+            "nan_detected": false
+          },
+          "neural_dbn_meu_arrival_overlap": {
+            "mean_delay_all_s": 6.621411,
+            "p95_delay_all_s": 17.227658,
+            "n_total": 88,
+            "n_completed": 88,
+            "collision_pairs": 2,
+            "teleport_count": 0,
+            "nan_detected": false
+          },
+          "neural_dbn_meu_crossing_boundary": {
+            "mean_delay_all_s": 6.62645,
+            "p95_delay_all_s": 17.433414,
+            "n_total": 88,
+            "n_completed": 88,
+            "collision_pairs": 0,
+            "teleport_count": 0,
+            "nan_detected": false
+          }
+        },
+        "retained": [],
+        "removed": [
+          [
+            "veh_00017",
+            "veh_00039"
+          ],
+          [
+            "veh_00032",
+            "veh_00052"
+          ]
+        ],
+        "introduced": [],
+        "prior_contacts": [
+          {
+            "pair": [
+              "veh_00017",
+              "veh_00039"
+            ],
+            "first_t_s": 73.54,
+            "junction": "J_0_1"
+          },
+          {
+            "pair": [
+              "veh_00032",
+              "veh_00052"
+            ],
+            "first_t_s": 83.12,
+            "junction": "J_1_0"
+          }
+        ],
+        "candidate_contacts": [],
+        "lost_completions": [],
+        "gained_completions": [],
+        "cohort_sha256": "b571bb05c17b338663986f8f836ad1cdef7a16043a8c8f8059738d5fe7ec3599",
+        "source_cohort_sha256": "2545e075f66c076f103a4b3dee6dc31a0b2366c962f2e4b24952982e895fd5b7",
+        "specs_sha256": "bd55c125ec44519566fb3fd818000571df8dca6afe4f9c13605abb246e6c2b8e",
+        "schedule_sha256": "db29c4efbb68d8cdf2ecf7492b32e9faa8db57d92413321185532aabfac52d45",
+        "prior_archive_sha256": "85376a0437ff33a4e604c25d2ffea74db9852303b84d37ead5f4affa267dfeda"
+      },
+      {
+        "seed": 5063,
+        "metrics": {
+          "neural_dbn_meu": {
+            "mean_delay_all_s": 8.203517,
+            "p95_delay_all_s": 18.619465,
+            "n_total": 77,
+            "n_completed": 77,
+            "collision_pairs": 2,
+            "teleport_count": 0,
+            "nan_detected": false
+          },
+          "neural_dbn_meu_arrival_overlap": {
+            "mean_delay_all_s": 6.735767,
+            "p95_delay_all_s": 16.097208,
+            "n_total": 77,
+            "n_completed": 77,
+            "collision_pairs": 2,
+            "teleport_count": 0,
+            "nan_detected": false
+          },
+          "neural_dbn_meu_crossing_boundary": {
+            "mean_delay_all_s": 6.736443,
+            "p95_delay_all_s": 16.072121,
+            "n_total": 77,
+            "n_completed": 77,
+            "collision_pairs": 0,
+            "teleport_count": 0,
+            "nan_detected": false
+          }
+        },
+        "retained": [],
+        "removed": [
+          [
+            "veh_00055",
+            "veh_00069"
+          ],
+          [
+            "veh_00055",
+            "veh_00072"
+          ]
+        ],
+        "introduced": [],
+        "prior_contacts": [
+          {
+            "pair": [
+              "veh_00055",
+              "veh_00072"
+            ],
+            "first_t_s": 118.93480266573755,
+            "junction": "J_2_1"
+          },
+          {
+            "pair": [
+              "veh_00055",
+              "veh_00069"
+            ],
+            "first_t_s": 123.16,
+            "junction": "J_2_1"
+          }
+        ],
+        "candidate_contacts": [],
+        "lost_completions": [],
+        "gained_completions": [],
+        "cohort_sha256": "feac6bcce5a73914dac8041caade87a4c7ccd967569aef9924d8b1e2cb283002",
+        "source_cohort_sha256": "4a0abaf987ab5b692258238f5b8cb6fb9ea7b471237137ad55e2ecd077fc1ac5",
+        "specs_sha256": "7d3bab4ddc69bf42f7a6a151fa32a1670fd8900e4e18e3fbecb889a007515a55",
+        "schedule_sha256": "453d1afb08e1f554f00a73122caa79fe98de64996995cedfd33ae8bb9a8bca27",
+        "prior_archive_sha256": "950e2c71102e0fd882f2bb50c54b2971e2a63df01d1e838318336254fd696bbc"
+      }
+    ],
+    "pooled": {
+      "neural_dbn_meu": {
+        "n_completed": 237,
+        "n_total": 237,
+        "collision_pairs": 3,
+        "mean_delay_all_s": 7.132606030763337,
+        "p95_delay_all_s": 18.08042924951611
+      },
+      "neural_dbn_meu_arrival_overlap": {
+        "n_completed": 237,
+        "n_total": 237,
+        "collision_pairs": 5,
+        "mean_delay_all_s": 5.797945380491855,
+        "p95_delay_all_s": 16.181677533889857
+      },
+      "neural_dbn_meu_crossing_boundary": {
+        "n_completed": 237,
+        "n_total": 237,
+        "collision_pairs": 0,
+        "mean_delay_all_s": 5.892621113419975,
+        "p95_delay_all_s": 16.658849145319166
+      }
+    }
+  },
+  "historical_boundary_coverage": [
+    {
+      "seed": 5048,
+      "pair": [
+        "veh_00016",
+        "veh_00042"
+      ],
+      "contact_s": 77.38,
+      "upstream_vehicle": "veh_00016",
+      "enclosing_ticks_s": [
+        77.3,
+        77.4
+      ],
+      "previous_distance_to_entry_bounds_m": [
+        0.16269771639935016,
+        0.21740686341877336
+      ],
+      "corrected_entry_shift_upstream_m": 0.2733245541574547,
+      "corrected_distances_at_contact_by_vehicle": {
+        "veh_00016": {
+          "distance_inside_entry_at_contact_bounds_m": [
+            0.09309864422800729,
+            0.11062683775810456
+          ],
+          "distance_before_exit_at_contact_bounds_m": [
+            8.606369158275186,
+            8.623897351805283
+          ],
+          "inside_at_impact_from_speed_bound": true
+        },
+        "veh_00042": {
+          "distance_inside_entry_at_contact_bounds_m": [
+            5.434734361062212,
+            5.44873436106225
+          ],
+          "distance_before_exit_at_contact_bounds_m": [
+            3.851265638937761,
+            3.8652656389377995
+          ],
+          "inside_at_impact_from_speed_bound": true
+        }
+      }
+    },
+    {
+      "seed": 5055,
+      "pair": [
+        "veh_00017",
+        "veh_00039"
+      ],
+      "contact_s": 73.54,
+      "upstream_vehicle": "veh_00039",
+      "enclosing_ticks_s": [
+        73.5,
+        73.6
+      ],
+      "previous_distance_to_entry_bounds_m": [
+        0.0008096921554141545,
+        0.0008096921554141545
+      ],
+      "corrected_entry_shift_upstream_m": 0.15000000000000568,
+      "corrected_distances_at_contact_by_vehicle": {
+        "veh_00017": {
+          "distance_inside_entry_at_contact_bounds_m": [
+            4.549162598675537,
+            4.56316259867549
+          ],
+          "distance_before_exit_at_contact_bounds_m": [
+            4.153833397357744,
+            4.167833397357697
+          ],
+          "inside_at_impact_from_speed_bound": true
+        },
+        "veh_00039": {
+          "distance_inside_entry_at_contact_bounds_m": [
+            0.14919030784459153,
+            0.14919030784459153
+          ],
+          "distance_before_exit_at_contact_bounds_m": [
+            9.15080969215542,
+            9.15080969215542
+          ],
+          "inside_at_impact_from_speed_bound": true
+        }
+      }
+    },
+    {
+      "seed": 5055,
+      "pair": [
+        "veh_00032",
+        "veh_00052"
+      ],
+      "contact_s": 83.12,
+      "upstream_vehicle": "veh_00032",
+      "enclosing_ticks_s": [
+        83.1,
+        83.2
+      ],
+      "previous_distance_to_entry_bounds_m": [
+        0.14924703298760278,
+        0.2277662001234262
+      ],
+      "corrected_entry_shift_upstream_m": 0.24834327770224718,
+      "corrected_distances_at_contact_by_vehicle": {
+        "veh_00032": {
+          "distance_inside_entry_at_contact_bounds_m": [
+            0.02057707757882099,
+            0.04587691100601887
+          ],
+          "distance_before_exit_at_contact_bounds_m": [
+            8.671119085027271,
+            8.69641891845447
+          ],
+          "inside_at_impact_from_speed_bound": true
+        },
+        "veh_00052": {
+          "distance_inside_entry_at_contact_bounds_m": [
+            4.846249541447989,
+            4.860249541448056
+          ],
+          "distance_before_exit_at_contact_bounds_m": [
+            4.439750458551956,
+            4.4537504585520225
+          ],
+          "inside_at_impact_from_speed_bound": true
+        }
+      }
+    },
+    {
+      "seed": 5063,
+      "pair": [
+        "veh_00055",
+        "veh_00072"
+      ],
+      "contact_s": 118.935,
+      "upstream_vehicle": "veh_00055",
+      "enclosing_ticks_s": [
+        118.9,
+        119.0
+      ],
+      "previous_distance_to_entry_bounds_m": [
+        0.13722134890332427,
+        0.18407342343027722
+      ],
+      "corrected_entry_shift_upstream_m": 0.2733245541574547,
+      "corrected_distances_at_contact_by_vehicle": {
+        "veh_00055": {
+          "distance_inside_entry_at_contact_bounds_m": [
+            0.0892511307271775,
+            0.11737210995136138
+          ],
+          "distance_before_exit_at_contact_bounds_m": [
+            8.599623886081929,
+            8.627744865306113
+          ],
+          "inside_at_impact_from_speed_bound": true
+        },
+        "veh_00072": {
+          "distance_inside_entry_at_contact_bounds_m": [
+            8.743755724915928,
+            8.757755724915896
+          ],
+          "distance_before_exit_at_contact_bounds_m": [
+            0.5422442750841157,
+            0.556244275084083
+          ],
+          "inside_at_impact_from_speed_bound": true
+        }
+      }
+    },
+    {
+      "seed": 5063,
+      "pair": [
+        "veh_00055",
+        "veh_00069"
+      ],
+      "contact_s": 123.16,
+      "upstream_vehicle": "veh_00069",
+      "enclosing_ticks_s": [
+        123.1,
+        123.2
+      ],
+      "previous_distance_to_entry_bounds_m": [
+        0.19317717036983595,
+        0.23029226901758193
+      ],
+      "corrected_entry_shift_upstream_m": 0.28508044895994544,
+      "corrected_distances_at_contact_by_vehicle": {
+        "veh_00055": {
+          "distance_inside_entry_at_contact_bounds_m": [
+            4.62181614124097,
+            4.635816141241037
+          ],
+          "distance_before_exit_at_contact_bounds_m": [
+            2.958491901156151,
+            2.972491901156218
+          ],
+          "inside_at_impact_from_speed_bound": true
+        },
+        "veh_00069": {
+          "distance_inside_entry_at_contact_bounds_m": [
+            0.06421987094665838,
+            0.0919032785901095
+          ],
+          "distance_before_exit_at_contact_bounds_m": [
+            7.5024047638070215,
+            7.530088171450473
+          ],
+          "inside_at_impact_from_speed_bound": true
+        }
+      }
+    }
+  ],
+  "fresh_pooled": {
+    "passenger": {
+      "neural_dbn_meu": {
+        "episodes": 3,
+        "n_total": 220,
+        "n_completed": 220,
+        "pooled_mean_delay_all_s": 5.617801771369456,
+        "pooled_p95_delay_all_s": 11.935517836040063,
+        "collision_pairs": 0,
+        "zero_collision_episodes": 3,
+        "n_teleports": 0
+      },
+      "neural_dbn_meu_arrival_overlap": {
+        "episodes": 3,
+        "n_total": 220,
+        "n_completed": 220,
+        "pooled_mean_delay_all_s": 4.906230177202703,
+        "pooled_p95_delay_all_s": 11.240025431734738,
+        "collision_pairs": 0,
+        "zero_collision_episodes": 3,
+        "n_teleports": 0
+      },
+      "neural_dbn_meu_crossing_boundary": {
+        "episodes": 3,
+        "n_total": 220,
+        "n_completed": 220,
+        "pooled_mean_delay_all_s": 4.927528307208718,
+        "pooled_p95_delay_all_s": 11.240025431734738,
+        "collision_pairs": 0,
+        "zero_collision_episodes": 3,
+        "n_teleports": 0
+      }
+    },
+    "mixed": {
+      "neural_dbn_meu": {
+        "episodes": 3,
+        "n_total": 220,
+        "n_completed": 220,
+        "pooled_mean_delay_all_s": 6.332598075909995,
+        "pooled_p95_delay_all_s": 15.06228168455559,
+        "collision_pairs": 0,
+        "zero_collision_episodes": 3,
+        "n_teleports": 0
+      },
+      "neural_dbn_meu_arrival_overlap": {
+        "episodes": 3,
+        "n_total": 220,
+        "n_completed": 220,
+        "pooled_mean_delay_all_s": 5.424075079039831,
+        "pooled_p95_delay_all_s": 12.564324414846551,
+        "collision_pairs": 1,
+        "zero_collision_episodes": 2,
+        "n_teleports": 0
+      },
+      "neural_dbn_meu_crossing_boundary": {
+        "episodes": 3,
+        "n_total": 220,
+        "n_completed": 220,
+        "pooled_mean_delay_all_s": 5.484419359903944,
+        "pooled_p95_delay_all_s": 12.692400254492746,
+        "collision_pairs": 0,
+        "zero_collision_episodes": 3,
+        "n_teleports": 0
+      }
+    },
+    "both_fleets": {
+      "neural_dbn_meu": {
+        "episodes": 6,
+        "n_total": 440,
+        "n_completed": 440,
+        "pooled_mean_delay_all_s": 5.9751999236397255,
+        "pooled_p95_delay_all_s": 13.64801442871029,
+        "collision_pairs": 0,
+        "zero_collision_episodes": 6,
+        "n_teleports": 0
+      },
+      "neural_dbn_meu_arrival_overlap": {
+        "episodes": 6,
+        "n_total": 440,
+        "n_completed": 440,
+        "pooled_mean_delay_all_s": 5.165152628121266,
+        "pooled_p95_delay_all_s": 11.97223389820349,
+        "collision_pairs": 1,
+        "zero_collision_episodes": 5,
+        "n_teleports": 0
+      },
+      "neural_dbn_meu_crossing_boundary": {
+        "episodes": 6,
+        "n_total": 440,
+        "n_completed": 440,
+        "pooled_mean_delay_all_s": 5.205973833556331,
+        "pooled_p95_delay_all_s": 11.972230113834053,
+        "collision_pairs": 0,
+        "zero_collision_episodes": 6,
+        "n_teleports": 0
+      }
+    }
+  },
+  "fresh_episodes": [
+    {
+      "fleet": "passenger",
+      "seed": 5053,
+      "matched_inputs": {
+        "source_cohort_sha256": "05ee6e54c358d4a5d5623b216a22f528b020b4f54f784d6dbe7d0479e5d8b6cc",
+        "released_cohort_sha256": "420e90b16dd6b8420b91d318a8b823e432825578f328d829678a9ba1d325d5f4",
+        "schedule_sha256": "a92203014b3296fb1fd020580519297ff816bff52784cd0f65e361ccb90808e6",
+        "full_specs_sha256": "0faa10b8a87875ca44122d0eb2f5b57e0873e5f515a465fca704bf527a11670e",
+        "n_delivery_vans": 0,
+        "phase_offset_s": 9.0,
+        "mean_external_wait_s": 12.965272857142857
+      },
+      "controllers": {
+        "neural_dbn_meu": {
+          "n_total": 77,
+          "n_completed": 77,
+          "mean_delay_all_s": 5.477515,
+          "p95_delay_all_s": 11.5783,
+          "collision_pairs": 0,
+          "collision_vehicle_pairs": []
+        },
+        "neural_dbn_meu_arrival_overlap": {
+          "n_total": 77,
+          "n_completed": 77,
+          "mean_delay_all_s": 4.657644,
+          "p95_delay_all_s": 10.588732,
+          "collision_pairs": 0,
+          "collision_vehicle_pairs": []
+        },
+        "neural_dbn_meu_crossing_boundary": {
+          "n_total": 77,
+          "n_completed": 77,
+          "mean_delay_all_s": 4.657429,
+          "p95_delay_all_s": 10.541189,
+          "collision_pairs": 0,
+          "collision_vehicle_pairs": []
+        }
+      }
+    },
+    {
+      "fleet": "passenger",
+      "seed": 5062,
+      "matched_inputs": {
+        "source_cohort_sha256": "7ef21c7dbd1f7b735397f8c62bec884017b1d429fcd9f805f9671a6c79a24a50",
+        "released_cohort_sha256": "78e6c3799f0219f0b125b5d2670fe9a07253699126041c4ff1590760cffddc76",
+        "schedule_sha256": "1efdcfcc54345d01eb1ba6d30ea359a9b62ed75e61e73b8afde70ecd0cea339d",
+        "full_specs_sha256": "b39a2ad942c9a8f10529902be092abc89fb6b3c5c8432734eae01a2538519626",
+        "n_delivery_vans": 0,
+        "phase_offset_s": 29.0,
+        "mean_external_wait_s": 10.128171828125
+      },
+      "controllers": {
+        "neural_dbn_meu": {
+          "n_total": 64,
+          "n_completed": 64,
+          "mean_delay_all_s": 4.398421,
+          "p95_delay_all_s": 9.950146,
+          "collision_pairs": 0,
+          "collision_vehicle_pairs": []
+        },
+        "neural_dbn_meu_arrival_overlap": {
+          "n_total": 64,
+          "n_completed": 64,
+          "mean_delay_all_s": 3.893632,
+          "p95_delay_all_s": 8.523486,
+          "collision_pairs": 0,
+          "collision_vehicle_pairs": []
+        },
+        "neural_dbn_meu_crossing_boundary": {
+          "n_total": 64,
+          "n_completed": 64,
+          "mean_delay_all_s": 3.895059,
+          "p95_delay_all_s": 8.523486,
+          "collision_pairs": 0,
+          "collision_vehicle_pairs": []
+        }
+      }
+    },
+    {
+      "fleet": "passenger",
+      "seed": 5067,
+      "matched_inputs": {
+        "source_cohort_sha256": "dab37c5911e34566f0e67fdc50524ac0c982135cfb1abb4adfe65955fcf3e50c",
+        "released_cohort_sha256": "0989e8723c174c37d7ff9e05749c0aac99726e31734d06dd921b6346c3be4453",
+        "schedule_sha256": "fe7e9b215645cbc5e0d77be8f0ccb82196cd77be14381e685701e4e9d87f19c5",
+        "full_specs_sha256": "a4dc941412f4c8c2d86fa89bf6d59a55855681aceee1bc6b42463d8a70153147",
+        "n_delivery_vans": 0,
+        "phase_offset_s": 14.0,
+        "mean_external_wait_s": 11.844285037974684
+      },
+      "controllers": {
+        "neural_dbn_meu": {
+          "n_total": 79,
+          "n_completed": 79,
+          "mean_delay_all_s": 6.742389,
+          "p95_delay_all_s": 13.727175,
+          "collision_pairs": 0,
+          "collision_vehicle_pairs": []
+        },
+        "neural_dbn_meu_arrival_overlap": {
+          "n_total": 79,
+          "n_completed": 79,
+          "mean_delay_all_s": 5.968855,
+          "p95_delay_all_s": 13.362203,
+          "collision_pairs": 0,
+          "collision_vehicle_pairs": []
+        },
+        "neural_dbn_meu_crossing_boundary": {
+          "n_total": 79,
+          "n_completed": 79,
+          "mean_delay_all_s": 6.02722,
+          "p95_delay_all_s": 13.366689,
+          "collision_pairs": 0,
+          "collision_vehicle_pairs": []
+        }
+      }
+    },
+    {
+      "fleet": "mixed",
+      "seed": 5053,
+      "matched_inputs": {
+        "source_cohort_sha256": "cda20633220a4865aa810ccfc0e3021976d8c2b11b9d9dafb4dc13de57b46216",
+        "released_cohort_sha256": "c5acbcbb3b33ffa96f93d207264e30de00ad03aefdb549ff964f87e34366be25",
+        "schedule_sha256": "8d58a582801725dc1a3fcb3c65ce43573434bf8261497b70e63d5b3e6ca9a287",
+        "full_specs_sha256": "57be1a407ebc3e613ccd4102185ab4a74dedf7460f063c48f83fc9f8e3914738",
+        "n_delivery_vans": 15,
+        "phase_offset_s": 9.0,
+        "mean_external_wait_s": 12.965272857142857
+      },
+      "controllers": {
+        "neural_dbn_meu": {
+          "n_total": 77,
+          "n_completed": 77,
+          "mean_delay_all_s": 6.016484,
+          "p95_delay_all_s": 12.600367,
+          "collision_pairs": 0,
+          "collision_vehicle_pairs": []
+        },
+        "neural_dbn_meu_arrival_overlap": {
+          "n_total": 77,
+          "n_completed": 77,
+          "mean_delay_all_s": 5.113049,
+          "p95_delay_all_s": 11.182413,
+          "collision_pairs": 0,
+          "collision_vehicle_pairs": []
+        },
+        "neural_dbn_meu_crossing_boundary": {
+          "n_total": 77,
+          "n_completed": 77,
+          "mean_delay_all_s": 5.113315,
+          "p95_delay_all_s": 11.180041,
+          "collision_pairs": 0,
+          "collision_vehicle_pairs": []
+        }
+      }
+    },
+    {
+      "fleet": "mixed",
+      "seed": 5062,
+      "matched_inputs": {
+        "source_cohort_sha256": "946ce4c5f26c887ef55794f52e8d72d38c8596150750d9b71668154d2ab85659",
+        "released_cohort_sha256": "06382de07eed5ed622cc89f1f7a194620899922f2aa79e3fef0eeeada640401d",
+        "schedule_sha256": "e9d03ae5813862e7cdd50c4c77af6f880c5795ffd673092e0afc97a65ee1f832",
+        "full_specs_sha256": "9c69006cea661b149ca66508563bf0b3c2f2d61267e87485a832fc534b4449f6",
+        "n_delivery_vans": 13,
+        "phase_offset_s": 29.0,
+        "mean_external_wait_s": 10.128171828125
+      },
+      "controllers": {
+        "neural_dbn_meu": {
+          "n_total": 64,
+          "n_completed": 64,
+          "mean_delay_all_s": 5.161977,
+          "p95_delay_all_s": 10.527839,
+          "collision_pairs": 0,
+          "collision_vehicle_pairs": []
+        },
+        "neural_dbn_meu_arrival_overlap": {
+          "n_total": 64,
+          "n_completed": 64,
+          "mean_delay_all_s": 4.392801,
+          "p95_delay_all_s": 9.699458,
+          "collision_pairs": 0,
+          "collision_vehicle_pairs": []
+        },
+        "neural_dbn_meu_crossing_boundary": {
+          "n_total": 64,
+          "n_completed": 64,
+          "mean_delay_all_s": 4.433441,
+          "p95_delay_all_s": 9.718506,
+          "collision_pairs": 0,
+          "collision_vehicle_pairs": []
+        }
+      }
+    },
+    {
+      "fleet": "mixed",
+      "seed": 5067,
+      "matched_inputs": {
+        "source_cohort_sha256": "5ef2bcc2649cd50568bf13485e5b2254f3b66e23bd2c64ad64e6c22cf3de4bd3",
+        "released_cohort_sha256": "d976e404fa423663a05149e6e7628bc028a835f3f7d222f13a3d34984a64e5e8",
+        "schedule_sha256": "6d3c139c791de9021fea4b308bf30bacc2d91d0f90b3b1a08cd3e9b22f234def",
+        "full_specs_sha256": "f75516a229c1a0c230b2641f66aefaa181670942a7407f5330df3793f30a9f2a",
+        "n_delivery_vans": 16,
+        "phase_offset_s": 14.0,
+        "mean_external_wait_s": 11.844285037974684
+      },
+      "controllers": {
+        "neural_dbn_meu": {
+          "n_total": 79,
+          "n_completed": 79,
+          "mean_delay_all_s": 7.58906,
+          "p95_delay_all_s": 18.747167,
+          "collision_pairs": 0,
+          "collision_vehicle_pairs": []
+        },
+        "neural_dbn_meu_arrival_overlap": {
+          "n_total": 79,
+          "n_completed": 79,
+          "mean_delay_all_s": 6.562689,
+          "p95_delay_all_s": 16.083553,
+          "collision_pairs": 1,
+          "collision_vehicle_pairs": [
+            [
+              "veh_00009",
+              "veh_00020"
+            ]
+          ]
+        },
+        "neural_dbn_meu_crossing_boundary": {
+          "n_total": 79,
+          "n_completed": 79,
+          "mean_delay_all_s": 6.697554,
+          "p95_delay_all_s": 16.753163,
+          "collision_pairs": 0,
+          "collision_vehicle_pairs": []
+        }
+      }
+    }
+  ]
+}

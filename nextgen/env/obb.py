@@ -378,6 +378,78 @@ class ConflictZone:
     conflict_xy: tuple[float, float]
 
 
+@dataclass(frozen=True)
+class _SweptCells:
+    start: np.ndarray
+    end: np.ndarray
+    center: np.ndarray
+    yaw: np.ndarray
+    length: np.ndarray
+    width: np.ndarray
+
+
+def _crossing_cells(
+    paths: tuple[PolylinePath, PolylinePath, PolylinePath], length: float, width: float,
+) -> _SweptCells:
+    """Bound all footprint poses within each short, piecewise-linear path interval."""
+    incoming, movement, outgoing = paths
+    half_length = 0.5 * length
+    # Include knots so both position and unwrapped heading interpolate linearly
+    # throughout each cell. Keep each lane's own geometry at movement seams.
+    pieces = (
+        (incoming, max(0.0, incoming.total_length - half_length), incoming.total_length, -incoming.total_length),
+        (movement, 0.0, movement.total_length, 0.0),
+        (outgoing, 0.0, min(half_length, outgoing.total_length), movement.total_length),
+    )
+    starts, ends, centers, headings, lengths, widths = [], [], [], [], [], []
+    for path, lo, hi, offset in pieces:
+        grid = np.linspace(lo, hi, max(1, math.ceil((hi - lo) / 0.10)) + 1)
+        edges = np.union1d(grid, path.s[(path.s > lo) & (path.s < hi)])
+        x, y, _, _ = path.eval(edges)
+        yaw = np.interp(edges, path.s, path.yaw_unwrap)
+        mid_yaw = 0.5 * (yaw[1:] + yaw[:-1])
+        dx, dy = np.diff(x), np.diff(y)
+        c, s = np.cos(mid_yaw), np.sin(mid_yaw)
+        # Project center travel onto the midpoint axes. Rotation by up to
+        # half the heading span adds at most the cross-axis size times sin(angle).
+        rotation = np.sin(np.minimum(np.abs(np.diff(yaw)) * 0.5, np.pi / 2))
+        lengths.append(length + np.abs(dx * c + dy * s) + width * rotation)
+        widths.append(width + np.abs(-dx * s + dy * c) + length * rotation)
+        starts.append(offset + edges[:-1])
+        ends.append(offset + edges[1:])
+        centers.append(0.5 * np.column_stack((x[1:] + x[:-1], y[1:] + y[:-1])))
+        headings.append(mid_yaw)
+    return _SweptCells(*(np.concatenate(parts) for parts in (starts, ends, centers, headings, lengths, widths)))
+
+
+def compute_cell_crossing_zone(
+    movement_a: str, paths_a: tuple[PolylinePath, PolylinePath, PolylinePath], length_a: float, width_a: float,
+    movement_b: str, paths_b: tuple[PolylinePath, PolylinePath, PolylinePath], length_b: float, width_b: float,
+) -> ConflictZone | None:
+    """Project overlaps of swept path cells onto each movement's arc-length axis."""
+    a = _crossing_cells(paths_a, length_a, width_a)
+    b = _crossing_cells(paths_b, length_b, width_b)
+    radius_a = 0.5 * np.hypot(a.length, a.width)
+    radius_b = 0.5 * np.hypot(b.length, b.width)
+    dx = a.center[:, None, 0] - b.center[None, :, 0]
+    dy = a.center[:, None, 1] - b.center[None, :, 1]
+    ia, ib = np.nonzero(dx * dx + dy * dy <= (radius_a[:, None] + radius_b + 1e-9) ** 2)
+    if ia.size == 0:
+        return None
+    corners_a = obb_corners(a.center, a.yaw, a.length, a.width)
+    corners_b = obb_corners(b.center, b.yaw, b.length, b.width)
+    lo_a, hi_a, lo_b, hi_b = _batch_sat_projections(corners_a[ia], a.yaw[ia], corners_b[ib], b.yaw[ib])
+    hit = np.all(np.maximum(lo_a - hi_b, lo_b - hi_a) <= 1e-9, axis=1)
+    if not hit.any():
+        return None
+    ia, ib = ia[hit], ib[hit]
+    center = (a.center[ia].mean(axis=0) + b.center[ib].mean(axis=0)) * 0.5
+    return ConflictZone(
+        movement_a, movement_b, "crossing", float(a.start[ia].min()), float(a.end[ia].max()),
+        float(b.start[ib].min()), float(b.end[ib].max()), (float(center[0]), float(center[1])),
+    )
+
+
 def _swept_obb_hit_bounds(
     sa: np.ndarray,
     xa: np.ndarray,
@@ -389,11 +461,13 @@ def _swept_obb_hit_bounds(
     yawb: np.ndarray,
     length_m: float,
     width_m: float,
+    length_b_m: float,
+    width_b_m: float,
 ) -> tuple[float, float, float, float, float, float] | None:
     """Vectorized zero-shrinkage SAT swept-OBB overlap test returning bounds and midpoint."""
-    diag = math.hypot(length_m, width_m)
+    radius_sum = 0.5 * math.hypot(length_m, width_m) + 0.5 * math.hypot(length_b_m, width_b_m)
     dist2 = (xa[:, None] - xb[None, :]) ** 2 + (ya[:, None] - yb[None, :]) ** 2
-    ia, ib = np.nonzero(dist2 <= (diag + 1e-6) ** 2)
+    ia, ib = np.nonzero(dist2 <= (radius_sum + 1e-6) ** 2)
     if ia.size == 0:
         return None
 
@@ -406,8 +480,8 @@ def _swept_obb_hit_bounds(
     cb = obb_corners(
         np.stack([xb[ib], yb[ib]], axis=-1),
         yawb[ib],
-        np.full(ib.shape, length_m, dtype=np.float64),
-        np.full(ib.shape, width_m, dtype=np.float64),
+        np.full(ib.shape, length_b_m, dtype=np.float64),
+        np.full(ib.shape, width_b_m, dtype=np.float64),
     )
     min_a, max_a, min_b, max_b = _batch_sat_projections(ca, yawa[ia], cb, yawb[ib])
     hit = np.all(np.maximum(min_a - max_b, min_b - max_a) <= 0.0, axis=1)
@@ -435,6 +509,8 @@ def compute_movement_conflict_zone(
     conflict_type: ConflictType = "crossing",
     length_m: float = 4.5,
     width_m: float = 1.85,
+    length_b_m: float | None = None,
+    width_b_m: float | None = None,
     sample_ds: float = 0.25,
     from_path_a: PolylinePath | None = None,
     to_path_a: PolylinePath | None = None,
@@ -444,12 +520,19 @@ def compute_movement_conflict_zone(
 ) -> ConflictZone | None:
     """Precompute exact zero-shrinkage swept-OBB overlap intervals `[s_enter, s_exit]`.
 
-    Extends by `+/- L/2` (`extension_m`) onto adjacent `from_path`/`to_path` geometry
+    Path B defaults to the dimensions of A. Each path extends by half its own vehicle
+    length (or a shared explicit `extension_m`) onto adjacent `from_path`/`to_path` geometry
     (or endpoint tangents on short connector stubs / boundary-touching overlaps) so short
     OSM stubs and merge/diverge tails capture real bumper overhang without creating
     spurious hits between curved parallel lanes.
     """
-    ext = 0.5 * float(length_m) if extension_m is None else max(0.0, float(extension_m))
+    length_b_m = length_m if length_b_m is None else length_b_m
+    width_b_m = width_m if width_b_m is None else width_b_m
+    if extension_m is None:
+        ext_a = 0.5 * float(length_m)
+        ext_b = 0.5 * float(length_b_m)
+    else:
+        ext_a = ext_b = max(0.0, float(extension_m))
     has_adjacent_geom = any(
         p is not None for p in (from_path_a, to_path_a, from_path_b, to_path_b)
     )
@@ -459,19 +542,21 @@ def compute_movement_conflict_zone(
             path_a,
             from_path=from_path_a,
             to_path=to_path_a,
-            pre_ext_m=ext,
-            post_ext_m=ext,
+            pre_ext_m=ext_a,
+            post_ext_m=ext_a,
             sample_ds=sample_ds,
         )
         sb, xb, yb, yawb = sample_path_with_extensions(
             path_b,
             from_path=from_path_b,
             to_path=to_path_b,
-            pre_ext_m=ext,
-            post_ext_m=ext,
+            pre_ext_m=ext_b,
+            post_ext_m=ext_b,
             sample_ds=sample_ds,
         )
-        res = _swept_obb_hit_bounds(sa, xa, ya, yawa, sb, xb, yb, yawb, length_m, width_m)
+        res = _swept_obb_hit_bounds(
+            sa, xa, ya, yawa, sb, xb, yb, yawb, length_m, width_m, length_b_m, width_b_m
+        )
     else:
         # Without adjacent lane geometry, extend short stubs (< 2 m) immediately, and only
         # extend normal movements along tangents if a real overlap touches s=0 or s=end.
@@ -481,25 +566,27 @@ def compute_movement_conflict_zone(
             path_a,
             from_path=None,
             to_path=None,
-            pre_ext_m=ext if short_a else 0.0,
-            post_ext_m=ext if short_a else 0.0,
+            pre_ext_m=ext_a if short_a else 0.0,
+            post_ext_m=ext_a if short_a else 0.0,
             sample_ds=sample_ds,
         )
         sb, xb, yb, yawb = sample_path_with_extensions(
             path_b,
             from_path=None,
             to_path=None,
-            pre_ext_m=ext if short_b else 0.0,
-            post_ext_m=ext if short_b else 0.0,
+            pre_ext_m=ext_b if short_b else 0.0,
+            post_ext_m=ext_b if short_b else 0.0,
             sample_ds=sample_ds,
         )
-        res = _swept_obb_hit_bounds(sa, xa, ya, yawa, sb, xb, yb, yawb, length_m, width_m)
-        if res is not None and ext > 1e-6:
+        res = _swept_obb_hit_bounds(
+            sa, xa, ya, yawa, sb, xb, yb, yawb, length_m, width_m, length_b_m, width_b_m
+        )
+        if res is not None and max(ext_a, ext_b) > 1e-6:
             s_en_a, s_ex_a, s_en_b, s_ex_b, _, _ = res
-            pre_a = ext if (short_a or s_en_a <= sample_ds + 1e-6) else 0.0
-            post_a = ext if (short_a or s_ex_a >= path_a.total_length - sample_ds - 1e-6) else 0.0
-            pre_b = ext if (short_b or s_en_b <= sample_ds + 1e-6) else 0.0
-            post_b = ext if (short_b or s_ex_b >= path_b.total_length - sample_ds - 1e-6) else 0.0
+            pre_a = ext_a if (short_a or s_en_a <= sample_ds + 1e-6) else 0.0
+            post_a = ext_a if (short_a or s_ex_a >= path_a.total_length - sample_ds - 1e-6) else 0.0
+            pre_b = ext_b if (short_b or s_en_b <= sample_ds + 1e-6) else 0.0
+            post_b = ext_b if (short_b or s_ex_b >= path_b.total_length - sample_ds - 1e-6) else 0.0
             needs_retest = (
                 (pre_a > 0.0 and not short_a)
                 or (post_a > 0.0 and not short_a)
@@ -523,7 +610,9 @@ def compute_movement_conflict_zone(
                     post_ext_m=post_b,
                     sample_ds=sample_ds,
                 )
-                res = _swept_obb_hit_bounds(sa, xa, ya, yawa, sb, xb, yb, yawb, length_m, width_m)
+                res = _swept_obb_hit_bounds(
+                    sa, xa, ya, yawa, sb, xb, yb, yawb, length_m, width_m, length_b_m, width_b_m
+                )
 
     if res is None:
         return None
@@ -544,6 +633,7 @@ __all__ = [
     "ConflictType",
     "ConflictZone",
     "check_all_pairs_obb",
+    "compute_cell_crossing_zone",
     "compute_movement_conflict_zone",
     "continuous_substep_obb_min_distance",
     "obb_corners",

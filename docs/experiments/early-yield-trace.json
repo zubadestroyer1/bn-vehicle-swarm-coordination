@@ -1,0 +1,165 @@
+{
+  "seed": 5024,
+  "vehicles": [
+    66,
+    73
+  ],
+  "junction": "J_1_1",
+  "controllers": {
+    "previous": "neural_dbn_meu_occupied_clearance",
+    "early_yield": "neural_dbn_meu_early_yield"
+  },
+  "source_dir": "outputs/early_yield/5024",
+  "trace_sha256": {
+    "original-ticks.jsonl": "678522ac45a70c18fe941c0c0c96756ad197c2f921e376e87b996856cafa62f1",
+    "B-ticks.jsonl": "8a9d83d09f6fa74e3ac6a039ff8838cdf5aeaa3d9f1af467d86e9a6733178073"
+  },
+  "cohort_sha256": "ac3a5117218469b15fb9e11c4bea9e6917069497be2bac5e0bebedd1ff76ddca",
+  "selection": "Inclusive 10 Hz decision snapshots. The first window spans the last feasible control tick and its immediate aftermath. The second spans first contact and both 50 Hz minimum clearances.",
+  "margin_definition": "Car 66 distance to shared crossing entry (zone[0]) minus the jerk-limited emergency stopping distance (max_stop). Positive values indicate stopping room at that time.",
+  "clearance_definition": "Signed separation of the two rectangular vehicle footprints (hull_m). Negative values indicate overlap.",
+  "columns": [
+    "time_s",
+    "previous_m",
+    "early_yield_m"
+  ],
+  "stopping_margin_m": [
+    [
+      95.8,
+      2.66979947,
+      2.66979947
+    ],
+    [
+      95.9,
+      1.88826682,
+      1.88826682
+    ],
+    [
+      96.0,
+      0.82439616,
+      0.82439616
+    ],
+    [
+      96.1,
+      0.19439784,
+      0.19439784
+    ],
+    [
+      96.2,
+      -0.48132097,
+      0.20143725
+    ],
+    [
+      96.3,
+      -1.20182456,
+      0.20807303
+    ],
+    [
+      96.4,
+      -1.96631151,
+      0.2143052
+    ],
+    [
+      96.5,
+      -2.77408537,
+      0.22013375
+    ]
+  ],
+  "signed_clearance_m": [
+    [
+      96.9,
+      1.49273617,
+      1.84688616
+    ],
+    [
+      97.0,
+      1.10807072,
+      1.60863072
+    ],
+    [
+      97.1,
+      0.70027455,
+      1.37563455
+    ],
+    [
+      97.2,
+      0.27287837,
+      1.15103837
+    ],
+    [
+      97.3,
+      -0.13757686,
+      0.9388422
+    ],
+    [
+      97.4,
+      -0.16654274,
+      0.74304602
+    ],
+    [
+      97.5,
+      -0.1895946,
+      0.56762585
+    ],
+    [
+      97.6,
+      -0.20673243,
+      0.41509967
+    ],
+    [
+      97.7,
+      -0.21795623,
+      0.2865535
+    ],
+    [
+      97.8,
+      -0.22326601,
+      0.18550733
+    ],
+    [
+      97.9,
+      -0.22386071,
+      0.11579115
+    ],
+    [
+      98.0,
+      -0.22386071,
+      0.07991498
+    ],
+    [
+      98.1,
+      -0.22386071,
+      0.07555489
+    ],
+    [
+      98.2,
+      -0.22386071,
+      0.07555489
+    ],
+    [
+      98.3,
+      -0.22386071,
+      0.07555489
+    ],
+    [
+      98.4,
+      0.16347572,
+      0.07555489
+    ],
+    [
+      98.5,
+      0.9045519,
+      0.07555489
+    ]
+  ],
+  "minimum_clearance_50hz": {
+    "previous": {
+      "time_s": 97.98,
+      "signed_m": -0.22386071298078036
+    },
+    "early_yield": {
+      "time_s": 98.06,
+      "signed_m": 0.07555488859063075
+    }
+  }
+}

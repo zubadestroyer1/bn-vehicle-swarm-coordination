@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Any, Literal
 
@@ -195,6 +195,13 @@ V22_DBN_SNAPSHOT_ARMS: frozenset[str] = frozenset(
         "neural_dbn_meu",
         "neural_dbn_crossing_hold",
         "neural_dbn_meu_crossing_hold",
+        "neural_dbn_meu_risk_matched",
+        "neural_dbn_meu_occupied_crossing",
+        "neural_dbn_meu_arrival_overlap",
+        "neural_dbn_meu_stopping_room",
+        "neural_dbn_meu_crossing_boundary",
+        "neural_dbn_meu_occupied_clearance",
+        "neural_dbn_meu_early_yield",
     }
 )
 V22_PREREGISTERED_SUITE_A_TRACES: dict[tuple[str, int], tuple[str, ...]] = {
@@ -380,6 +387,13 @@ _DBN_ARM_SPECS: dict[
     "neural_dbn_crossing_hold": ("pure", "none"),
     "neural_dbn_meu": ("meu", "none"),
     "neural_dbn_meu_crossing_hold": ("meu", "none"),
+    "neural_dbn_meu_risk_matched": ("meu", "none"),
+    "neural_dbn_meu_occupied_crossing": ("meu", "none"),
+    "neural_dbn_meu_arrival_overlap": ("meu", "none"),
+    "neural_dbn_meu_stopping_room": ("meu", "none"),
+    "neural_dbn_meu_crossing_boundary": ("meu", "none"),
+    "neural_dbn_meu_occupied_clearance": ("meu", "none"),
+    "neural_dbn_meu_early_yield": ("meu", "none"),
     "ablation_empty_edges": (None, "empty_edges"),
     "ablation_uniform_cpd": (None, "uniform_cpd"),
     "ablation_shuffled_parents": (None, "shuffled_parents"),
@@ -397,6 +411,23 @@ def _make_maxpressure_controller(seed: int) -> MatchedMaxPressureSignalControlle
         all_red_s=1.0,
         seed=int(seed),
     )
+
+
+def _meu_config_for_arm(arm_name: str, config: MEUConfig) -> MEUConfig:
+    if arm_name in ("neural_dbn_meu_arrival_overlap", "neural_dbn_meu_stopping_room",
+                    "neural_dbn_meu_crossing_boundary", "neural_dbn_meu_occupied_clearance", "neural_dbn_meu_early_yield"):
+        clearance = arm_name in ("neural_dbn_meu_occupied_clearance", "neural_dbn_meu_early_yield")
+        return replace(
+            config, risk_matched_progress=True, check_occupied_crossing=True,
+            check_arrival_overlap=True, preserve_stopping_room=arm_name == "neural_dbn_meu_stopping_room",
+            cell_crossing_boundary=arm_name == "neural_dbn_meu_crossing_boundary" or clearance,
+            clear_occupied_crossing=clearance, yield_to_braking_entry=arm_name == "neural_dbn_meu_early_yield",
+        )
+    if arm_name == "neural_dbn_meu_occupied_crossing":
+        return replace(config, risk_matched_progress=True, check_occupied_crossing=True)
+    if arm_name == "neural_dbn_meu_risk_matched":
+        return replace(config, risk_matched_progress=True)
+    return config
 
 
 def build_arm_controller(
@@ -417,7 +448,7 @@ def build_arm_controller(
         kwargs: dict[str, Any] = {
             "mode": mode,
             "ablation": ablation,
-            "meu_config": meu_cfg,
+            "meu_config": _meu_config_for_arm(arm_name, meu_cfg),
             "deterministic": True,
         }
         if ablation == "none":
@@ -463,7 +494,7 @@ def build_suite_d_controller(
         kwargs: dict[str, Any] = {
             "mode": mode,
             "ablation": ablation,
-            "meu_config": meu_cfg,
+            "meu_config": _meu_config_for_arm(arm_name, meu_cfg),
             "deterministic": True,
         }
         if ablation == "none":

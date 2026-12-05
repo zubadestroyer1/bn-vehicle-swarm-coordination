@@ -1,0 +1,2798 @@
+{
+  "evaluated_commit": "a0a51a73cd40a08a0b49ffed5405902f5907a14f",
+  "arms": [
+    "neural_dbn_meu",
+    "neural_dbn_meu_arrival_overlap",
+    "neural_dbn_meu_crossing_boundary"
+  ],
+  "checkpoint_sha256": {
+    "dbn_updater_v22.pt": "15e85acb0f341badd8b04ab4a15f5fb2121808bb1418b1f0b84132391f275257",
+    "dbn_updater_v22_meta.json": "a25f3fa5cdbae6ed5b3b1ec0ab0216143b9e46b6191738084e6e6fa9b88ceb79",
+    "weaving_policy_v22.pt": "f420d1329a5a01a4074ab6fd48a3f1128839418982c3f9eec5d044cfe6ad3ceb",
+    "weaving_policy_v22_meta.json": "b78fe3d9f20e0923de3fc6bad1ed1c42a2cd205cd97018abd2c7c219af59fad8"
+  },
+  "frozen_source_sha256": {
+    "nextgen/policy/occupied_crossing.py": "e75ac855e2ba91343374460bb8913e769b31b3e5b9c1e5e1a37da6c070699860",
+    "nextgen/policy/coordinator.py": "b2f5f9cf09c78ea4015115325859853b820eb6f25ae0db79849e83197f620ca6",
+    "nextgen/policy/meu.py": "f7493d66a84824d549c54c3095600ce91ba3126429cc7e60c0ae0877a37101d9",
+    "nextgen/eval/suites.py": "b2e32e7cb4696d587e1af32a85c5f0095c3db078a676156ec3544bd06b9a3725",
+    "nextgen/eval/platoon.py": "5d6429fd492ec48cca00a3a14645540efe23948f5ea0931b2975dd38fd176a5e",
+    "nextgen/env/simulator.py": "14fd06a321348c8472bd038a4c9aa526d529f667745532280ccc2b4d11bb3f1d",
+    "nextgen/env/geometry.py": "138c63eeeaae40e08e7050ea2d9b4c9e476e2e245b30214bcfd8154e42d7259b",
+    "nextgen/env/obb.py": "c2c25cbecc6a689b04c6e53e2441b608e8c446d02a5c98f10ea75f1fc90aeb29"
+  },
+  "protocol": {
+    "control_step_s": 0.1,
+    "physics_step_s": 0.02,
+    "episode_limit_s": 420,
+    "short_block": {
+      "topology": "unseen_grid3x3_short_block",
+      "short_gap_m": 40,
+      "demand_duration_s": 90,
+      "mean_arrivals_per_second": 1.2,
+      "source_topology": "unseen_grid3x3_asym",
+      "paired_delay_seeds": [
+        5021,
+        5025,
+        5026,
+        5012,
+        5014,
+        5019
+      ],
+      "confirmation_seeds": [
+        5004,
+        5011,
+        5028
+      ]
+    },
+    "berlin": {
+      "benchmark_id": "berlin_doerpfeldstr",
+      "source": "DLR count- and turn-calibrated SUMO demand",
+      "routed_demand_duration_s": 180,
+      "windows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "manifest_sha256": "0741a206795205af6de2c273aa1e25b2671b69884e478e8bb6e0321ee62f4783",
+      "source_file_sha256": {
+        "net.net.xml.gz": "493cd39b79dceb620b9c33fa4a4f252957b8b223b4d18adf9698a29692298634",
+        "edge_data_cars.xml": "95d01735807aa96a9983da44be3807fa15d80d4a5a5596d5b6e18735c14a6ae9",
+        "turn_ratio.xml": "384923ec3bee9e0c6706234de625b9e0e1c4e84c364caca813a30f14bf25ddff",
+        "samplertrips.rou.xml": "f041c7ef941cfc7f1b6e4d9be80fedcb04fc15e7abd1ced2b6d88685aaaeb700",
+        "scenario.sumocfg": "fbabf24d71dc032c74d4205aa6627733163d2ca71de5c6647a027e876050be0f"
+      }
+    },
+    "aggregation": "Mean and p95 pool all scheduled trip delays within each layout. For unfinished trips, delay at the cutoff is a lower bound. Contacts count distinct unordered vehicle pairs once per episode. Pair comparisons use episode and both vehicle IDs."
+  },
+  "short_block": {
+    "pooled": {
+      "neural_dbn_meu": {
+        "mean_delay_s": 9.067297334620246,
+        "p95_delay_s": 24.074306568150835,
+        "n_total": 1013,
+        "n_completed": 1013,
+        "colliding_pairs": 34,
+        "collision_categories": {
+          "in_junction_crossing": 21,
+          "in_junction_merging": 13
+        },
+        "collision_free_runs": 1,
+        "teleports": 0
+      },
+      "neural_dbn_meu_arrival_overlap": {
+        "mean_delay_s": 9.432617335843595,
+        "p95_delay_s": 22.89577451807529,
+        "n_total": 1013,
+        "n_completed": 1007,
+        "colliding_pairs": 47,
+        "collision_categories": {
+          "in_junction_crossing": 34,
+          "in_junction_merging": 12,
+          "in_junction_same_movement_follow": 1
+        },
+        "collision_free_runs": 1,
+        "teleports": 0
+      },
+      "neural_dbn_meu_crossing_boundary": {
+        "mean_delay_s": 12.652115668287655,
+        "p95_delay_s": 24.160843633295205,
+        "n_total": 1013,
+        "n_completed": 997,
+        "colliding_pairs": 12,
+        "collision_categories": {
+          "in_junction_merging": 9,
+          "in_junction_diverging": 1,
+          "in_junction_crossing": 1,
+          "in_junction_same_movement_follow": 1
+        },
+        "collision_free_runs": 5,
+        "teleports": 0
+      }
+    },
+    "boundary_vs": {
+      "neural_dbn_meu": {
+        "mean_delay_change_pct": 39.53568744216709,
+        "runs_with_lower_mean_delay": 7,
+        "new_pair_count": 11,
+        "removed_pair_count": 33,
+        "retained_pair_count": 1
+      },
+      "neural_dbn_meu_arrival_overlap": {
+        "mean_delay_change_pct": 34.1315481993538,
+        "runs_with_lower_mean_delay": 2,
+        "new_pair_count": 8,
+        "removed_pair_count": 43,
+        "retained_pair_count": 4
+      }
+    },
+    "trips_completed_by_all": {
+      "neural_dbn_meu": {
+        "trips": 997,
+        "mean_delay_s": 8.699917647820703,
+        "p95_delay_s": 21.97666268047878
+      },
+      "neural_dbn_meu_arrival_overlap": {
+        "trips": 997,
+        "mean_delay_s": 7.3315699493252495,
+        "p95_delay_s": 20.788475834778115
+      },
+      "neural_dbn_meu_crossing_boundary": {
+        "trips": 997,
+        "mean_delay_s": 7.475072843165164,
+        "p95_delay_s": 21.32325372820519
+      }
+    },
+    "episodes": [
+      {
+        "id": 5004,
+        "controllers": {
+          "neural_dbn_meu": {
+            "mean_delay_s": 8.853881862082028,
+            "p95_delay_s": 21.910454030493195,
+            "n_total": 119,
+            "n_completed": 119,
+            "unfinished_ids": [],
+            "colliding_pairs": 1,
+            "teleports": 0,
+            "contacts": [
+              {
+                "pair": [
+                  "veh_00060",
+                  "veh_00101"
+                ],
+                "first_t_s": 108.78,
+                "junction": "J_2_1",
+                "category": "in_junction_crossing"
+              }
+            ],
+            "raw_run_sha256": "7dcf40bc32057176ca3e0e6d014c239589bcc91c0082ae82852f1f152b459ef4"
+          },
+          "neural_dbn_meu_arrival_overlap": {
+            "mean_delay_s": 8.057837869876831,
+            "p95_delay_s": 21.37599011939372,
+            "n_total": 119,
+            "n_completed": 119,
+            "unfinished_ids": [],
+            "colliding_pairs": 1,
+            "teleports": 0,
+            "contacts": [
+              {
+                "pair": [
+                  "veh_00091",
+                  "veh_00103"
+                ],
+                "first_t_s": 129.36,
+                "junction": "J_2_1",
+                "category": "in_junction_crossing"
+              }
+            ],
+            "raw_run_sha256": "bbc7ea577b9f02023f39af1385a7e6e1ac4375e0ddb0599cf4ae8d7305146f69"
+          },
+          "neural_dbn_meu_crossing_boundary": {
+            "mean_delay_s": 7.366259971156469,
+            "p95_delay_s": 19.732247325495315,
+            "n_total": 119,
+            "n_completed": 119,
+            "unfinished_ids": [],
+            "colliding_pairs": 0,
+            "teleports": 0,
+            "contacts": [],
+            "raw_run_sha256": "7aff8573b8973c57204d8f0fb31ed265caaabf3bb1da9fa56d9e680a986afe87"
+          }
+        },
+        "cohort_sha256": "d8ef41487baf4e80c222a9c0bdd814cb0263af08ad6ecdbbe108b1fdf2e6b485",
+        "vehicle_specs_sha256": "473ae5da9d9ad8fe940f677a372eb2dfc519aebbf52a5b86d6c060d8fe6042ee",
+        "routes_and_arrivals_sha256": "399df8e8b69ff0e0fdcb35b5cb4ad278488a6f420cd55e4225bd263cf255d580"
+      },
+      {
+        "id": 5011,
+        "controllers": {
+          "neural_dbn_meu": {
+            "mean_delay_s": 15.88868633338716,
+            "p95_delay_s": 42.821893153378646,
+            "n_total": 121,
+            "n_completed": 121,
+            "unfinished_ids": [],
+            "colliding_pairs": 20,
+            "teleports": 0,
+            "contacts": [
+              {
+                "pair": [
+                  "veh_00036",
+                  "veh_00040"
+                ],
+                "first_t_s": 43.7,
+                "junction": "J_0_0",
+                "category": "in_junction_merging"
+              },
+              {
+                "pair": [
+                  "veh_00049",
+                  "veh_00055"
+                ],
+                "first_t_s": 61.32,
+                "junction": "J_0_0",
+                "category": "in_junction_merging"
+              },
+              {
+                "pair": [
+                  "veh_00047",
+                  "veh_00049"
+                ],
+                "first_t_s": 62.36,
+                "junction": "J_0_0",
+                "category": "in_junction_merging"
+              },
+              {
+                "pair": [
+                  "veh_00034",
+                  "veh_00062"
+                ],
+                "first_t_s": 65.28,
+                "junction": "J_0_1",
+                "category": "in_junction_crossing"
+              },
+              {
+                "pair": [
+                  "veh_00053",
+                  "veh_00081"
+                ],
+                "first_t_s": 76.52,
+                "junction": "J_0_0",
+                "category": "in_junction_crossing"
+              },
+              {
+                "pair": [
+                  "veh_00038",
+                  "veh_00040"
+                ],
+                "first_t_s": 77.66,
+                "junction": "J_0_1",
+                "category": "in_junction_crossing"
+              },
+              {
+                "pair": [
+                  "veh_00061",
+                  "veh_00065"
+                ],
+                "first_t_s": 88.18,
+                "junction": "J_0_0",
+                "category": "in_junction_crossing"
+              },
+              {
+                "pair": [
+                  "veh_00013",
+                  "veh_00061"
+                ],
+                "first_t_s": 90.1,
+                "junction": "J_0_0",
+                "category": "in_junction_crossing"
+              },
+              {
+                "pair": [
+                  "veh_00013",
+                  "veh_00065"
+                ],
+                "first_t_s": 91.38,
+                "junction": "J_0_0",
+                "category": "in_junction_merging"
+              },
+              {
+                "pair": [
+                  "veh_00043",
+                  "veh_00108"
+                ],
+                "first_t_s": 93.46,
+                "junction": "J_0_1",
+                "category": "in_junction_crossing"
+              },
+              {
+                "pair": [
+                  "veh_00064",
+                  "veh_00073"
+                ],
+                "first_t_s": 95.46,
+                "junction": "J_0_0",
+                "category": "in_junction_crossing"
+              },
+              {
+                "pair": [
+                  "veh_00062",
+                  "veh_00064"
+                ],
+                "first_t_s": 97.0,
+                "junction": "J_0_0",
+                "category": "in_junction_crossing"
+              },
+              {
+                "pair": [
+                  "veh_00062",
+                  "veh_00073"
+                ],
+                "first_t_s": 97.76,
+                "junction": "J_0_0",
+                "category": "in_junction_merging"
+              },
+              {
+                "pair": [
+                  "veh_00071",
+                  "veh_00076"
+                ],
+                "first_t_s": 101.88,
+                "junction": "J_0_1",
+                "category": "in_junction_crossing"
+              },
+              {
+                "pair": [
+                  "veh_00038",
+                  "veh_00098"
+                ],
+                "first_t_s": 103.44,
+                "junction": "J_0_0",
+                "category": "in_junction_crossing"
+              },
+              {
+                "pair": [
+                  "veh_00088",
+                  "veh_00104"
+                ],
+                "first_t_s": 110.18,
+                "junction": "J_0_0",
+                "category": "in_junction_merging"
+              },
+              {
+                "pair": [
+                  "veh_00082",
+                  "veh_00100"
+                ],
+                "first_t_s": 114.78,
+                "junction": "J_0_1",
+                "category": "in_junction_crossing"
+              },
+              {
+                "pair": [
+                  "veh_00111",
+                  "veh_00119"
+                ],
+                "first_t_s": 128.26,
+                "junction": "J_0_0",
+                "category": "in_junction_merging"
+              },
+              {
+                "pair": [
+                  "veh_00111",
+                  "veh_00114"
+                ],
+                "first_t_s": 129.6,
+                "junction": "J_0_0",
+                "category": "in_junction_merging"
+              },
+              {
+                "pair": [
+                  "veh_00110",
+                  "veh_00114"
+                ],
+                "first_t_s": 132.98,
+                "junction": "J_0_0",
+                "category": "in_junction_crossing"
+              }
+            ],
+            "raw_run_sha256": "0aa308d05606d3806b00e82ba76cee0454b78290ae042e67d3779125b461eabe"
+          },
+          "neural_dbn_meu_arrival_overlap": {
+            "mean_delay_s": 28.56155215757659,
+            "p95_delay_s": 62.05300703609018,
+            "n_total": 121,
+            "n_completed": 115,
+            "unfinished_ids": [
+              "veh_00074",
+              "veh_00100",
+              "veh_00110",
+              "veh_00111",
+              "veh_00115",
+              "veh_00119"
+            ],
+            "colliding_pairs": 21,
+            "teleports": 0,
+            "contacts": [
+              {
+                "pair": [
+                  "veh_00036",
+                  "veh_00040"
+                ],
+                "first_t_s": 42.72,
+                "junction": "J_0_0",
+                "category": "in_junction_merging"
+              },
+              {
+                "pair": [
+                  "veh_00006",
+                  "veh_00036"
+                ],
+                "first_t_s": 45.8,
+                "junction": "J_0_0",
+                "category": "in_junction_crossing"
+              },
+              {
+                "pair": [
+                  "veh_00024",
+                  "veh_00062"
+                ],
+                "first_t_s": 55.74,
+                "junction": "J_0_1",
+                "category": "in_junction_crossing"
+              },
+              {
+                "pair": [
+                  "veh_00039",
+                  "veh_00062"
+                ],
+                "first_t_s": 58.16,
+                "junction": "J_0_1",
+                "category": "in_junction_crossing"
+              },
+              {
+                "pair": [
+                  "veh_00013",
+                  "veh_00062"
+                ],
+                "first_t_s": 62.72,
+                "junction": "J_0_1",
+                "category": "in_junction_merging"
+              },
+              {
+                "pair": [
+                  "veh_00049",
+                  "veh_00061"
+                ],
+                "first_t_s": 64.24,
+                "junction": "J_0_0",
+                "category": "in_junction_merging"
+              },
+              {
+                "pair": [
+                  "veh_00034",
+                  "veh_00036"
+                ],
+                "first_t_s": 64.68,
+                "junction": "J_0_1",
+                "category": "in_junction_crossing"
+              },
+              {
+                "pair": [
+                  "veh_00049",
+                  "veh_00075"
+                ],
+                "first_t_s": 66.0,
+                "junction": "J_0_0",
+                "category": "in_junction_merging"
+              },
+              {
+                "pair": [
+                  "veh_00053",
+                  "veh_00061"
+                ],
+                "first_t_s": 76.42,
+                "junction": "J_0_0",
+                "category": "in_junction_merging"
+              },
+              {
+                "pair": [
+                  "veh_00053",
+                  "veh_00081"
+                ],
+                "first_t_s": 81.26,
+                "junction": "J_0_0",
+                "category": "in_junction_crossing"
+              },
+              {
+                "pair": [
+                  "veh_00055",
+                  "veh_00056"
+                ],
+                "first_t_s": 82.34,
+                "junction": "J_0_1",
+                "category": "in_junction_crossing"
+              },
+              {
+                "pair": [
+                  "veh_00053",
+                  "veh_00062"
+                ],
+                "first_t_s": 83.32,
+                "junction": "J_0_0",
+                "category": "in_junction_crossing"
+              },
+              {
+                "pair": [
+                  "veh_00064",
+                  "veh_00065"
+                ],
+                "first_t_s": 88.84,
+                "junction": "J_0_0",
+                "category": "in_junction_crossing"
+              },
+              {
+                "pair": [
+                  "veh_00062",
+                  "veh_00064"
+                ],
+                "first_t_s": 92.88,
+                "junction": "J_0_0",
+                "category": "in_junction_crossing"
+              },
+              {
+                "pair": [
+                  "veh_00064",
+                  "veh_00082"
+                ],
+                "first_t_s": 98.48,
+                "junction": "J_0_0",
+                "category": "in_junction_merging"
+              },
+              {
+                "pair": [
+                  "veh_00013",
+                  "veh_00086"
+                ],
+                "first_t_s": 102.3,
+                "junction": "J_0_0",
+                "category": "in_junction_merging"
+              },
+              {
+                "pair": [
+                  "veh_00103",
+                  "veh_00110"
+                ],
+                "first_t_s": 112.8,
+                "junction": "J_0_1",
+                "category": "in_junction_crossing"
+              },
+              {
+                "pair": [
+                  "veh_00088",
+                  "veh_00104"
+                ],
+                "first_t_s": 112.88,
+                "junction": "J_0_0",
+                "category": "in_junction_merging"
+              },
+              {
+                "pair": [
+                  "veh_00064",
+                  "veh_00103"
+                ],
+                "first_t_s": 114.44,
+                "junction": "J_0_1",
+                "category": "in_junction_crossing"
+              },
+              {
+                "pair": [
+                  "veh_00105",
+                  "veh_00111"
+                ],
+                "first_t_s": 115.56,
+                "junction": "J_0_0",
+                "category": "in_junction_crossing"
+              },
+              {
+                "pair": [
+                  "veh_00074",
+                  "veh_00110"
+                ],
+                "first_t_s": 315.22,
+                "junction": "J_0_0",
+                "category": "in_junction_same_movement_follow"
+              }
+            ],
+            "raw_run_sha256": "50fd1bbae369675143af198ac827325c38593d2ae1fcf0eef7cc2260032f9406"
+          },
+          "neural_dbn_meu_crossing_boundary": {
+            "mean_delay_s": 54.064412046646964,
+            "p95_delay_s": 337.1362338376508,
+            "n_total": 121,
+            "n_completed": 105,
+            "unfinished_ids": [
+              "veh_00013",
+              "veh_00038",
+              "veh_00053",
+              "veh_00065",
+              "veh_00073",
+              "veh_00074",
+              "veh_00087",
+              "veh_00098",
+              "veh_00100",
+              "veh_00105",
+              "veh_00108",
+              "veh_00110",
+              "veh_00111",
+              "veh_00114",
+              "veh_00115",
+              "veh_00119"
+            ],
+            "colliding_pairs": 7,
+            "teleports": 0,
+            "contacts": [
+              {
+                "pair": [
+                  "veh_00036",
+                  "veh_00040"
+                ],
+                "first_t_s": 42.72,
+                "junction": "J_0_0",
+                "category": "in_junction_merging"
+              },
+              {
+                "pair": [
+                  "veh_00049",
+                  "veh_00064"
+                ],
+                "first_t_s": 60.72,
+                "junction": "J_0_0",
+                "category": "in_junction_merging"
+              },
+              {
+                "pair": [
+                  "veh_00055",
+                  "veh_00064"
+                ],
+                "first_t_s": 61.8,
+                "junction": "J_0_0",
+                "category": "in_junction_merging"
+              },
+              {
+                "pair": [
+                  "veh_00064",
+                  "veh_00075"
+                ],
+                "first_t_s": 65.74,
+                "junction": "J_0_0",
+                "category": "in_junction_merging"
+              },
+              {
+                "pair": [
+                  "veh_00082",
+                  "veh_00088"
+                ],
+                "first_t_s": 83.02,
+                "junction": "J_0_0",
+                "category": "in_junction_merging"
+              },
+              {
+                "pair": [
+                  "veh_00013",
+                  "veh_00038"
+                ],
+                "first_t_s": 93.3,
+                "junction": "J_0_0",
+                "category": "in_junction_diverging"
+              },
+              {
+                "pair": [
+                  "veh_00074",
+                  "veh_00108"
+                ],
+                "first_t_s": 99.72,
+                "junction": "J_0_1",
+                "category": "in_junction_merging"
+              }
+            ],
+            "raw_run_sha256": "b4777fcd3b57a92ecb5fee182ccb60759e86ac8897c82432b057ded21f7d3fa7"
+          }
+        },
+        "cohort_sha256": "c9419322a58c9782b9acbace38bfad17ea96eb7d3dd6c2e60eff185c6c2c7722",
+        "vehicle_specs_sha256": "cd374c8af02466d6c7c01274a7b888de173a7e8bea16900af3cab62c7fd17807",
+        "routes_and_arrivals_sha256": "fa9bdc076f81da3bd019f0b0342654a713832e05409c1167891d22a233de09ca"
+      },
+      {
+        "id": 5012,
+        "controllers": {
+          "neural_dbn_meu": {
+            "mean_delay_s": 6.43546713875242,
+            "p95_delay_s": 15.981805841411497,
+            "n_total": 102,
+            "n_completed": 102,
+            "unfinished_ids": [],
+            "colliding_pairs": 0,
+            "teleports": 0,
+            "contacts": [],
+            "raw_run_sha256": "cf3e4c7da3f27fed51cbb8f70f660bb1cfec508e3088cbd1410340c02c824b78"
+          },
+          "neural_dbn_meu_arrival_overlap": {
+            "mean_delay_s": 5.403590000187108,
+            "p95_delay_s": 13.522157741751554,
+            "n_total": 102,
+            "n_completed": 102,
+            "unfinished_ids": [],
+            "colliding_pairs": 2,
+            "teleports": 0,
+            "contacts": [
+              {
+                "pair": [
+                  "veh_00009",
+                  "veh_00020"
+                ],
+                "first_t_s": 20.0,
+                "junction": "J_2_1",
+                "category": "in_junction_crossing"
+              },
+              {
+                "pair": [
+                  "veh_00010",
+                  "veh_00019"
+                ],
+                "first_t_s": 28.12,
+                "junction": "J_2_0",
+                "category": "in_junction_crossing"
+              }
+            ],
+            "raw_run_sha256": "b6d2ac8a40299c34fc9a9828d1d4abf1a746f83085160abb442f6c54803f2277"
+          },
+          "neural_dbn_meu_crossing_boundary": {
+            "mean_delay_s": 5.518604420567773,
+            "p95_delay_s": 13.849300076512941,
+            "n_total": 102,
+            "n_completed": 102,
+            "unfinished_ids": [],
+            "colliding_pairs": 2,
+            "teleports": 0,
+            "contacts": [
+              {
+                "pair": [
+                  "veh_00009",
+                  "veh_00020"
+                ],
+                "first_t_s": 20.0,
+                "junction": "J_2_1",
+                "category": "in_junction_crossing"
+              },
+              {
+                "pair": [
+                  "veh_00042",
+                  "veh_00044"
+                ],
+                "first_t_s": 44.58,
+                "junction": "J_2_0",
+                "category": "in_junction_same_movement_follow"
+              }
+            ],
+            "raw_run_sha256": "207ce91674232d3bc218054c0033a45a59776aaca7de6f34efea14f07666d463"
+          }
+        },
+        "cohort_sha256": "891b98d9bb55144cb1d1edd858ffaa99db774bc65d9d6ffa0d4981e486995a38",
+        "vehicle_specs_sha256": "142a5762b87eb408c7a7d1fa677b99cf9635b50c8c34c90d7f6c0fdfe269f960",
+        "routes_and_arrivals_sha256": "248bece7c6c5befbf1b38edd2fde759dc234067ee444effa380dab6b982f4cd7"
+      },
+      {
+        "id": 5014,
+        "controllers": {
+          "neural_dbn_meu": {
+            "mean_delay_s": 9.345505113654434,
+            "p95_delay_s": 20.77336867969133,
+            "n_total": 109,
+            "n_completed": 109,
+            "unfinished_ids": [],
+            "colliding_pairs": 1,
+            "teleports": 0,
+            "contacts": [
+              {
+                "pair": [
+                  "veh_00038",
+                  "veh_00052"
+                ],
+                "first_t_s": 59.78,
+                "junction": "J_2_1",
+                "category": "in_junction_crossing"
+              }
+            ],
+            "raw_run_sha256": "499420d3730806575a36a2d58fc33ec60bd0982ef4833806e9818f99bf09788e"
+          },
+          "neural_dbn_meu_arrival_overlap": {
+            "mean_delay_s": 7.454778037655081,
+            "p95_delay_s": 15.574099707766354,
+            "n_total": 109,
+            "n_completed": 109,
+            "unfinished_ids": [],
+            "colliding_pairs": 2,
+            "teleports": 0,
+            "contacts": [
+              {
+                "pair": [
+                  "veh_00001",
+                  "veh_00017"
+                ],
+                "first_t_s": 40.68,
+                "junction": "J_1_2",
+                "category": "in_junction_merging"
+              },
+              {
+                "pair": [
+                  "veh_00055",
+                  "veh_00073"
+                ],
+                "first_t_s": 74.34,
+                "junction": "J_0_1",
+                "category": "in_junction_crossing"
+              }
+            ],
+            "raw_run_sha256": "ec99ba849d1f57e2ac24c27f34bb4ec3b95a1e42c5a54cb81969a47ad1e93ff5"
+          },
+          "neural_dbn_meu_crossing_boundary": {
+            "mean_delay_s": 7.704009734472462,
+            "p95_delay_s": 17.30887582363182,
+            "n_total": 109,
+            "n_completed": 109,
+            "unfinished_ids": [],
+            "colliding_pairs": 1,
+            "teleports": 0,
+            "contacts": [
+              {
+                "pair": [
+                  "veh_00001",
+                  "veh_00017"
+                ],
+                "first_t_s": 40.68,
+                "junction": "J_1_2",
+                "category": "in_junction_merging"
+              }
+            ],
+            "raw_run_sha256": "41726b390108a37e214c2a3de578e4cbf6c4728ae365a8e9eeb6d7afd21e8c69"
+          }
+        },
+        "cohort_sha256": "43a67d1d1b3735eccdd7e3ed6ac719fb94fdac772aad70107f39b620e7cdeafa",
+        "vehicle_specs_sha256": "dbe9178ffe8c1612fdb9953fb3aa4af5705244a03fa0a184bc9c1da39f00fff7",
+        "routes_and_arrivals_sha256": "6d084b685f6828e5249eb19737aca224795f38fb7e6c78a1406aec09296a5806"
+      },
+      {
+        "id": 5019,
+        "controllers": {
+          "neural_dbn_meu": {
+            "mean_delay_s": 7.450398515457518,
+            "p95_delay_s": 17.25188161376137,
+            "n_total": 121,
+            "n_completed": 121,
+            "unfinished_ids": [],
+            "colliding_pairs": 2,
+            "teleports": 0,
+            "contacts": [
+              {
+                "pair": [
+                  "veh_00016",
+                  "veh_00045"
+                ],
+                "first_t_s": 46.38,
+                "junction": "J_2_0",
+                "category": "in_junction_crossing"
+              },
+              {
+                "pair": [
+                  "veh_00062",
+                  "veh_00090"
+                ],
+                "first_t_s": 85.96,
+                "junction": "J_0_0",
+                "category": "in_junction_crossing"
+              }
+            ],
+            "raw_run_sha256": "55140cea16ca5a226f3b8985e1c49e282913ec07d225f0fb695db38c0623152f"
+          },
+          "neural_dbn_meu_arrival_overlap": {
+            "mean_delay_s": 6.541955200577942,
+            "p95_delay_s": 15.353491387197643,
+            "n_total": 121,
+            "n_completed": 121,
+            "unfinished_ids": [],
+            "colliding_pairs": 3,
+            "teleports": 0,
+            "contacts": [
+              {
+                "pair": [
+                  "veh_00035",
+                  "veh_00078"
+                ],
+                "first_t_s": 72.66,
+                "junction": "J_2_0",
+                "category": "in_junction_crossing"
+              },
+              {
+                "pair": [
+                  "veh_00060",
+                  "veh_00094"
+                ],
+                "first_t_s": 83.38,
+                "junction": "J_2_0",
+                "category": "in_junction_crossing"
+              },
+              {
+                "pair": [
+                  "veh_00060",
+                  "veh_00067"
+                ],
+                "first_t_s": 83.72,
+                "junction": "J_2_0",
+                "category": "in_junction_crossing"
+              }
+            ],
+            "raw_run_sha256": "96844b117370898409cde8b83f598a678aec3bac992d61eec0e1e6510b7cae46"
+          },
+          "neural_dbn_meu_crossing_boundary": {
+            "mean_delay_s": 5.23313693278779,
+            "p95_delay_s": 12.383537377545586,
+            "n_total": 121,
+            "n_completed": 121,
+            "unfinished_ids": [],
+            "colliding_pairs": 0,
+            "teleports": 0,
+            "contacts": [],
+            "raw_run_sha256": "36d2b93f1c10211fb8757752d98380195fc2cc5b7a6b1c01ea96fcf4d283fb64"
+          }
+        },
+        "cohort_sha256": "c2b4c01915ab77be417cc2b1b078de42128a2d7834a5086f34d355000d03f5ce",
+        "vehicle_specs_sha256": "563222599f0162e0881ffee01e2cf3e8ec0c1eadccd91fde0f16fa0e543086c3",
+        "routes_and_arrivals_sha256": "63de4f413b52b5aaf563a94d2bf1a3d9eeedbf83a6c2ff4bf3e3efd31ca48fc2"
+      },
+      {
+        "id": 5021,
+        "controllers": {
+          "neural_dbn_meu": {
+            "mean_delay_s": 7.896570595880893,
+            "p95_delay_s": 18.822171854528467,
+            "n_total": 125,
+            "n_completed": 125,
+            "unfinished_ids": [],
+            "colliding_pairs": 2,
+            "teleports": 0,
+            "contacts": [
+              {
+                "pair": [
+                  "veh_00026",
+                  "veh_00033"
+                ],
+                "first_t_s": 39.36,
+                "junction": "J_2_0",
+                "category": "in_junction_crossing"
+              },
+              {
+                "pair": [
+                  "veh_00066",
+                  "veh_00075"
+                ],
+                "first_t_s": 73.34,
+                "junction": "J_0_0",
+                "category": "in_junction_merging"
+              }
+            ],
+            "raw_run_sha256": "9917b225dba2ab5919a123f9d1b57bffddf3a8fcdb30dde64c7edeaf146cbdce"
+          },
+          "neural_dbn_meu_arrival_overlap": {
+            "mean_delay_s": 9.120659526394235,
+            "p95_delay_s": 24.555353197448166,
+            "n_total": 125,
+            "n_completed": 125,
+            "unfinished_ids": [],
+            "colliding_pairs": 12,
+            "teleports": 0,
+            "contacts": [
+              {
+                "pair": [
+                  "veh_00039",
+                  "veh_00040"
+                ],
+                "first_t_s": 45.54,
+                "junction": "J_0_0",
+                "category": "in_junction_merging"
+              },
+              {
+                "pair": [
+                  "veh_00040",
+                  "veh_00044"
+                ],
+                "first_t_s": 48.32,
+                "junction": "J_0_0",
+                "category": "in_junction_merging"
+              },
+              {
+                "pair": [
+                  "veh_00000",
+                  "veh_00001"
+                ],
+                "first_t_s": 48.34,
+                "junction": "J_0_1",
+                "category": "in_junction_crossing"
+              },
+              {
+                "pair": [
+                  "veh_00001",
+                  "veh_00068"
+                ],
+                "first_t_s": 68.9,
+                "junction": "J_0_0",
+                "category": "in_junction_crossing"
+              },
+              {
+                "pair": [
+                  "veh_00032",
+                  "veh_00082"
+                ],
+                "first_t_s": 75.96,
+                "junction": "J_0_1",
+                "category": "in_junction_crossing"
+              },
+              {
+                "pair": [
+                  "veh_00056",
+                  "veh_00063"
+                ],
+                "first_t_s": 84.7,
+                "junction": "J_0_1",
+                "category": "in_junction_crossing"
+              },
+              {
+                "pair": [
+                  "veh_00042",
+                  "veh_00056"
+                ],
+                "first_t_s": 84.9,
+                "junction": "J_0_1",
+                "category": "in_junction_crossing"
+              },
+              {
+                "pair": [
+                  "veh_00063",
+                  "veh_00093"
+                ],
+                "first_t_s": 86.66,
+                "junction": "J_0_1",
+                "category": "in_junction_crossing"
+              },
+              {
+                "pair": [
+                  "veh_00081",
+                  "veh_00093"
+                ],
+                "first_t_s": 90.06,
+                "junction": "J_0_1",
+                "category": "in_junction_crossing"
+              },
+              {
+                "pair": [
+                  "veh_00066",
+                  "veh_00093"
+                ],
+                "first_t_s": 91.92,
+                "junction": "J_0_1",
+                "category": "in_junction_crossing"
+              },
+              {
+                "pair": [
+                  "veh_00093",
+                  "veh_00095"
+                ],
+                "first_t_s": 93.56,
+                "junction": "J_0_1",
+                "category": "in_junction_crossing"
+              },
+              {
+                "pair": [
+                  "veh_00054",
+                  "veh_00094"
+                ],
+                "first_t_s": 102.2,
+                "junction": "J_0_1",
+                "category": "in_junction_merging"
+              }
+            ],
+            "raw_run_sha256": "5dd9a7bb2d317ad10551a928250e9b10114e5c0ef987e026e20577f9a7dd1c43"
+          },
+          "neural_dbn_meu_crossing_boundary": {
+            "mean_delay_s": 9.994244947240981,
+            "p95_delay_s": 30.087812267413753,
+            "n_total": 125,
+            "n_completed": 125,
+            "unfinished_ids": [],
+            "colliding_pairs": 2,
+            "teleports": 0,
+            "contacts": [
+              {
+                "pair": [
+                  "veh_00040",
+                  "veh_00044"
+                ],
+                "first_t_s": 48.34,
+                "junction": "J_0_0",
+                "category": "in_junction_merging"
+              },
+              {
+                "pair": [
+                  "veh_00040",
+                  "veh_00082"
+                ],
+                "first_t_s": 74.9,
+                "junction": "J_0_1",
+                "category": "in_junction_merging"
+              }
+            ],
+            "raw_run_sha256": "df81e27527a059865ae224639efb6df206c098bfdff6fd2f8045e16f786ce513"
+          }
+        },
+        "cohort_sha256": "7409b6791be3556abd0707b576b6f4bf1f44d5cd95e577b90c4c0262c5d2f7fe",
+        "vehicle_specs_sha256": "83cf232470bdcd3bf9d4542540c21c21e319ad49999e8d16e5f1311e1ba646ec",
+        "routes_and_arrivals_sha256": "a73818c8b7d465d02ce2f20db26ed395ac329697094b5581422590c71a4ea4ce"
+      },
+      {
+        "id": 5025,
+        "controllers": {
+          "neural_dbn_meu": {
+            "mean_delay_s": 8.745381551212143,
+            "p95_delay_s": 24.457289385525385,
+            "n_total": 103,
+            "n_completed": 103,
+            "unfinished_ids": [],
+            "colliding_pairs": 2,
+            "teleports": 0,
+            "contacts": [
+              {
+                "pair": [
+                  "veh_00033",
+                  "veh_00078"
+                ],
+                "first_t_s": 76.92,
+                "junction": "J_2_0",
+                "category": "in_junction_crossing"
+              },
+              {
+                "pair": [
+                  "veh_00049",
+                  "veh_00083"
+                ],
+                "first_t_s": 82.88,
+                "junction": "J_2_0",
+                "category": "in_junction_merging"
+              }
+            ],
+            "raw_run_sha256": "49dc5095dc2655cb0e91bf0dd039764624ea042ee9c445238cb06217a7a1081e"
+          },
+          "neural_dbn_meu_arrival_overlap": {
+            "mean_delay_s": 5.813802848624763,
+            "p95_delay_s": 17.64503277590672,
+            "n_total": 103,
+            "n_completed": 103,
+            "unfinished_ids": [],
+            "colliding_pairs": 1,
+            "teleports": 0,
+            "contacts": [
+              {
+                "pair": [
+                  "veh_00054",
+                  "veh_00080"
+                ],
+                "first_t_s": 83.62,
+                "junction": "J_2_0",
+                "category": "in_junction_crossing"
+              }
+            ],
+            "raw_run_sha256": "6134485deb0b3d0efc7b3115e6854f2cdf843b53b797583ea2ab6b701beac2a3"
+          },
+          "neural_dbn_meu_crossing_boundary": {
+            "mean_delay_s": 7.2957469610701144,
+            "p95_delay_s": 21.414798311875504,
+            "n_total": 103,
+            "n_completed": 103,
+            "unfinished_ids": [],
+            "colliding_pairs": 0,
+            "teleports": 0,
+            "contacts": [],
+            "raw_run_sha256": "6b278379ec1b58419e19ab0df02ff2f2b79e1af4b3c68f3b5b020382b730527b"
+          }
+        },
+        "cohort_sha256": "c3e207afb42bb72ee172590eb8bea7f6ee301efaec2a795566862dd49a17ee59",
+        "vehicle_specs_sha256": "d4cc35cfd70f8ac1f68c84d9f97190ff54774e2846bb68b187b0e9d22e0d23ac",
+        "routes_and_arrivals_sha256": "d94cec88d9ceb100500119568c65582255ff2f6e8040bab2cde22bfe4190d879"
+      },
+      {
+        "id": 5026,
+        "controllers": {
+          "neural_dbn_meu": {
+            "mean_delay_s": 10.448676245091667,
+            "p95_delay_s": 23.488712209605684,
+            "n_total": 114,
+            "n_completed": 114,
+            "unfinished_ids": [],
+            "colliding_pairs": 5,
+            "teleports": 0,
+            "contacts": [
+              {
+                "pair": [
+                  "veh_00007",
+                  "veh_00019"
+                ],
+                "first_t_s": 61.9,
+                "junction": "J_1_0",
+                "category": "in_junction_crossing"
+              },
+              {
+                "pair": [
+                  "veh_00048",
+                  "veh_00067"
+                ],
+                "first_t_s": 86.98,
+                "junction": "J_0_1",
+                "category": "in_junction_merging"
+              },
+              {
+                "pair": [
+                  "veh_00062",
+                  "veh_00102"
+                ],
+                "first_t_s": 102.64,
+                "junction": "J_1_0",
+                "category": "in_junction_crossing"
+              },
+              {
+                "pair": [
+                  "veh_00062",
+                  "veh_00094"
+                ],
+                "first_t_s": 103.78,
+                "junction": "J_1_0",
+                "category": "in_junction_merging"
+              },
+              {
+                "pair": [
+                  "veh_00062",
+                  "veh_00090"
+                ],
+                "first_t_s": 103.86,
+                "junction": "J_1_0",
+                "category": "in_junction_crossing"
+              }
+            ],
+            "raw_run_sha256": "1c86c398f3d706d3fc8d28ca2d8fa0848c5ec2aca394e8f03f17e4330194fd95"
+          },
+          "neural_dbn_meu_arrival_overlap": {
+            "mean_delay_s": 7.158143478666108,
+            "p95_delay_s": 17.17875496610301,
+            "n_total": 114,
+            "n_completed": 114,
+            "unfinished_ids": [],
+            "colliding_pairs": 5,
+            "teleports": 0,
+            "contacts": [
+              {
+                "pair": [
+                  "veh_00002",
+                  "veh_00056"
+                ],
+                "first_t_s": 66.78,
+                "junction": "J_0_0",
+                "category": "in_junction_crossing"
+              },
+              {
+                "pair": [
+                  "veh_00040",
+                  "veh_00062"
+                ],
+                "first_t_s": 68.06,
+                "junction": "J_2_1",
+                "category": "in_junction_crossing"
+              },
+              {
+                "pair": [
+                  "veh_00022",
+                  "veh_00040"
+                ],
+                "first_t_s": 70.34,
+                "junction": "J_2_1",
+                "category": "in_junction_crossing"
+              },
+              {
+                "pair": [
+                  "veh_00007",
+                  "veh_00058"
+                ],
+                "first_t_s": 73.95250776405004,
+                "junction": "J_0_0",
+                "category": "in_junction_crossing"
+              },
+              {
+                "pair": [
+                  "veh_00067",
+                  "veh_00081"
+                ],
+                "first_t_s": 80.2,
+                "junction": "J_0_0",
+                "category": "in_junction_crossing"
+              }
+            ],
+            "raw_run_sha256": "96da3525186d982c09d91beddd3e2a4a36c2a8ec9a89fecbfdb95e63ecd054df"
+          },
+          "neural_dbn_meu_crossing_boundary": {
+            "mean_delay_s": 7.873340223203037,
+            "p95_delay_s": 18.612489821024425,
+            "n_total": 114,
+            "n_completed": 114,
+            "unfinished_ids": [],
+            "colliding_pairs": 0,
+            "teleports": 0,
+            "contacts": [],
+            "raw_run_sha256": "55572dcb4d6cfc7253cb9f1e22d1be4d0af2a80d1fbc22948c34dc2f2cbd92f1"
+          }
+        },
+        "cohort_sha256": "38f892d5771058dcd4e407552a74f26081d2f6a0bb5e01f238abca57b75359ad",
+        "vehicle_specs_sha256": "0651d8d7602c8813a4a7e67e6b4233e4d0a7419fa9b88cfe784e308099af41f3",
+        "routes_and_arrivals_sha256": "4fffb708dcffe238727e0fd8bd0b30930744e5a6735b72cb908614d08f66fabf"
+      },
+      {
+        "id": 5028,
+        "controllers": {
+          "neural_dbn_meu": {
+            "mean_delay_s": 5.590490605362121,
+            "p95_delay_s": 18.093751072961787,
+            "n_total": 99,
+            "n_completed": 99,
+            "unfinished_ids": [],
+            "colliding_pairs": 1,
+            "teleports": 0,
+            "contacts": [
+              {
+                "pair": [
+                  "veh_00038",
+                  "veh_00041"
+                ],
+                "first_t_s": 75.46,
+                "junction": "J_2_1",
+                "category": "in_junction_merging"
+              }
+            ],
+            "raw_run_sha256": "40b156535d85e3d3cd7c066972340fedb110983039258a13c0b37d2ae7d63d88"
+          },
+          "neural_dbn_meu_arrival_overlap": {
+            "mean_delay_s": 4.345098863216844,
+            "p95_delay_s": 11.9581803917689,
+            "n_total": 99,
+            "n_completed": 99,
+            "unfinished_ids": [],
+            "colliding_pairs": 0,
+            "teleports": 0,
+            "contacts": [],
+            "raw_run_sha256": "1212aaee930f6f1a4785e9c177a97c93bcc0e126e897050a092379bedc29eda8"
+          },
+          "neural_dbn_meu_crossing_boundary": {
+            "mean_delay_s": 4.6875429909117665,
+            "p95_delay_s": 11.227522597872731,
+            "n_total": 99,
+            "n_completed": 99,
+            "unfinished_ids": [],
+            "colliding_pairs": 0,
+            "teleports": 0,
+            "contacts": [],
+            "raw_run_sha256": "efde8a987df0691d70b02bde027e3410220c8d3e021cdbba26803004ea215b3f"
+          }
+        },
+        "cohort_sha256": "981e50919b0c60683cd3f88ef774f884669101fde82cf1eaefa9a6c2f3a1fb3a",
+        "vehicle_specs_sha256": "7b3eac6e1cd83c344a79a8df3d2fc97898e2ec5cb1479e934bf9f41a1e2db92e",
+        "routes_and_arrivals_sha256": "81fe900c3d7d97269ea2d59dbe2f91f54759ad74ef316a5bb74ba02f640bb196"
+      }
+    ]
+  },
+  "berlin": {
+    "pooled": {
+      "neural_dbn_meu": {
+        "mean_delay_s": 8.163377499993848,
+        "p95_delay_s": 18.634364471415857,
+        "n_total": 499,
+        "n_completed": 497,
+        "colliding_pairs": 9,
+        "collision_categories": {
+          "inter_junction_short_stub_or_adjacent_approach": 2,
+          "in_junction_merging": 3,
+          "in_junction_crossing": 4
+        },
+        "collision_free_runs": 0,
+        "teleports": 0
+      },
+      "neural_dbn_meu_arrival_overlap": {
+        "mean_delay_s": 6.988964690514843,
+        "p95_delay_s": 16.000155040197743,
+        "n_total": 499,
+        "n_completed": 497,
+        "colliding_pairs": 13,
+        "collision_categories": {
+          "in_junction_merging": 6,
+          "inter_junction_short_stub_or_adjacent_approach": 2,
+          "in_junction_same_movement_follow": 1,
+          "in_junction_crossing": 4
+        },
+        "collision_free_runs": 0,
+        "teleports": 0
+      },
+      "neural_dbn_meu_crossing_boundary": {
+        "mean_delay_s": 23.33548866244644,
+        "p95_delay_s": 187.21672946636977,
+        "n_total": 499,
+        "n_completed": 463,
+        "colliding_pairs": 89,
+        "collision_categories": {
+          "in_junction_merging": 8,
+          "inter_junction_short_stub_or_adjacent_approach": 3,
+          "midblock_same_lane_follow": 76,
+          "in_junction_crossing": 2
+        },
+        "collision_free_runs": 0,
+        "teleports": 0
+      }
+    },
+    "boundary_vs": {
+      "neural_dbn_meu": {
+        "mean_delay_change_pct": 185.85580738443159,
+        "runs_with_lower_mean_delay": 4,
+        "new_pair_count": 85,
+        "removed_pair_count": 5,
+        "retained_pair_count": 4
+      },
+      "neural_dbn_meu_arrival_overlap": {
+        "mean_delay_change_pct": 233.89049302418826,
+        "runs_with_lower_mean_delay": 0,
+        "new_pair_count": 79,
+        "removed_pair_count": 3,
+        "retained_pair_count": 10
+      }
+    },
+    "trips_completed_by_all": {
+      "neural_dbn_meu": {
+        "trips": 463,
+        "mean_delay_s": 8.234505106594264,
+        "p95_delay_s": 18.700914342452652
+      },
+      "neural_dbn_meu_arrival_overlap": {
+        "trips": 463,
+        "mean_delay_s": 7.028762747475498,
+        "p95_delay_s": 16.021810328043085
+      },
+      "neural_dbn_meu_crossing_boundary": {
+        "trips": 463,
+        "mean_delay_s": 7.085400861412892,
+        "p95_delay_s": 16.074971603396566
+      }
+    },
+    "episodes": [
+      {
+        "id": 0,
+        "controllers": {
+          "neural_dbn_meu": {
+            "mean_delay_s": 7.472777234443245,
+            "p95_delay_s": 18.709233076332254,
+            "n_total": 101,
+            "n_completed": 101,
+            "unfinished_ids": [],
+            "colliding_pairs": 3,
+            "teleports": 0,
+            "contacts": [
+              {
+                "pair": [
+                  "berlin_doerpfeldstr_w0_0055",
+                  "berlin_doerpfeldstr_w0_0057"
+                ],
+                "first_t_s": 172.12,
+                "junction": "cluster1906421961_1906421962",
+                "category": "inter_junction_short_stub_or_adjacent_approach"
+              },
+              {
+                "pair": [
+                  "berlin_doerpfeldstr_w0_0060",
+                  "berlin_doerpfeldstr_w0_0067"
+                ],
+                "first_t_s": 159.24,
+                "junction": "cluster_101333380_1652675105_1704693841_2169462573_#17more",
+                "category": "in_junction_merging"
+              },
+              {
+                "pair": [
+                  "berlin_doerpfeldstr_w0_0082",
+                  "berlin_doerpfeldstr_w0_0084"
+                ],
+                "first_t_s": 221.3,
+                "junction": "cluster1906421961_1906421962",
+                "category": "inter_junction_short_stub_or_adjacent_approach"
+              }
+            ],
+            "raw_run_sha256": "cb2df98369ea58fd2ffe1730743d683f77fba054aa79c2416daf18d9e054606f"
+          },
+          "neural_dbn_meu_arrival_overlap": {
+            "mean_delay_s": 6.290317005367381,
+            "p95_delay_s": 14.726854776746961,
+            "n_total": 101,
+            "n_completed": 101,
+            "unfinished_ids": [],
+            "colliding_pairs": 3,
+            "teleports": 0,
+            "contacts": [
+              {
+                "pair": [
+                  "berlin_doerpfeldstr_w0_0027",
+                  "berlin_doerpfeldstr_w0_0051"
+                ],
+                "first_t_s": 102.04,
+                "junction": "cluster_101333380_1652675105_1704693841_2169462573_#17more",
+                "category": "in_junction_merging"
+              },
+              {
+                "pair": [
+                  "berlin_doerpfeldstr_w0_0055",
+                  "berlin_doerpfeldstr_w0_0057"
+                ],
+                "first_t_s": 171.26,
+                "junction": "cluster1906421961_1906421962",
+                "category": "inter_junction_short_stub_or_adjacent_approach"
+              },
+              {
+                "pair": [
+                  "berlin_doerpfeldstr_w0_0082",
+                  "berlin_doerpfeldstr_w0_0084"
+                ],
+                "first_t_s": 220.4,
+                "junction": "cluster1906421961_1906421962",
+                "category": "inter_junction_short_stub_or_adjacent_approach"
+              }
+            ],
+            "raw_run_sha256": "259cecdfa58e14ede365b57cbd92d116b327f0a9e6763a5f8050906bb79d7c88"
+          },
+          "neural_dbn_meu_crossing_boundary": {
+            "mean_delay_s": 6.293528746147343,
+            "p95_delay_s": 14.726854776746961,
+            "n_total": 101,
+            "n_completed": 101,
+            "unfinished_ids": [],
+            "colliding_pairs": 3,
+            "teleports": 0,
+            "contacts": [
+              {
+                "pair": [
+                  "berlin_doerpfeldstr_w0_0027",
+                  "berlin_doerpfeldstr_w0_0051"
+                ],
+                "first_t_s": 102.04,
+                "junction": "cluster_101333380_1652675105_1704693841_2169462573_#17more",
+                "category": "in_junction_merging"
+              },
+              {
+                "pair": [
+                  "berlin_doerpfeldstr_w0_0055",
+                  "berlin_doerpfeldstr_w0_0057"
+                ],
+                "first_t_s": 171.26,
+                "junction": "cluster1906421961_1906421962",
+                "category": "inter_junction_short_stub_or_adjacent_approach"
+              },
+              {
+                "pair": [
+                  "berlin_doerpfeldstr_w0_0082",
+                  "berlin_doerpfeldstr_w0_0084"
+                ],
+                "first_t_s": 220.4,
+                "junction": "cluster1906421961_1906421962",
+                "category": "inter_junction_short_stub_or_adjacent_approach"
+              }
+            ],
+            "raw_run_sha256": "0812820c1a08b3ebb0e27f0f40fa5e5615dadbf7cd1869454b3ae7ba0c89a252"
+          }
+        },
+        "cohort_sha256": "bd577d715d176eecaa894f7e7ce6327761287dabe27e7f6a410f2b4beef109e7",
+        "vehicle_specs_sha256": "585e487beed296c008bd989bf52a09967c01e5f030f02e1efc738f74f22db2b1",
+        "routes_and_arrivals_sha256": "505f73ef119585942bae605460fabc01ed4aef5b1304d04586041fd418763743",
+        "source_ids_sha256": "959a7526ff48fd5544a7a879f313e7c46f59e4c22264ba8b292072177fa1f33d",
+        "source_window_s": [
+          50400.0,
+          50580.0
+        ]
+      },
+      {
+        "id": 1,
+        "controllers": {
+          "neural_dbn_meu": {
+            "mean_delay_s": 9.341770636995237,
+            "p95_delay_s": 18.26649286953177,
+            "n_total": 103,
+            "n_completed": 102,
+            "unfinished_ids": [
+              "berlin_doerpfeldstr_w1_0094"
+            ],
+            "colliding_pairs": 1,
+            "teleports": 0,
+            "contacts": [
+              {
+                "pair": [
+                  "berlin_doerpfeldstr_w1_0005",
+                  "berlin_doerpfeldstr_w1_0025"
+                ],
+                "first_t_s": 81.76,
+                "junction": "1625633828",
+                "category": "in_junction_merging"
+              }
+            ],
+            "raw_run_sha256": "de712167328622993e900db05d2c8c6393dd76210821edd7d681b73379eead7d"
+          },
+          "neural_dbn_meu_arrival_overlap": {
+            "mean_delay_s": 8.035000318244984,
+            "p95_delay_s": 15.401949844261972,
+            "n_total": 103,
+            "n_completed": 102,
+            "unfinished_ids": [
+              "berlin_doerpfeldstr_w1_0094"
+            ],
+            "colliding_pairs": 1,
+            "teleports": 0,
+            "contacts": [
+              {
+                "pair": [
+                  "berlin_doerpfeldstr_w1_0088",
+                  "berlin_doerpfeldstr_w1_0089"
+                ],
+                "first_t_s": 213.6,
+                "junction": "cluster1906421961_1906421962",
+                "category": "in_junction_same_movement_follow"
+              }
+            ],
+            "raw_run_sha256": "8e5d4e779d7f87a0ce69d9c9cea6d5df97b145b17c3b5a86444364fbd01115a7"
+          },
+          "neural_dbn_meu_crossing_boundary": {
+            "mean_delay_s": 8.189227433809338,
+            "p95_delay_s": 16.919543111364955,
+            "n_total": 103,
+            "n_completed": 102,
+            "unfinished_ids": [
+              "berlin_doerpfeldstr_w1_0094"
+            ],
+            "colliding_pairs": 1,
+            "teleports": 0,
+            "contacts": [
+              {
+                "pair": [
+                  "berlin_doerpfeldstr_w1_0077",
+                  "berlin_doerpfeldstr_w1_0089"
+                ],
+                "first_t_s": 216.34,
+                "junction": "cluster1906421961_1906421962",
+                "category": "inter_junction_short_stub_or_adjacent_approach"
+              }
+            ],
+            "raw_run_sha256": "29223cdb1671199debf92822fbe92de0d9b6ee50197f164de1651c1178bfbb1e"
+          }
+        },
+        "cohort_sha256": "9f362dd177c3acbebfe3b6791263a88fef6f64095fb572b55e6589d8d4e4e8b1",
+        "vehicle_specs_sha256": "377f16c08b4c91ee5bb008f0e65fbae3f627b3b39b182f0ff6ec1ef0a8b31045",
+        "routes_and_arrivals_sha256": "d5a22a094d8a52937ebe2ace73fa449f3056b8b25f1011b2e5336390feb8399e",
+        "source_ids_sha256": "ffb5282bc3b473fcb531da22d1da32dec3a62eac7b7748c4c98acc3d3daf319b",
+        "source_window_s": [
+          51100.0,
+          51280.0
+        ]
+      },
+      {
+        "id": 2,
+        "controllers": {
+          "neural_dbn_meu": {
+            "mean_delay_s": 8.306873579303254,
+            "p95_delay_s": 18.372767331482933,
+            "n_total": 101,
+            "n_completed": 101,
+            "unfinished_ids": [],
+            "colliding_pairs": 3,
+            "teleports": 0,
+            "contacts": [
+              {
+                "pair": [
+                  "berlin_doerpfeldstr_w2_0019",
+                  "berlin_doerpfeldstr_w2_0023"
+                ],
+                "first_t_s": 69.32,
+                "junction": "cluster_1884227387_1884227390_1884227396_536402412_#2more",
+                "category": "in_junction_crossing"
+              },
+              {
+                "pair": [
+                  "berlin_doerpfeldstr_w2_0027",
+                  "berlin_doerpfeldstr_w2_0045"
+                ],
+                "first_t_s": 120.98,
+                "junction": "1625633828",
+                "category": "in_junction_merging"
+              },
+              {
+                "pair": [
+                  "berlin_doerpfeldstr_w2_0051",
+                  "berlin_doerpfeldstr_w2_0071"
+                ],
+                "first_t_s": 186.72,
+                "junction": "cluster_237253392_8345251169",
+                "category": "in_junction_crossing"
+              }
+            ],
+            "raw_run_sha256": "7bbc227b2dc4d84cdb3bd3805409320eb371fa464f446d00e514dd32e3ef9598"
+          },
+          "neural_dbn_meu_arrival_overlap": {
+            "mean_delay_s": 7.138102462022267,
+            "p95_delay_s": 13.882322456331849,
+            "n_total": 101,
+            "n_completed": 101,
+            "unfinished_ids": [],
+            "colliding_pairs": 6,
+            "teleports": 0,
+            "contacts": [
+              {
+                "pair": [
+                  "berlin_doerpfeldstr_w2_0011",
+                  "berlin_doerpfeldstr_w2_0036"
+                ],
+                "first_t_s": 72.16,
+                "junction": "cluster_101333380_1652675105_1704693841_2169462573_#17more",
+                "category": "in_junction_merging"
+              },
+              {
+                "pair": [
+                  "berlin_doerpfeldstr_w2_0019",
+                  "berlin_doerpfeldstr_w2_0023"
+                ],
+                "first_t_s": 68.82,
+                "junction": "cluster_1884227387_1884227390_1884227396_536402412_#2more",
+                "category": "in_junction_crossing"
+              },
+              {
+                "pair": [
+                  "berlin_doerpfeldstr_w2_0022",
+                  "berlin_doerpfeldstr_w2_0027"
+                ],
+                "first_t_s": 83.36,
+                "junction": "cluster_101333380_1652675105_1704693841_2169462573_#17more",
+                "category": "in_junction_crossing"
+              },
+              {
+                "pair": [
+                  "berlin_doerpfeldstr_w2_0057",
+                  "berlin_doerpfeldstr_w2_0068"
+                ],
+                "first_t_s": 158.12,
+                "junction": "cluster_101333380_1652675105_1704693841_2169462573_#17more",
+                "category": "in_junction_merging"
+              },
+              {
+                "pair": [
+                  "berlin_doerpfeldstr_w2_0057",
+                  "berlin_doerpfeldstr_w2_0069"
+                ],
+                "first_t_s": 159.76,
+                "junction": "cluster_101333380_1652675105_1704693841_2169462573_#17more",
+                "category": "in_junction_merging"
+              },
+              {
+                "pair": [
+                  "berlin_doerpfeldstr_w2_0070",
+                  "berlin_doerpfeldstr_w2_0079"
+                ],
+                "first_t_s": 178.0,
+                "junction": "cluster_101333380_1652675105_1704693841_2169462573_#17more",
+                "category": "in_junction_merging"
+              }
+            ],
+            "raw_run_sha256": "4278ca24ba6c385e249e5a5fc6a5e03b9ec211f4ebe7b73388f2ce92a8ee9919"
+          },
+          "neural_dbn_meu_crossing_boundary": {
+            "mean_delay_s": 87.65076158458655,
+            "p95_delay_s": 337.53096096129195,
+            "n_total": 101,
+            "n_completed": 67,
+            "unfinished_ids": [
+              "berlin_doerpfeldstr_w2_0000",
+              "berlin_doerpfeldstr_w2_0004",
+              "berlin_doerpfeldstr_w2_0005",
+              "berlin_doerpfeldstr_w2_0008",
+              "berlin_doerpfeldstr_w2_0014",
+              "berlin_doerpfeldstr_w2_0017",
+              "berlin_doerpfeldstr_w2_0018",
+              "berlin_doerpfeldstr_w2_0019",
+              "berlin_doerpfeldstr_w2_0020",
+              "berlin_doerpfeldstr_w2_0023",
+              "berlin_doerpfeldstr_w2_0028",
+              "berlin_doerpfeldstr_w2_0034",
+              "berlin_doerpfeldstr_w2_0037",
+              "berlin_doerpfeldstr_w2_0040",
+              "berlin_doerpfeldstr_w2_0042",
+              "berlin_doerpfeldstr_w2_0046",
+              "berlin_doerpfeldstr_w2_0049",
+              "berlin_doerpfeldstr_w2_0053",
+              "berlin_doerpfeldstr_w2_0058",
+              "berlin_doerpfeldstr_w2_0071",
+              "berlin_doerpfeldstr_w2_0072",
+              "berlin_doerpfeldstr_w2_0075",
+              "berlin_doerpfeldstr_w2_0077",
+              "berlin_doerpfeldstr_w2_0080",
+              "berlin_doerpfeldstr_w2_0081",
+              "berlin_doerpfeldstr_w2_0082",
+              "berlin_doerpfeldstr_w2_0084",
+              "berlin_doerpfeldstr_w2_0085",
+              "berlin_doerpfeldstr_w2_0086",
+              "berlin_doerpfeldstr_w2_0089",
+              "berlin_doerpfeldstr_w2_0091",
+              "berlin_doerpfeldstr_w2_0093",
+              "berlin_doerpfeldstr_w2_0095",
+              "berlin_doerpfeldstr_w2_0098"
+            ],
+            "colliding_pairs": 80,
+            "teleports": 0,
+            "contacts": [
+              {
+                "pair": [
+                  "berlin_doerpfeldstr_w2_0004",
+                  "berlin_doerpfeldstr_w2_0005"
+                ],
+                "first_t_s": 253.12,
+                "junction": null,
+                "category": "midblock_same_lane_follow"
+              },
+              {
+                "pair": [
+                  "berlin_doerpfeldstr_w2_0004",
+                  "berlin_doerpfeldstr_w2_0008"
+                ],
+                "first_t_s": 259.06,
+                "junction": null,
+                "category": "midblock_same_lane_follow"
+              },
+              {
+                "pair": [
+                  "berlin_doerpfeldstr_w2_0004",
+                  "berlin_doerpfeldstr_w2_0014"
+                ],
+                "first_t_s": 255.86,
+                "junction": null,
+                "category": "midblock_same_lane_follow"
+              },
+              {
+                "pair": [
+                  "berlin_doerpfeldstr_w2_0004",
+                  "berlin_doerpfeldstr_w2_0017"
+                ],
+                "first_t_s": 253.88,
+                "junction": null,
+                "category": "midblock_same_lane_follow"
+              },
+              {
+                "pair": [
+                  "berlin_doerpfeldstr_w2_0004",
+                  "berlin_doerpfeldstr_w2_0018"
+                ],
+                "first_t_s": 257.32,
+                "junction": null,
+                "category": "midblock_same_lane_follow"
+              },
+              {
+                "pair": [
+                  "berlin_doerpfeldstr_w2_0004",
+                  "berlin_doerpfeldstr_w2_0020"
+                ],
+                "first_t_s": 252.56,
+                "junction": null,
+                "category": "midblock_same_lane_follow"
+              },
+              {
+                "pair": [
+                  "berlin_doerpfeldstr_w2_0004",
+                  "berlin_doerpfeldstr_w2_0042"
+                ],
+                "first_t_s": 253.7,
+                "junction": null,
+                "category": "midblock_same_lane_follow"
+              },
+              {
+                "pair": [
+                  "berlin_doerpfeldstr_w2_0004",
+                  "berlin_doerpfeldstr_w2_0046"
+                ],
+                "first_t_s": 254.72,
+                "junction": null,
+                "category": "midblock_same_lane_follow"
+              },
+              {
+                "pair": [
+                  "berlin_doerpfeldstr_w2_0004",
+                  "berlin_doerpfeldstr_w2_0053"
+                ],
+                "first_t_s": 253.12,
+                "junction": null,
+                "category": "midblock_same_lane_follow"
+              },
+              {
+                "pair": [
+                  "berlin_doerpfeldstr_w2_0004",
+                  "berlin_doerpfeldstr_w2_0056"
+                ],
+                "first_t_s": 250.1,
+                "junction": null,
+                "category": "midblock_same_lane_follow"
+              },
+              {
+                "pair": [
+                  "berlin_doerpfeldstr_w2_0004",
+                  "berlin_doerpfeldstr_w2_0072"
+                ],
+                "first_t_s": 254.22,
+                "junction": null,
+                "category": "midblock_same_lane_follow"
+              },
+              {
+                "pair": [
+                  "berlin_doerpfeldstr_w2_0004",
+                  "berlin_doerpfeldstr_w2_0082"
+                ],
+                "first_t_s": 252.2,
+                "junction": null,
+                "category": "midblock_same_lane_follow"
+              },
+              {
+                "pair": [
+                  "berlin_doerpfeldstr_w2_0005",
+                  "berlin_doerpfeldstr_w2_0008"
+                ],
+                "first_t_s": 259.5,
+                "junction": null,
+                "category": "midblock_same_lane_follow"
+              },
+              {
+                "pair": [
+                  "berlin_doerpfeldstr_w2_0005",
+                  "berlin_doerpfeldstr_w2_0014"
+                ],
+                "first_t_s": 253.8,
+                "junction": null,
+                "category": "midblock_same_lane_follow"
+              },
+              {
+                "pair": [
+                  "berlin_doerpfeldstr_w2_0005",
+                  "berlin_doerpfeldstr_w2_0017"
+                ],
+                "first_t_s": 254.94,
+                "junction": null,
+                "category": "midblock_same_lane_follow"
+              },
+              {
+                "pair": [
+                  "berlin_doerpfeldstr_w2_0005",
+                  "berlin_doerpfeldstr_w2_0018"
+                ],
+                "first_t_s": 257.14,
+                "junction": null,
+                "category": "midblock_same_lane_follow"
+              },
+              {
+                "pair": [
+                  "berlin_doerpfeldstr_w2_0005",
+                  "berlin_doerpfeldstr_w2_0020"
+                ],
+                "first_t_s": 254.64,
+                "junction": null,
+                "category": "midblock_same_lane_follow"
+              },
+              {
+                "pair": [
+                  "berlin_doerpfeldstr_w2_0005",
+                  "berlin_doerpfeldstr_w2_0042"
+                ],
+                "first_t_s": 254.3,
+                "junction": null,
+                "category": "midblock_same_lane_follow"
+              },
+              {
+                "pair": [
+                  "berlin_doerpfeldstr_w2_0005",
+                  "berlin_doerpfeldstr_w2_0046"
+                ],
+                "first_t_s": 256.24,
+                "junction": null,
+                "category": "midblock_same_lane_follow"
+              },
+              {
+                "pair": [
+                  "berlin_doerpfeldstr_w2_0005",
+                  "berlin_doerpfeldstr_w2_0053"
+                ],
+                "first_t_s": 253.76,
+                "junction": null,
+                "category": "midblock_same_lane_follow"
+              },
+              {
+                "pair": [
+                  "berlin_doerpfeldstr_w2_0005",
+                  "berlin_doerpfeldstr_w2_0056"
+                ],
+                "first_t_s": 250.48,
+                "junction": null,
+                "category": "midblock_same_lane_follow"
+              },
+              {
+                "pair": [
+                  "berlin_doerpfeldstr_w2_0005",
+                  "berlin_doerpfeldstr_w2_0072"
+                ],
+                "first_t_s": 255.14,
+                "junction": null,
+                "category": "midblock_same_lane_follow"
+              },
+              {
+                "pair": [
+                  "berlin_doerpfeldstr_w2_0005",
+                  "berlin_doerpfeldstr_w2_0082"
+                ],
+                "first_t_s": 252.82,
+                "junction": null,
+                "category": "midblock_same_lane_follow"
+              },
+              {
+                "pair": [
+                  "berlin_doerpfeldstr_w2_0008",
+                  "berlin_doerpfeldstr_w2_0014"
+                ],
+                "first_t_s": 260.52,
+                "junction": null,
+                "category": "midblock_same_lane_follow"
+              },
+              {
+                "pair": [
+                  "berlin_doerpfeldstr_w2_0008",
+                  "berlin_doerpfeldstr_w2_0017"
+                ],
+                "first_t_s": 258.62,
+                "junction": null,
+                "category": "midblock_same_lane_follow"
+              },
+              {
+                "pair": [
+                  "berlin_doerpfeldstr_w2_0008",
+                  "berlin_doerpfeldstr_w2_0018"
+                ],
+                "first_t_s": 259.1,
+                "junction": null,
+                "category": "midblock_same_lane_follow"
+              },
+              {
+                "pair": [
+                  "berlin_doerpfeldstr_w2_0008",
+                  "berlin_doerpfeldstr_w2_0020"
+                ],
+                "first_t_s": 258.8,
+                "junction": null,
+                "category": "midblock_same_lane_follow"
+              },
+              {
+                "pair": [
+                  "berlin_doerpfeldstr_w2_0008",
+                  "berlin_doerpfeldstr_w2_0042"
+                ],
+                "first_t_s": 261.76,
+                "junction": null,
+                "category": "midblock_same_lane_follow"
+              },
+              {
+                "pair": [
+                  "berlin_doerpfeldstr_w2_0008",
+                  "berlin_doerpfeldstr_w2_0046"
+                ],
+                "first_t_s": 260.3,
+                "junction": null,
+                "category": "midblock_same_lane_follow"
+              },
+              {
+                "pair": [
+                  "berlin_doerpfeldstr_w2_0008",
+                  "berlin_doerpfeldstr_w2_0053"
+                ],
+                "first_t_s": 260.82,
+                "junction": null,
+                "category": "midblock_same_lane_follow"
+              },
+              {
+                "pair": [
+                  "berlin_doerpfeldstr_w2_0008",
+                  "berlin_doerpfeldstr_w2_0056"
+                ],
+                "first_t_s": 251.5,
+                "junction": null,
+                "category": "midblock_same_lane_follow"
+              },
+              {
+                "pair": [
+                  "berlin_doerpfeldstr_w2_0008",
+                  "berlin_doerpfeldstr_w2_0072"
+                ],
+                "first_t_s": 258.62,
+                "junction": null,
+                "category": "midblock_same_lane_follow"
+              },
+              {
+                "pair": [
+                  "berlin_doerpfeldstr_w2_0008",
+                  "berlin_doerpfeldstr_w2_0082"
+                ],
+                "first_t_s": 259.22,
+                "junction": null,
+                "category": "midblock_same_lane_follow"
+              },
+              {
+                "pair": [
+                  "berlin_doerpfeldstr_w2_0011",
+                  "berlin_doerpfeldstr_w2_0036"
+                ],
+                "first_t_s": 72.16,
+                "junction": "cluster_101333380_1652675105_1704693841_2169462573_#17more",
+                "category": "in_junction_merging"
+              },
+              {
+                "pair": [
+                  "berlin_doerpfeldstr_w2_0014",
+                  "berlin_doerpfeldstr_w2_0017"
+                ],
+                "first_t_s": 255.8,
+                "junction": null,
+                "category": "midblock_same_lane_follow"
+              },
+              {
+                "pair": [
+                  "berlin_doerpfeldstr_w2_0014",
+                  "berlin_doerpfeldstr_w2_0018"
+                ],
+                "first_t_s": 257.18,
+                "junction": null,
+                "category": "midblock_same_lane_follow"
+              },
+              {
+                "pair": [
+                  "berlin_doerpfeldstr_w2_0014",
+                  "berlin_doerpfeldstr_w2_0020"
+                ],
+                "first_t_s": 255.78,
+                "junction": null,
+                "category": "midblock_same_lane_follow"
+              },
+              {
+                "pair": [
+                  "berlin_doerpfeldstr_w2_0014",
+                  "berlin_doerpfeldstr_w2_0042"
+                ],
+                "first_t_s": 256.26,
+                "junction": null,
+                "category": "midblock_same_lane_follow"
+              },
+              {
+                "pair": [
+                  "berlin_doerpfeldstr_w2_0014",
+                  "berlin_doerpfeldstr_w2_0046"
+                ],
+                "first_t_s": 256.72,
+                "junction": null,
+                "category": "midblock_same_lane_follow"
+              },
+              {
+                "pair": [
+                  "berlin_doerpfeldstr_w2_0014",
+                  "berlin_doerpfeldstr_w2_0053"
+                ],
+                "first_t_s": 256.04,
+                "junction": null,
+                "category": "midblock_same_lane_follow"
+              },
+              {
+                "pair": [
+                  "berlin_doerpfeldstr_w2_0014",
+                  "berlin_doerpfeldstr_w2_0056"
+                ],
+                "first_t_s": 250.84,
+                "junction": null,
+                "category": "midblock_same_lane_follow"
+              },
+              {
+                "pair": [
+                  "berlin_doerpfeldstr_w2_0014",
+                  "berlin_doerpfeldstr_w2_0072"
+                ],
+                "first_t_s": 255.9,
+                "junction": null,
+                "category": "midblock_same_lane_follow"
+              },
+              {
+                "pair": [
+                  "berlin_doerpfeldstr_w2_0014",
+                  "berlin_doerpfeldstr_w2_0082"
+                ],
+                "first_t_s": 253.64,
+                "junction": null,
+                "category": "midblock_same_lane_follow"
+              },
+              {
+                "pair": [
+                  "berlin_doerpfeldstr_w2_0017",
+                  "berlin_doerpfeldstr_w2_0018"
+                ],
+                "first_t_s": 257.0,
+                "junction": null,
+                "category": "midblock_same_lane_follow"
+              },
+              {
+                "pair": [
+                  "berlin_doerpfeldstr_w2_0017",
+                  "berlin_doerpfeldstr_w2_0020"
+                ],
+                "first_t_s": 251.78,
+                "junction": null,
+                "category": "midblock_same_lane_follow"
+              },
+              {
+                "pair": [
+                  "berlin_doerpfeldstr_w2_0017",
+                  "berlin_doerpfeldstr_w2_0042"
+                ],
+                "first_t_s": 252.82,
+                "junction": null,
+                "category": "midblock_same_lane_follow"
+              },
+              {
+                "pair": [
+                  "berlin_doerpfeldstr_w2_0017",
+                  "berlin_doerpfeldstr_w2_0046"
+                ],
+                "first_t_s": 252.56,
+                "junction": null,
+                "category": "midblock_same_lane_follow"
+              },
+              {
+                "pair": [
+                  "berlin_doerpfeldstr_w2_0017",
+                  "berlin_doerpfeldstr_w2_0053"
+                ],
+                "first_t_s": 251.96,
+                "junction": null,
+                "category": "midblock_same_lane_follow"
+              },
+              {
+                "pair": [
+                  "berlin_doerpfeldstr_w2_0017",
+                  "berlin_doerpfeldstr_w2_0056"
+                ],
+                "first_t_s": 249.18,
+                "junction": null,
+                "category": "midblock_same_lane_follow"
+              },
+              {
+                "pair": [
+                  "berlin_doerpfeldstr_w2_0017",
+                  "berlin_doerpfeldstr_w2_0072"
+                ],
+                "first_t_s": 251.12,
+                "junction": null,
+                "category": "midblock_same_lane_follow"
+              },
+              {
+                "pair": [
+                  "berlin_doerpfeldstr_w2_0017",
+                  "berlin_doerpfeldstr_w2_0082"
+                ],
+                "first_t_s": 250.98,
+                "junction": null,
+                "category": "midblock_same_lane_follow"
+              },
+              {
+                "pair": [
+                  "berlin_doerpfeldstr_w2_0018",
+                  "berlin_doerpfeldstr_w2_0020"
+                ],
+                "first_t_s": 257.14,
+                "junction": null,
+                "category": "midblock_same_lane_follow"
+              },
+              {
+                "pair": [
+                  "berlin_doerpfeldstr_w2_0018",
+                  "berlin_doerpfeldstr_w2_0042"
+                ],
+                "first_t_s": 259.76,
+                "junction": null,
+                "category": "midblock_same_lane_follow"
+              },
+              {
+                "pair": [
+                  "berlin_doerpfeldstr_w2_0018",
+                  "berlin_doerpfeldstr_w2_0046"
+                ],
+                "first_t_s": 258.26,
+                "junction": null,
+                "category": "midblock_same_lane_follow"
+              },
+              {
+                "pair": [
+                  "berlin_doerpfeldstr_w2_0018",
+                  "berlin_doerpfeldstr_w2_0053"
+                ],
+                "first_t_s": 258.62,
+                "junction": null,
+                "category": "midblock_same_lane_follow"
+              },
+              {
+                "pair": [
+                  "berlin_doerpfeldstr_w2_0018",
+                  "berlin_doerpfeldstr_w2_0056"
+                ],
+                "first_t_s": 251.16,
+                "junction": null,
+                "category": "midblock_same_lane_follow"
+              },
+              {
+                "pair": [
+                  "berlin_doerpfeldstr_w2_0018",
+                  "berlin_doerpfeldstr_w2_0072"
+                ],
+                "first_t_s": 257.08,
+                "junction": null,
+                "category": "midblock_same_lane_follow"
+              },
+              {
+                "pair": [
+                  "berlin_doerpfeldstr_w2_0018",
+                  "berlin_doerpfeldstr_w2_0082"
+                ],
+                "first_t_s": 257.04,
+                "junction": null,
+                "category": "midblock_same_lane_follow"
+              },
+              {
+                "pair": [
+                  "berlin_doerpfeldstr_w2_0020",
+                  "berlin_doerpfeldstr_w2_0042"
+                ],
+                "first_t_s": 253.24,
+                "junction": null,
+                "category": "midblock_same_lane_follow"
+              },
+              {
+                "pair": [
+                  "berlin_doerpfeldstr_w2_0020",
+                  "berlin_doerpfeldstr_w2_0046"
+                ],
+                "first_t_s": 253.78,
+                "junction": null,
+                "category": "midblock_same_lane_follow"
+              },
+              {
+                "pair": [
+                  "berlin_doerpfeldstr_w2_0020",
+                  "berlin_doerpfeldstr_w2_0053"
+                ],
+                "first_t_s": 252.54,
+                "junction": null,
+                "category": "midblock_same_lane_follow"
+              },
+              {
+                "pair": [
+                  "berlin_doerpfeldstr_w2_0020",
+                  "berlin_doerpfeldstr_w2_0056"
+                ],
+                "first_t_s": 249.66,
+                "junction": null,
+                "category": "midblock_same_lane_follow"
+              },
+              {
+                "pair": [
+                  "berlin_doerpfeldstr_w2_0020",
+                  "berlin_doerpfeldstr_w2_0072"
+                ],
+                "first_t_s": 253.34,
+                "junction": null,
+                "category": "midblock_same_lane_follow"
+              },
+              {
+                "pair": [
+                  "berlin_doerpfeldstr_w2_0020",
+                  "berlin_doerpfeldstr_w2_0082"
+                ],
+                "first_t_s": 251.6,
+                "junction": null,
+                "category": "midblock_same_lane_follow"
+              },
+              {
+                "pair": [
+                  "berlin_doerpfeldstr_w2_0042",
+                  "berlin_doerpfeldstr_w2_0046"
+                ],
+                "first_t_s": 252.08,
+                "junction": null,
+                "category": "midblock_same_lane_follow"
+              },
+              {
+                "pair": [
+                  "berlin_doerpfeldstr_w2_0042",
+                  "berlin_doerpfeldstr_w2_0053"
+                ],
+                "first_t_s": 253.4,
+                "junction": null,
+                "category": "midblock_same_lane_follow"
+              },
+              {
+                "pair": [
+                  "berlin_doerpfeldstr_w2_0042",
+                  "berlin_doerpfeldstr_w2_0072"
+                ],
+                "first_t_s": 252.42,
+                "junction": null,
+                "category": "midblock_same_lane_follow"
+              },
+              {
+                "pair": [
+                  "berlin_doerpfeldstr_w2_0042",
+                  "berlin_doerpfeldstr_w2_0082"
+                ],
+                "first_t_s": 254.62,
+                "junction": null,
+                "category": "midblock_same_lane_follow"
+              },
+              {
+                "pair": [
+                  "berlin_doerpfeldstr_w2_0046",
+                  "berlin_doerpfeldstr_w2_0053"
+                ],
+                "first_t_s": 250.62,
+                "junction": null,
+                "category": "midblock_same_lane_follow"
+              },
+              {
+                "pair": [
+                  "berlin_doerpfeldstr_w2_0046",
+                  "berlin_doerpfeldstr_w2_0056"
+                ],
+                "first_t_s": 247.86,
+                "junction": null,
+                "category": "midblock_same_lane_follow"
+              },
+              {
+                "pair": [
+                  "berlin_doerpfeldstr_w2_0046",
+                  "berlin_doerpfeldstr_w2_0072"
+                ],
+                "first_t_s": 250.54,
+                "junction": null,
+                "category": "midblock_same_lane_follow"
+              },
+              {
+                "pair": [
+                  "berlin_doerpfeldstr_w2_0046",
+                  "berlin_doerpfeldstr_w2_0082"
+                ],
+                "first_t_s": 248.4,
+                "junction": null,
+                "category": "midblock_same_lane_follow"
+              },
+              {
+                "pair": [
+                  "berlin_doerpfeldstr_w2_0053",
+                  "berlin_doerpfeldstr_w2_0072"
+                ],
+                "first_t_s": 251.36,
+                "junction": null,
+                "category": "midblock_same_lane_follow"
+              },
+              {
+                "pair": [
+                  "berlin_doerpfeldstr_w2_0053",
+                  "berlin_doerpfeldstr_w2_0082"
+                ],
+                "first_t_s": 253.92,
+                "junction": null,
+                "category": "midblock_same_lane_follow"
+              },
+              {
+                "pair": [
+                  "berlin_doerpfeldstr_w2_0056",
+                  "berlin_doerpfeldstr_w2_0072"
+                ],
+                "first_t_s": 248.62,
+                "junction": null,
+                "category": "midblock_same_lane_follow"
+              },
+              {
+                "pair": [
+                  "berlin_doerpfeldstr_w2_0056",
+                  "berlin_doerpfeldstr_w2_0082"
+                ],
+                "first_t_s": 245.6,
+                "junction": null,
+                "category": "midblock_same_lane_follow"
+              },
+              {
+                "pair": [
+                  "berlin_doerpfeldstr_w2_0057",
+                  "berlin_doerpfeldstr_w2_0068"
+                ],
+                "first_t_s": 158.12,
+                "junction": "cluster_101333380_1652675105_1704693841_2169462573_#17more",
+                "category": "in_junction_merging"
+              },
+              {
+                "pair": [
+                  "berlin_doerpfeldstr_w2_0057",
+                  "berlin_doerpfeldstr_w2_0069"
+                ],
+                "first_t_s": 159.76,
+                "junction": "cluster_101333380_1652675105_1704693841_2169462573_#17more",
+                "category": "in_junction_merging"
+              },
+              {
+                "pair": [
+                  "berlin_doerpfeldstr_w2_0070",
+                  "berlin_doerpfeldstr_w2_0079"
+                ],
+                "first_t_s": 178.0,
+                "junction": "cluster_101333380_1652675105_1704693841_2169462573_#17more",
+                "category": "in_junction_merging"
+              },
+              {
+                "pair": [
+                  "berlin_doerpfeldstr_w2_0072",
+                  "berlin_doerpfeldstr_w2_0082"
+                ],
+                "first_t_s": 250.24,
+                "junction": null,
+                "category": "midblock_same_lane_follow"
+              }
+            ],
+            "raw_run_sha256": "44e29bb78b3f0310c072df4318fb76cc1eb6700d6ac4103661988bb093c736a6"
+          }
+        },
+        "cohort_sha256": "e8bdef9324080ecf822162af89b3b2fb23479efb62a1d2a19b67c2ee7812b2b0",
+        "vehicle_specs_sha256": "69fdee626ab93340a161ccf61aab0d193c353a6681e9ccc0a84cf95f8b081037",
+        "routes_and_arrivals_sha256": "09c773c5aac5a58a82e71823c2a2348a0924ea412e1d5a3ad64c9e90c7bcea31",
+        "source_ids_sha256": "f62a14a80cd0b1f3ea5298f9981f9d871fc618a18f5b6772e89a9062611ddbd0",
+        "source_window_s": [
+          51800.0,
+          51980.0
+        ]
+      },
+      {
+        "id": 3,
+        "controllers": {
+          "neural_dbn_meu": {
+            "mean_delay_s": 7.289345205940821,
+            "p95_delay_s": 17.029768452283367,
+            "n_total": 93,
+            "n_completed": 92,
+            "unfinished_ids": [
+              "berlin_doerpfeldstr_w3_0089"
+            ],
+            "colliding_pairs": 1,
+            "teleports": 0,
+            "contacts": [
+              {
+                "pair": [
+                  "berlin_doerpfeldstr_w3_0009",
+                  "berlin_doerpfeldstr_w3_0013"
+                ],
+                "first_t_s": 52.78,
+                "junction": "cluster_1884227387_1884227390_1884227396_536402412_#2more",
+                "category": "in_junction_crossing"
+              }
+            ],
+            "raw_run_sha256": "a3827525a7a7ed58d9bfc34a69d62a1e823e989133f04f3f9b5a93a12fbcb87a"
+          },
+          "neural_dbn_meu_arrival_overlap": {
+            "mean_delay_s": 6.210679333573938,
+            "p95_delay_s": 14.741953075521737,
+            "n_total": 93,
+            "n_completed": 92,
+            "unfinished_ids": [
+              "berlin_doerpfeldstr_w3_0089"
+            ],
+            "colliding_pairs": 1,
+            "teleports": 0,
+            "contacts": [
+              {
+                "pair": [
+                  "berlin_doerpfeldstr_w3_0009",
+                  "berlin_doerpfeldstr_w3_0013"
+                ],
+                "first_t_s": 52.54,
+                "junction": "cluster_1884227387_1884227390_1884227396_536402412_#2more",
+                "category": "in_junction_crossing"
+              }
+            ],
+            "raw_run_sha256": "d201275ad792a76dab609b0f2735fe67780d5fafcaa26d431ec3a2ff377f4ef8"
+          },
+          "neural_dbn_meu_crossing_boundary": {
+            "mean_delay_s": 6.306669784035969,
+            "p95_delay_s": 15.272166338286416,
+            "n_total": 93,
+            "n_completed": 92,
+            "unfinished_ids": [
+              "berlin_doerpfeldstr_w3_0089"
+            ],
+            "colliding_pairs": 3,
+            "teleports": 0,
+            "contacts": [
+              {
+                "pair": [
+                  "berlin_doerpfeldstr_w3_0009",
+                  "berlin_doerpfeldstr_w3_0013"
+                ],
+                "first_t_s": 52.56,
+                "junction": "cluster_1884227387_1884227390_1884227396_536402412_#2more",
+                "category": "in_junction_crossing"
+              },
+              {
+                "pair": [
+                  "berlin_doerpfeldstr_w3_0015",
+                  "berlin_doerpfeldstr_w3_0069"
+                ],
+                "first_t_s": 191.98,
+                "junction": "cluster_1597984723_8345251171",
+                "category": "in_junction_merging"
+              },
+              {
+                "pair": [
+                  "berlin_doerpfeldstr_w3_0024",
+                  "berlin_doerpfeldstr_w3_0069"
+                ],
+                "first_t_s": 190.34,
+                "junction": "cluster_1597984723_8345251171",
+                "category": "in_junction_merging"
+              }
+            ],
+            "raw_run_sha256": "477afd9901d123b2a573ed80be399dc48d2132fcc165b90a9a8c5f451b707c51"
+          }
+        },
+        "cohort_sha256": "867aa45a3eee6cf58fbf9fc32f614ebefacfcb640e35b60e5655b291ba1ea611",
+        "vehicle_specs_sha256": "53f6c21e9a2f3f4c5190e13c64b81d1f4bb58abae8ccc789c6abe11b6440518a",
+        "routes_and_arrivals_sha256": "990d9b2aa83fa9c0218c3e2c4981bb8b4f1af94f6b0d900846b2b07ad76edfef",
+        "source_ids_sha256": "80ed470e7fc12ee3d9a03f615fcf0b87b2af9535071940c82f4d63e02303259c",
+        "source_window_s": [
+          52500.0,
+          52680.0
+        ]
+      },
+      {
+        "id": 4,
+        "controllers": {
+          "neural_dbn_meu": {
+            "mean_delay_s": 8.313556045005232,
+            "p95_delay_s": 19.545788844065015,
+            "n_total": 101,
+            "n_completed": 101,
+            "unfinished_ids": [],
+            "colliding_pairs": 1,
+            "teleports": 0,
+            "contacts": [
+              {
+                "pair": [
+                  "berlin_doerpfeldstr_w4_0042",
+                  "berlin_doerpfeldstr_w4_0063"
+                ],
+                "first_t_s": 138.5,
+                "junction": "cluster_259404813_9945733970",
+                "category": "in_junction_crossing"
+              }
+            ],
+            "raw_run_sha256": "46453ab89fd5f25840abd1423c0a9ec31215200e913e50a42f1772b2289eebb2"
+          },
+          "neural_dbn_meu_arrival_overlap": {
+            "mean_delay_s": 7.188364391672698,
+            "p95_delay_s": 17.632254140413124,
+            "n_total": 101,
+            "n_completed": 101,
+            "unfinished_ids": [],
+            "colliding_pairs": 2,
+            "teleports": 0,
+            "contacts": [
+              {
+                "pair": [
+                  "berlin_doerpfeldstr_w4_0042",
+                  "berlin_doerpfeldstr_w4_0063"
+                ],
+                "first_t_s": 138.02,
+                "junction": "cluster_259404813_9945733970",
+                "category": "in_junction_crossing"
+              },
+              {
+                "pair": [
+                  "berlin_doerpfeldstr_w4_0048",
+                  "berlin_doerpfeldstr_w4_0070"
+                ],
+                "first_t_s": 134.72,
+                "junction": "cluster_101333380_1652675105_1704693841_2169462573_#17more",
+                "category": "in_junction_merging"
+              }
+            ],
+            "raw_run_sha256": "49a85ff0214e0a3a9db45d59096589233148d9249a10dd890db62ad0477648fb"
+          },
+          "neural_dbn_meu_crossing_boundary": {
+            "mean_delay_s": 7.188364391672698,
+            "p95_delay_s": 17.632254140413124,
+            "n_total": 101,
+            "n_completed": 101,
+            "unfinished_ids": [],
+            "colliding_pairs": 2,
+            "teleports": 0,
+            "contacts": [
+              {
+                "pair": [
+                  "berlin_doerpfeldstr_w4_0042",
+                  "berlin_doerpfeldstr_w4_0063"
+                ],
+                "first_t_s": 138.02,
+                "junction": "cluster_259404813_9945733970",
+                "category": "in_junction_crossing"
+              },
+              {
+                "pair": [
+                  "berlin_doerpfeldstr_w4_0048",
+                  "berlin_doerpfeldstr_w4_0070"
+                ],
+                "first_t_s": 134.72,
+                "junction": "cluster_101333380_1652675105_1704693841_2169462573_#17more",
+                "category": "in_junction_merging"
+              }
+            ],
+            "raw_run_sha256": "534cb346f088c13d6a37617f14504cc8fa5d66eb2bddafc4b48ec7c9ae84a9fc"
+          }
+        },
+        "cohort_sha256": "59b2c966102e451eb4bff0e441a20a541a13a7feb232d6cf6bfbdd79c4856842",
+        "vehicle_specs_sha256": "d8c98f7b4245769dfa7277a53981f11c59233655120e1bf72e81b66e3a6e217a",
+        "routes_and_arrivals_sha256": "b827274acb42ee06937ae6eefe568a68e9985105128d9603a05faae00a4e6b9b",
+        "source_ids_sha256": "c90a56f45e4f5e93022798a400f978ffc1553a78142c7398b30c5b030fa6196c",
+        "source_window_s": [
+          53200.0,
+          53380.0
+        ]
+      }
+    ],
+    "independent_w2_repeat": {
+      "window": 2,
+      "arm": "neural_dbn_meu_crossing_boundary",
+      "standalone_process": true,
+      "identical_except_wall_clock": true,
+      "n_total": 101,
+      "n_completed": 67,
+      "n_contact_pairs": 80,
+      "mean_delay_all_s": 87.650762,
+      "p95_delay_all_s": 337.530961,
+      "shared_canonical_sha256": {
+        "all_trip_delays": "a3a0abefabc33629a2542271eb46a84e8847bafaa49a69bc3f1fe3f4129762b9",
+        "completed_ids_in_order": "7001c762b8e325c5a61c0452361d8832cc520ea6ee2a625129cb1725295627a6",
+        "all_contact_pairs_times_categories_depths_and_event_counts": "1d99e19dffe4b4342f17a5761611bc90185ab7f22e7578d41c27c306b40e41b6",
+        "full_vehicle_specs": "69fdee626ab93340a161ccf61aab0d193c353a6681e9ccc0a84cf95f8b081037",
+        "input_source_ids": "f62a14a80cd0b1f3ea5298f9981f9d871fc618a18f5b6772e89a9062611ddbd0"
+      },
+      "raw_files_sha256": {
+        "first": "44e29bb78b3f0310c072df4318fb76cc1eb6700d6ac4103661988bb093c736a6",
+        "repeat": "89d17e54d3c38912c86b9c2ac10821bdde584f5047cbfaa8eebf75f103daaf53"
+      },
+      "source_hashes_after_repetition_verified": true
+    }
+  }
+}

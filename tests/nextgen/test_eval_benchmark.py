@@ -534,6 +534,24 @@ def test_short_block_comparison_replays_control_cohort(monkeypatch: pytest.Monke
         variant.build_route_geometry(vehicle.route_lane_ids)
 
 
+@pytest.mark.parametrize("build_controller", [build_arm_controller, build_suite_d_controller])
+def test_risk_matched_arm_uses_checkpoint_weights_without_mutating_stock_config(build_controller) -> None:
+    dbn, policy = NeuralDBNUpdater(), DBNWeavingPolicy()
+    config = MEUConfig(lambda_coll=3.25, gamma_dev=0.72)
+    candidate = build_controller("neural_dbn_meu_risk_matched", dbn, policy, config, seed=5000)[-1]
+    stock = build_controller("neural_dbn_meu", dbn, policy, config, seed=5000)[-1]
+    assert candidate.mode == stock.mode == "meu"
+    assert candidate.ablation == stock.ablation == "none"
+    assert candidate.dbn_model is stock.dbn_model is dbn
+    assert candidate.policy_model is stock.policy_model is policy
+    assert not candidate.hold_crossing_priority
+    assert candidate.meu_config.risk_matched_progress
+    assert candidate.meu_config.lambda_coll == stock.meu_config.lambda_coll == config.lambda_coll
+    assert candidate.meu_config.gamma_dev == stock.meu_config.gamma_dev == config.gamma_dev
+    assert not config.risk_matched_progress
+    assert not stock.meu_config.risk_matched_progress
+
+
 def test_suite_specs_controllers_and_path_portability() -> None:
     scenarios = build_suite_a_scenarios(n_seeds_3x3=10, n_seeds_hd=10, n_seeds_4x4=10, max_time_s=420.0)
     assert scenarios == V22_SUITE_A_SCENARIOS

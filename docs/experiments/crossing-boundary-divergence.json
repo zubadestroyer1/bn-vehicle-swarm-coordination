@@ -1,0 +1,651 @@
+{
+  "evaluated_commit": "a0a51a73cd40a08a0b49ffed5405902f5907a14f",
+  "controllers": [
+    "neural_dbn_meu_arrival_overlap",
+    "neural_dbn_meu_crossing_boundary"
+  ],
+  "checkpoint_sha256": {
+    "dbn_updater_v22.pt": "15e85acb0f341badd8b04ab4a15f5fb2121808bb1418b1f0b84132391f275257",
+    "dbn_updater_v22_meta.json": "a25f3fa5cdbae6ed5b3b1ec0ab0216143b9e46b6191738084e6e6fa9b88ceb79",
+    "weaving_policy_v22.pt": "f420d1329a5a01a4074ab6fd48a3f1128839418982c3f9eec5d044cfe6ad3ceb",
+    "weaving_policy_v22_meta.json": "b78fe3d9f20e0923de3fc6bad1ed1c42a2cd205cd97018abd2c7c219af59fad8"
+  },
+  "frozen_source_sha256": {
+    "nextgen/policy/occupied_crossing.py": "e75ac855e2ba91343374460bb8913e769b31b3e5b9c1e5e1a37da6c070699860",
+    "nextgen/policy/coordinator.py": "b2f5f9cf09c78ea4015115325859853b820eb6f25ae0db79849e83197f620ca6",
+    "nextgen/policy/meu.py": "f7493d66a84824d549c54c3095600ce91ba3126429cc7e60c0ae0877a37101d9",
+    "nextgen/eval/suites.py": "b2e32e7cb4696d587e1af32a85c5f0095c3db078a676156ec3544bd06b9a3725",
+    "nextgen/eval/platoon.py": "5d6429fd492ec48cca00a3a14645540efe23948f5ea0931b2975dd38fd176a5e",
+    "nextgen/env/simulator.py": "14fd06a321348c8472bd038a4c9aa526d529f667745532280ccc2b4d11bb3f1d",
+    "nextgen/env/geometry.py": "138c63eeeaae40e08e7050ea2d9b4c9e476e2e245b30214bcfd8154e42d7259b",
+    "nextgen/env/obb.py": "c2c25cbecc6a689b04c6e53e2441b608e8c446d02a5c98f10ea75f1fc90aeb29"
+  },
+  "controls": {
+    "tick_s": 0.1,
+    "physics_substep_s": 0.02,
+    "horizon_s": 420,
+    "paired_inputs": true,
+    "delay": "Mean over all released vehicles, lower bound when trips are still active at cutoff.",
+    "revert_once": "A diagnostic replay executes the previous command only on the first differing control tick, then executes the frozen boundary controller on all later ticks.",
+    "restore_forecast": "A separate short-block replay executes the previous-geometry command for car 1 only at 25.5 s. Car 8 receives its usual boundary command at 25.0 s.",
+    "pair_geometry": "Berlin-only diagnostic uses the previous geometry for cars 19 and 23 at their shared junction throughout. All other geometry uses the boundary controller.",
+    "offline_rescore": "Drop one input at a time on the recorded state with the same actor output. These rescored commands do not drive any vehicle."
+  },
+  "berlin_W2": {
+    "vehicle_spec_sha256": "69fdee626ab93340a161ccf61aab0d193c353a6681e9ccc0a84cf95f8b081037",
+    "traffic_schedule_sha256": "09c773c5aac5a58a82e71823c2a2348a0924ea412e1d5a3ad64c9e90c7bcea31",
+    "cohort_sha256": "e8bdef9324080ecf822162af89b3b2fb23479efb62a1d2a19b67c2ee7812b2b0",
+    "first_action": {
+      "t_s": 66.9,
+      "vehicle": 19,
+      "earlier_equal_control_ticks": 669,
+      "earlier_equal_vehicle_commands": 12811,
+      "command_mps2": [
+        -3.0899526864290237,
+        -3.3
+      ],
+      "junction": "cluster_1884227387_1884227390_1884227396_536402412_#2more",
+      "movement": "11389403#3_0->147053824#1_1",
+      "x_y_m": [
+        2978.3607631564664,
+        1305.8535611579523
+      ],
+      "speed_mps": 8.5780184978457,
+      "to_movement_start_m": 3.694328764106956,
+      "priority_vehicle": 23,
+      "contact_events_before": 0,
+      "geometry": {
+        "previous": {
+          "nominal_command_mps2": -3.0899526864290237,
+          "distance_to_crossing_m": 11.929563647468997,
+          "claimant_then_yielder_windows_s": [
+            [
+              1.3008800952084505,
+              3.0000000000000013
+            ],
+            null
+          ],
+          "arrival_constraints": [],
+          "speed_after_one_control_tick_mps": 8.265421336659955
+        },
+        "boundary": {
+          "nominal_command_mps2": -3.0899526864290237,
+          "distance_to_crossing_m": 11.87965313302438,
+          "claimant_then_yielder_windows_s": [
+            [
+              1.242165229308871,
+              3.0000000000000013
+            ],
+            [
+              2.6534978730305716,
+              3.0000000000000013
+            ]
+          ],
+          "arrival_constraints": [
+            [
+              11.87965313302438,
+              3.0000000000000013
+            ]
+          ],
+          "speed_after_one_control_tick_mps": 8.248018497845697
+        }
+      }
+    },
+    "episodes": {
+      "previous": {
+        "completed": 101,
+        "total": 101,
+        "distinct_contact_pairs": 6,
+        "all_trip_mean_delay_s": 7.138102,
+        "unfinished_ids": [],
+        "contact_19_23_s": 68.82,
+        "distance_past_fixed_pair_entry_m_at_70_s": {
+          "23": 0.23055728815904786,
+          "19": 4.778431722973039
+        },
+        "continuously_stationary_from_s": {
+          "19": null,
+          "23": null
+        },
+        "contact_pairs_in_fixed_pileup_set": 0
+      },
+      "boundary": {
+        "completed": 67,
+        "total": 101,
+        "distinct_contact_pairs": 80,
+        "all_trip_mean_delay_s": 87.650762,
+        "unfinished_ids": [
+          0,
+          4,
+          5,
+          8,
+          14,
+          17,
+          18,
+          19,
+          20,
+          23,
+          28,
+          34,
+          37,
+          40,
+          42,
+          46,
+          49,
+          53,
+          58,
+          71,
+          72,
+          75,
+          77,
+          80,
+          81,
+          82,
+          84,
+          85,
+          86,
+          89,
+          91,
+          93,
+          95,
+          98
+        ],
+        "contact_19_23_s": null,
+        "distance_past_fixed_pair_entry_m_at_70_s": {
+          "23": 0.304430354064408,
+          "19": -0.0021014255673890148
+        },
+        "continuously_stationary_from_s": {
+          "19": 69.9,
+          "23": 69.6
+        },
+        "contact_pairs_in_fixed_pileup_set": 76
+      },
+      "revert_once": {
+        "completed": 101,
+        "total": 101,
+        "distinct_contact_pairs": 5,
+        "all_trip_mean_delay_s": 7.157946,
+        "unfinished_ids": [],
+        "contact_19_23_s": 70.46,
+        "distance_past_fixed_pair_entry_m_at_70_s": {
+          "23": 0.30711661003010704,
+          "19": 0.00020427586440519008
+        },
+        "continuously_stationary_from_s": {
+          "19": null,
+          "23": null
+        },
+        "contact_pairs_in_fixed_pileup_set": 0
+      },
+      "pair_geometry": {
+        "completed": 101,
+        "total": 101,
+        "distinct_contact_pairs": 5,
+        "all_trip_mean_delay_s": 7.13766,
+        "unfinished_ids": [],
+        "contact_19_23_s": 68.82,
+        "distance_past_fixed_pair_entry_m_at_70_s": {
+          "23": 0.23055728815904786,
+          "19": 4.778431722973039
+        },
+        "continuously_stationary_from_s": {
+          "19": null,
+          "23": null
+        },
+        "contact_pairs_in_fixed_pileup_set": 0
+      }
+    },
+    "pileup": {
+      "first_pair": [
+        56,
+        82
+      ],
+      "onset_s": 245.6,
+      "vehicles": [
+        4,
+        5,
+        8,
+        14,
+        17,
+        18,
+        20,
+        42,
+        46,
+        53,
+        56,
+        72,
+        82
+      ],
+      "unique_contact_pairs": 76,
+      "leader_chain_from_56_at_245_s": [
+        56,
+        82,
+        46,
+        72,
+        17,
+        20,
+        4,
+        5,
+        14,
+        18,
+        8,
+        0
+      ],
+      "car_56_at_245_s": {
+        "v": 3.44162,
+        "cmd": -5.27732,
+        "leader": 82,
+        "gap": 1.129,
+        "loc": "-147053824#2_2->-147053824#1_2",
+        "entry": null,
+        "limits": [],
+        "unrestricted_cmd": null,
+        "occupants": []
+      },
+      "front_car_0_at_245_s": {
+        "v": 0.0,
+        "cmd": -0.23736,
+        "leader": null,
+        "gap": null,
+        "loc": "-147053824#1_2->11391856#2_1",
+        "entry": 0.0001,
+        "limits": [],
+        "unrestricted_cmd": -0.237356411293149,
+        "occupants": [
+          19
+        ]
+      },
+      "prior_shared_contacts_s": [
+        72.16,
+        158.12,
+        159.76,
+        178.0
+      ]
+    },
+    "frozen_state_at_70_s": {
+      "19": {
+        "v": 0.0,
+        "cmd": 0.0,
+        "leader": null,
+        "gap": null,
+        "loc": "11389403#3_0->147053824#1_1",
+        "entry": 0.0021,
+        "limits": [],
+        "unrestricted_cmd": 2.8,
+        "occupants": [
+          23
+        ]
+      },
+      "23": {
+        "v": 0.0,
+        "cmd": -0.57307,
+        "leader": null,
+        "gap": null,
+        "loc": "-11391856#2_1->147053824#1_2",
+        "entry": null,
+        "limits": [],
+        "unrestricted_cmd": null,
+        "occupants": []
+      }
+    },
+    "same_state_rescore_70_s": {
+      "19": {
+        "v": 0.0,
+        "command": 0.0,
+        "actor": 2.798122119903564,
+        "occupied_m": 0.0021014255674067783,
+        "arrival": [],
+        "without_parent": {},
+        "without_crossings": 2.8
+      },
+      "23": {
+        "v": 0.0,
+        "command": -0.5730666741728783,
+        "actor": -0.5730666741728783,
+        "occupied_m": null,
+        "arrival": [],
+        "without_parent": {
+          "berlin_doerpfeldstr_w2_0019": 1.4
+        },
+        "without_crossings": -0.5730666741728783
+      }
+    }
+  },
+  "short_block_5011": {
+    "vehicle_spec_sha256": "cd374c8af02466d6c7c01274a7b888de173a7e8bea16900af3cab62c7fd17807",
+    "traffic_schedule_sha256": "fa9bdc076f81da3bd019f0b0342654a713832e05409c1167891d22a233de09ca",
+    "cohort_sha256": "c9419322a58c9782b9acbace38bfad17ea96eb7d3dd6c2e60eff185c6c2c7722",
+    "first_action": {
+      "t_s": 25.0,
+      "vehicle": 8,
+      "earlier_equal_control_ticks": 250,
+      "earlier_equal_vehicle_commands": 3561,
+      "command_mps2": [
+        -0.6599999999999999,
+        -0.9562393635511398
+      ],
+      "other_vehicle": 9,
+      "junction": "J_1_0",
+      "geometry": {
+        "previous": {
+          "movements_9_8": [
+            "J_0_0_to_J_1_0_0->J_1_0_to_J_2_0_0",
+            "J_2_0_to_J_1_0_0->J_1_0_to_J_1_1_0"
+          ],
+          "distance_to_occupied_crossing_m": 4.196821030288974,
+          "stop_distance_on_previous_command_m": 4.09365137415217,
+          "stop_distance_on_fixed_command_m": 3.8089345672915638,
+          "arrival_constraints": [],
+          "speed_after_one_control_tick_mps": 4.3645566868421435
+        },
+        "fixed": {
+          "movements_9_8": [
+            "J_0_0_to_J_1_0_0->J_1_0_to_J_2_0_0",
+            "J_2_0_to_J_1_0_0->J_1_0_to_J_1_1_0"
+          ],
+          "distance_to_occupied_crossing_m": 3.9234964761314908,
+          "stop_distance_on_previous_command_m": 4.09365137415217,
+          "stop_distance_on_fixed_command_m": 3.8089345672915638,
+          "arrival_constraints": [],
+          "speed_after_one_control_tick_mps": 4.343107112300099
+        }
+      }
+    },
+    "episodes": {
+      "previous": {
+        "completed": 115,
+        "total": 121,
+        "distinct_contact_pairs": 21,
+        "all_trip_mean_delay_s": 28.561552,
+        "unfinished_ids": [
+          74,
+          100,
+          110,
+          111,
+          115,
+          119
+        ],
+        "car_8_finish_s": 57.651227419643256,
+        "car_8_had_contact": false,
+        "car_9_finish_s": 44.76443511366911
+      },
+      "fixed": {
+        "completed": 105,
+        "total": 121,
+        "distinct_contact_pairs": 7,
+        "all_trip_mean_delay_s": 54.064412,
+        "unfinished_ids": [
+          13,
+          38,
+          53,
+          65,
+          73,
+          74,
+          87,
+          98,
+          100,
+          105,
+          108,
+          110,
+          111,
+          114,
+          115,
+          119
+        ],
+        "car_8_finish_s": 52.790985105953276,
+        "car_8_had_contact": false,
+        "car_9_finish_s": 44.76443511366911
+      },
+      "restore": {
+        "completed": 109,
+        "total": 121,
+        "distinct_contact_pairs": 7,
+        "all_trip_mean_delay_s": 43.088044,
+        "unfinished_ids": [
+          82,
+          88,
+          98,
+          100,
+          103,
+          104,
+          106,
+          110,
+          111,
+          114,
+          116,
+          119
+        ],
+        "car_8_finish_s": 57.65122552060636,
+        "car_8_had_contact": false,
+        "car_9_finish_s": 44.76443511366911,
+        "contact_pairs_shared_with_fixed": 1,
+        "contact_pair_ids": [
+          [
+            13,
+            62
+          ],
+          [
+            13,
+            73
+          ],
+          [
+            34,
+            36
+          ],
+          [
+            36,
+            40
+          ],
+          [
+            49,
+            61
+          ],
+          [
+            88,
+            104
+          ],
+          [
+            114,
+            119
+          ]
+        ],
+        "car_1_and_15_contact": false
+      },
+      "restore_forecast": {
+        "completed": 121,
+        "total": 121,
+        "distinct_contact_pairs": 5,
+        "all_trip_mean_delay_s": 13.776566,
+        "unfinished_ids": [],
+        "car_8_finish_s": 57.65796403131296,
+        "car_8_had_contact": false,
+        "car_9_finish_s": 44.76443511366911,
+        "contact_pairs_shared_with_fixed": 1,
+        "contact_pair_ids": [
+          [
+            13,
+            62
+          ],
+          [
+            34,
+            36
+          ],
+          [
+            36,
+            40
+          ],
+          [
+            49,
+            61
+          ],
+          [
+            88,
+            104
+          ]
+        ],
+        "car_1_and_15_contact": false
+      }
+    },
+    "berlin_forecast_trigger_on_fixed_trajectory": {
+      "scanned_through_s": 42.7,
+      "first_match": {
+        "t": 25.5,
+        "fixed": {
+          "junction": "J_1_1",
+          "claimant": "veh_00015",
+          "yielder": "veh_00001",
+          "claimant_entry_exit_m": [
+            12.599380191661565,
+            20.193688234058726
+          ],
+          "yielder_entry_exit_m": [
+            25.417057051397173,
+            33.011365093794325
+          ],
+          "claimant_window": [
+            1.7329738848550422,
+            3.0000000000000013
+          ],
+          "yielder_window": [
+            2.968189775801828,
+            3.0000000000000013
+          ],
+          "claimant_nominal_3s_m": 17.304993082550286,
+          "yielder_nominal_3s_m": 25.66429975159133
+        },
+        "previous": {
+          "junction": "J_1_1",
+          "claimant": "veh_00015",
+          "yielder": "veh_00001",
+          "claimant_entry_exit_m": [
+            12.706652731734126,
+            19.90860778509877
+          ],
+          "yielder_entry_exit_m": [
+            25.70213750035713,
+            32.90409255372177
+          ],
+          "claimant_window": [
+            1.7538603895211549,
+            3.0000000000000013
+          ],
+          "yielder_window": null,
+          "claimant_nominal_3s_m": 17.304993082550286,
+          "yielder_nominal_3s_m": 25.66429975159133
+        },
+        "fixed_selections": [
+          {
+            "result": -0.22,
+            "arrivals": [],
+            "occupied": null
+          },
+          {
+            "result": -0.6227174386381762,
+            "arrivals": [
+              [
+                25.417057051397173,
+                3.0000000000000013
+              ]
+            ],
+            "occupied": null
+          }
+        ],
+        "previous_selections": [
+          {
+            "result": -0.22,
+            "arrivals": [],
+            "occupied": null
+          }
+        ]
+      }
+    },
+    "first_contact_original_arms": {
+      "pair": [
+        "veh_00036",
+        "veh_00040"
+      ],
+      "first_t_s": 42.72,
+      "junction": "J_0_0",
+      "category": "in_junction_merging"
+    },
+    "frozen_state_at_90_s": {
+      "53": {
+        "v": 0.0,
+        "cmd": 0.0,
+        "leader": 82,
+        "gap": 12.1649,
+        "loc": "J_1_0_to_J_0_0_0->J_0_0_to_J_0_1_0",
+        "entry": null,
+        "limits": [],
+        "unrestricted_cmd": null,
+        "occupants": []
+      },
+      "105": {
+        "v": 0.0,
+        "cmd": 0.0,
+        "leader": 81,
+        "gap": 105.4683,
+        "loc": "W_0_to_J_0_0_0->J_0_0_to_J_1_0_0",
+        "entry": 0.00213,
+        "limits": [],
+        "unrestricted_cmd": 2.8,
+        "occupants": [
+          53
+        ]
+      },
+      "13": {
+        "v": 0.0,
+        "cmd": 0.0,
+        "leader": null,
+        "gap": null,
+        "loc": "J_0_1_to_J_0_0_0->J_0_0_to_S_0_0",
+        "entry": 0.00261,
+        "limits": [],
+        "unrestricted_cmd": 2.8,
+        "occupants": [
+          53
+        ]
+      }
+    },
+    "same_state_rescore_90_s": {
+      "13": {
+        "v": 0.0,
+        "command": 0.0,
+        "actor": 2.797360420227051,
+        "occupied_m": 0.0026138348452864335,
+        "arrival": [],
+        "without_parent": {},
+        "without_crossings": 2.8
+      },
+      "53": {
+        "v": 0.0,
+        "command": 0.0,
+        "actor": 0.04310491159558296,
+        "occupied_m": null,
+        "arrival": [],
+        "without_parent": {
+          "veh_00104": 0.0,
+          "veh_00071": 0.0,
+          "veh_00082": 0.0,
+          "veh_00114": 0.0,
+          "veh_00088": 0.0,
+          "veh_00084": 0.0,
+          "veh_00043": 0.0,
+          "veh_00013": 0.04310491159558296,
+          "veh_00105": 0.0
+        },
+        "without_crossings": 0.0
+      },
+      "105": {
+        "v": 0.0,
+        "command": 0.0,
+        "actor": 2.797177505493164,
+        "occupied_m": 0.0021314584800373737,
+        "arrival": [],
+        "without_parent": {},
+        "without_crossings": 2.8
+      }
+    }
+  }
+}

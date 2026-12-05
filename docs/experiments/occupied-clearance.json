@@ -1,0 +1,749 @@
+{
+  "candidate_commits": {
+    "boundary": "70d8f5ff2a549a5910d1faffae639d5d16bd49b4",
+    "v1": "c00abd6a702dca7ba668b0069c84b85427a014f1",
+    "v2": "3afb29074c4302d3abe402158a488c0952cfa768",
+    "v3": "2c81c103b3e7300f09175f515e62c483edcd12b3"
+  },
+  "selected_candidate": "v3",
+  "controller": "neural_dbn_meu_occupied_clearance",
+  "reference_controller": "neural_dbn_meu_crossing_boundary",
+  "checkpoint_sha256": {
+    "dbn_updater_v22.pt": "15e85acb0f341badd8b04ab4a15f5fb2121808bb1418b1f0b84132391f275257",
+    "dbn_updater_v22_meta.json": "a25f3fa5cdbae6ed5b3b1ec0ab0216143b9e46b6191738084e6e6fa9b88ceb79",
+    "weaving_policy_v22.pt": "f420d1329a5a01a4074ab6fd48a3f1128839418982c3f9eec5d044cfe6ad3ceb",
+    "weaving_policy_v22_meta.json": "b78fe3d9f20e0923de3fc6bad1ed1c42a2cd205cd97018abd2c7c219af59fad8"
+  },
+  "protocol": {
+    "horizon_s": 420,
+    "control_timestep_s": 0.1,
+    "physics_timestep_s": 0.02,
+    "traffic": "40 m grid with the standard grid demand recipe, 90 s releases at 1.20 vehicles per second.",
+    "metrics": "All released trips, with lower bounds at the cutoff for unfinished trips. Pooled delay weights each trip once. Contacts count distinct vehicle pairs per episode.",
+    "berlin_manifest_sha256": "0741a206795205af6de2c273aa1e25b2671b69884e478e8bb6e0321ee62f4783",
+    "berlin_data_sha256": {
+      "net.net.xml.gz": "493cd39b79dceb620b9c33fa4a4f252957b8b223b4d18adf9698a29692298634",
+      "edge_data_cars.xml": "95d01735807aa96a9983da44be3807fa15d80d4a5a5596d5b6e18735c14a6ae9",
+      "turn_ratio.xml": "384923ec3bee9e0c6706234de625b9e0e1c4e84c364caca813a30f14bf25ddff",
+      "samplertrips.rou.xml": "f041c7ef941cfc7f1b6e4d9be80fedcb04fc15e7abd1ced2b6d88685aaaeb700",
+      "scenario.sumocfg": "fbabf24d71dc032c74d4205aa6627733163d2ca71de5c6647a027e876050be0f"
+    },
+    "screen": [
+      5020,
+      5024,
+      5029
+    ],
+    "confirmation": [
+      5022,
+      5023,
+      5027
+    ]
+  },
+  "targets": {
+    "Berlin W2": {
+      "boundary": {
+        "trips": 101,
+        "completed": 67,
+        "mean_delay_all_s": 87.650762,
+        "p95_delay_all_s": 337.530961,
+        "contact_pairs": 80,
+        "cohort_sha256": "e8bdef9324080ecf822162af89b3b2fb23479efb62a1d2a19b67c2ee7812b2b0",
+        "new_contact_pairs_vs_boundary": [],
+        "removed_contact_pair_count_vs_boundary": 0,
+        "identical_pairs_and_first_contact_times_to_boundary": true,
+        "new_unfinished_ids_vs_boundary": [],
+        "newly_completed_count_vs_boundary": 0,
+        "trips_with_exactly_same_delay_as_boundary": 101,
+        "contact_19_23": false,
+        "pair_minimum_body_separation_m_50hz": 0.06940146466396922,
+        "pair_transitions_s": {
+          "berlin_doerpfeldstr_w2_0019": [
+            [
+              "before",
+              33.36
+            ]
+          ],
+          "berlin_doerpfeldstr_w2_0023": [
+            [
+              "before",
+              40.22
+            ],
+            [
+              "inside",
+              68.8
+            ]
+          ]
+        },
+        "finish_times_s_19_23": {}
+      },
+      "v1": {
+        "trips": 101,
+        "completed": 101,
+        "mean_delay_all_s": 7.206833,
+        "p95_delay_all_s": 13.979373,
+        "contact_pairs": 4,
+        "cohort_sha256": "e8bdef9324080ecf822162af89b3b2fb23479efb62a1d2a19b67c2ee7812b2b0",
+        "new_contact_pairs_vs_boundary": [],
+        "removed_contact_pair_count_vs_boundary": 76,
+        "identical_pairs_and_first_contact_times_to_boundary": false,
+        "new_unfinished_ids_vs_boundary": [],
+        "newly_completed_count_vs_boundary": 34,
+        "trips_with_exactly_same_delay_as_boundary": 12,
+        "contact_19_23": false,
+        "pair_minimum_body_separation_m_50hz": 0.01661664921324831,
+        "pair_transitions_s": {
+          "berlin_doerpfeldstr_w2_0019": [
+            [
+              "before",
+              33.36
+            ],
+            [
+              "inside",
+              73.56
+            ],
+            [
+              "after",
+              76.4
+            ]
+          ],
+          "berlin_doerpfeldstr_w2_0023": [
+            [
+              "before",
+              40.22
+            ],
+            [
+              "inside",
+              68.8
+            ],
+            [
+              "after",
+              73.46
+            ]
+          ]
+        },
+        "finish_times_s_19_23": {
+          "berlin_doerpfeldstr_w2_0019": 80.62169649331543,
+          "berlin_doerpfeldstr_w2_0023": 250.8093997460387
+        }
+      },
+      "v2": {
+        "trips": 101,
+        "completed": 101,
+        "mean_delay_all_s": 7.207483,
+        "p95_delay_all_s": 13.979371,
+        "contact_pairs": 4,
+        "cohort_sha256": "e8bdef9324080ecf822162af89b3b2fb23479efb62a1d2a19b67c2ee7812b2b0",
+        "new_contact_pairs_vs_boundary": [],
+        "removed_contact_pair_count_vs_boundary": 76,
+        "identical_pairs_and_first_contact_times_to_boundary": false,
+        "new_unfinished_ids_vs_boundary": [],
+        "newly_completed_count_vs_boundary": 34,
+        "trips_with_exactly_same_delay_as_boundary": 12,
+        "contact_19_23": false,
+        "pair_minimum_body_separation_m_50hz": 0.01661664921324831,
+        "pair_transitions_s": {
+          "berlin_doerpfeldstr_w2_0019": [
+            [
+              "before",
+              33.36
+            ],
+            [
+              "inside",
+              73.58
+            ],
+            [
+              "after",
+              76.4
+            ]
+          ],
+          "berlin_doerpfeldstr_w2_0023": [
+            [
+              "before",
+              40.22
+            ],
+            [
+              "inside",
+              68.8
+            ],
+            [
+              "after",
+              73.46
+            ]
+          ]
+        },
+        "finish_times_s_19_23": {
+          "berlin_doerpfeldstr_w2_0019": 80.62171171535127,
+          "berlin_doerpfeldstr_w2_0023": 250.8094060482531
+        }
+      },
+      "v3": {
+        "trips": 101,
+        "completed": 101,
+        "mean_delay_all_s": 7.207483,
+        "p95_delay_all_s": 13.979371,
+        "contact_pairs": 4,
+        "cohort_sha256": "e8bdef9324080ecf822162af89b3b2fb23479efb62a1d2a19b67c2ee7812b2b0",
+        "new_contact_pairs_vs_boundary": [],
+        "removed_contact_pair_count_vs_boundary": 76,
+        "identical_pairs_and_first_contact_times_to_boundary": false,
+        "new_unfinished_ids_vs_boundary": [],
+        "newly_completed_count_vs_boundary": 34,
+        "trips_with_exactly_same_delay_as_boundary": 12,
+        "contact_19_23": false,
+        "pair_minimum_body_separation_m_50hz": 0.01661664921324831,
+        "pair_transitions_s": {
+          "berlin_doerpfeldstr_w2_0019": [
+            [
+              "before",
+              33.36
+            ],
+            [
+              "inside",
+              73.58
+            ],
+            [
+              "after",
+              76.4
+            ]
+          ],
+          "berlin_doerpfeldstr_w2_0023": [
+            [
+              "before",
+              40.22
+            ],
+            [
+              "inside",
+              68.8
+            ],
+            [
+              "after",
+              73.46
+            ]
+          ]
+        },
+        "finish_times_s_19_23": {
+          "berlin_doerpfeldstr_w2_0019": 80.62171171535127,
+          "berlin_doerpfeldstr_w2_0023": 250.8094060482531
+        }
+      }
+    },
+    "5011": {
+      "boundary": {
+        "trips": 121,
+        "completed": 105,
+        "mean_delay_all_s": 54.064412,
+        "p95_delay_all_s": 337.136234,
+        "contact_pairs": 7,
+        "cohort_sha256": "c9419322a58c9782b9acbace38bfad17ea96eb7d3dd6c2e60eff185c6c2c7722",
+        "new_contact_pairs_vs_boundary": [],
+        "removed_contact_pair_count_vs_boundary": 0,
+        "identical_pairs_and_first_contact_times_to_boundary": true,
+        "new_unfinished_ids_vs_boundary": [],
+        "newly_completed_count_vs_boundary": 0,
+        "trips_with_exactly_same_delay_as_boundary": 121
+      },
+      "v1": {
+        "trips": 121,
+        "completed": 121,
+        "mean_delay_all_s": 12.689226,
+        "p95_delay_all_s": 34.652812,
+        "contact_pairs": 7,
+        "cohort_sha256": "c9419322a58c9782b9acbace38bfad17ea96eb7d3dd6c2e60eff185c6c2c7722",
+        "new_contact_pairs_vs_boundary": [],
+        "removed_contact_pair_count_vs_boundary": 0,
+        "identical_pairs_and_first_contact_times_to_boundary": false,
+        "new_unfinished_ids_vs_boundary": [],
+        "newly_completed_count_vs_boundary": 16,
+        "trips_with_exactly_same_delay_as_boundary": 60
+      },
+      "v2": {
+        "trips": 121,
+        "completed": 121,
+        "mean_delay_all_s": 12.470403,
+        "p95_delay_all_s": 32.082897,
+        "contact_pairs": 7,
+        "cohort_sha256": "c9419322a58c9782b9acbace38bfad17ea96eb7d3dd6c2e60eff185c6c2c7722",
+        "new_contact_pairs_vs_boundary": [],
+        "removed_contact_pair_count_vs_boundary": 0,
+        "identical_pairs_and_first_contact_times_to_boundary": false,
+        "new_unfinished_ids_vs_boundary": [],
+        "newly_completed_count_vs_boundary": 16,
+        "trips_with_exactly_same_delay_as_boundary": 60
+      },
+      "v3": {
+        "trips": 121,
+        "completed": 121,
+        "mean_delay_all_s": 12.470403,
+        "p95_delay_all_s": 32.082897,
+        "contact_pairs": 7,
+        "cohort_sha256": "c9419322a58c9782b9acbace38bfad17ea96eb7d3dd6c2e60eff185c6c2c7722",
+        "new_contact_pairs_vs_boundary": [],
+        "removed_contact_pair_count_vs_boundary": 0,
+        "identical_pairs_and_first_contact_times_to_boundary": false,
+        "new_unfinished_ids_vs_boundary": [],
+        "newly_completed_count_vs_boundary": 16,
+        "trips_with_exactly_same_delay_as_boundary": 60
+      }
+    }
+  },
+  "screening": {
+    "cases": {
+      "5020": {
+        "boundary": {
+          "trips": 104,
+          "completed": 104,
+          "mean_delay_all_s": 5.557002,
+          "p95_delay_all_s": 14.260954,
+          "contact_pairs": 0,
+          "cohort_sha256": "9479243d730e5d03c73b109f6f4e22034f98e48e4d63e81b65b08c3353440fa4",
+          "new_contact_pairs_vs_boundary": [],
+          "removed_contact_pair_count_vs_boundary": 0,
+          "identical_pairs_and_first_contact_times_to_boundary": true,
+          "new_unfinished_ids_vs_boundary": [],
+          "newly_completed_count_vs_boundary": 0,
+          "trips_with_exactly_same_delay_as_boundary": 104
+        },
+        "v1": {
+          "trips": 104,
+          "completed": 104,
+          "mean_delay_all_s": 5.557002,
+          "p95_delay_all_s": 14.260954,
+          "contact_pairs": 0,
+          "cohort_sha256": "9479243d730e5d03c73b109f6f4e22034f98e48e4d63e81b65b08c3353440fa4",
+          "new_contact_pairs_vs_boundary": [],
+          "removed_contact_pair_count_vs_boundary": 0,
+          "identical_pairs_and_first_contact_times_to_boundary": true,
+          "new_unfinished_ids_vs_boundary": [],
+          "newly_completed_count_vs_boundary": 0,
+          "trips_with_exactly_same_delay_as_boundary": 104
+        },
+        "v2": {
+          "trips": 104,
+          "completed": 104,
+          "mean_delay_all_s": 5.557002,
+          "p95_delay_all_s": 14.260954,
+          "contact_pairs": 0,
+          "cohort_sha256": "9479243d730e5d03c73b109f6f4e22034f98e48e4d63e81b65b08c3353440fa4",
+          "new_contact_pairs_vs_boundary": [],
+          "removed_contact_pair_count_vs_boundary": 0,
+          "identical_pairs_and_first_contact_times_to_boundary": true,
+          "new_unfinished_ids_vs_boundary": [],
+          "newly_completed_count_vs_boundary": 0,
+          "trips_with_exactly_same_delay_as_boundary": 104
+        },
+        "v3": {
+          "trips": 104,
+          "completed": 104,
+          "mean_delay_all_s": 5.557002,
+          "p95_delay_all_s": 14.260954,
+          "contact_pairs": 0,
+          "cohort_sha256": "9479243d730e5d03c73b109f6f4e22034f98e48e4d63e81b65b08c3353440fa4",
+          "new_contact_pairs_vs_boundary": [],
+          "removed_contact_pair_count_vs_boundary": 0,
+          "identical_pairs_and_first_contact_times_to_boundary": true,
+          "new_unfinished_ids_vs_boundary": [],
+          "newly_completed_count_vs_boundary": 0,
+          "trips_with_exactly_same_delay_as_boundary": 104
+        }
+      },
+      "5024": {
+        "boundary": {
+          "trips": 113,
+          "completed": 88,
+          "mean_delay_all_s": 80.465483,
+          "p95_delay_all_s": 363.619586,
+          "contact_pairs": 3,
+          "cohort_sha256": "ac3a5117218469b15fb9e11c4bea9e6917069497be2bac5e0bebedd1ff76ddca",
+          "new_contact_pairs_vs_boundary": [],
+          "removed_contact_pair_count_vs_boundary": 0,
+          "identical_pairs_and_first_contact_times_to_boundary": true,
+          "new_unfinished_ids_vs_boundary": [],
+          "newly_completed_count_vs_boundary": 0,
+          "trips_with_exactly_same_delay_as_boundary": 113
+        },
+        "v1": {
+          "trips": 113,
+          "completed": 88,
+          "mean_delay_all_s": 80.46566,
+          "p95_delay_all_s": 363.619586,
+          "contact_pairs": 3,
+          "cohort_sha256": "ac3a5117218469b15fb9e11c4bea9e6917069497be2bac5e0bebedd1ff76ddca",
+          "new_contact_pairs_vs_boundary": [],
+          "removed_contact_pair_count_vs_boundary": 0,
+          "identical_pairs_and_first_contact_times_to_boundary": false,
+          "new_unfinished_ids_vs_boundary": [],
+          "newly_completed_count_vs_boundary": 0,
+          "trips_with_exactly_same_delay_as_boundary": 87
+        },
+        "v2": {
+          "trips": 113,
+          "completed": 88,
+          "mean_delay_all_s": 80.46566,
+          "p95_delay_all_s": 363.619586,
+          "contact_pairs": 3,
+          "cohort_sha256": "ac3a5117218469b15fb9e11c4bea9e6917069497be2bac5e0bebedd1ff76ddca",
+          "new_contact_pairs_vs_boundary": [],
+          "removed_contact_pair_count_vs_boundary": 0,
+          "identical_pairs_and_first_contact_times_to_boundary": false,
+          "new_unfinished_ids_vs_boundary": [],
+          "newly_completed_count_vs_boundary": 0,
+          "trips_with_exactly_same_delay_as_boundary": 87
+        },
+        "v3": {
+          "trips": 113,
+          "completed": 113,
+          "mean_delay_all_s": 8.641369,
+          "p95_delay_all_s": 24.544016,
+          "contact_pairs": 3,
+          "cohort_sha256": "ac3a5117218469b15fb9e11c4bea9e6917069497be2bac5e0bebedd1ff76ddca",
+          "new_contact_pairs_vs_boundary": [
+            {
+              "pair": [
+                "veh_00066",
+                "veh_00073"
+              ],
+              "first_t_s": 97.28,
+              "category": "in_junction_crossing",
+              "junction": "J_1_1"
+            },
+            {
+              "pair": [
+                "veh_00076",
+                "veh_00086"
+              ],
+              "first_t_s": 104.22,
+              "category": "in_junction_merging",
+              "junction": "J_1_1"
+            },
+            {
+              "pair": [
+                "veh_00066",
+                "veh_00107"
+              ],
+              "first_t_s": 111.9,
+              "category": "in_junction_merging",
+              "junction": "J_0_1"
+            }
+          ],
+          "removed_contact_pair_count_vs_boundary": 3,
+          "identical_pairs_and_first_contact_times_to_boundary": false,
+          "new_unfinished_ids_vs_boundary": [],
+          "newly_completed_count_vs_boundary": 25,
+          "trips_with_exactly_same_delay_as_boundary": 37
+        }
+      },
+      "5029": {
+        "boundary": {
+          "trips": 117,
+          "completed": 117,
+          "mean_delay_all_s": 5.700355,
+          "p95_delay_all_s": 14.892268,
+          "contact_pairs": 0,
+          "cohort_sha256": "39b12ebf02314c03ccd5eb46a05dcabeb98f97996b14405ace217b26a7253d0a",
+          "new_contact_pairs_vs_boundary": [],
+          "removed_contact_pair_count_vs_boundary": 0,
+          "identical_pairs_and_first_contact_times_to_boundary": true,
+          "new_unfinished_ids_vs_boundary": [],
+          "newly_completed_count_vs_boundary": 0,
+          "trips_with_exactly_same_delay_as_boundary": 117
+        },
+        "v1": {
+          "trips": 117,
+          "completed": 117,
+          "mean_delay_all_s": 5.700355,
+          "p95_delay_all_s": 14.892268,
+          "contact_pairs": 0,
+          "cohort_sha256": "39b12ebf02314c03ccd5eb46a05dcabeb98f97996b14405ace217b26a7253d0a",
+          "new_contact_pairs_vs_boundary": [],
+          "removed_contact_pair_count_vs_boundary": 0,
+          "identical_pairs_and_first_contact_times_to_boundary": true,
+          "new_unfinished_ids_vs_boundary": [],
+          "newly_completed_count_vs_boundary": 0,
+          "trips_with_exactly_same_delay_as_boundary": 117
+        },
+        "v2": {
+          "trips": 117,
+          "completed": 117,
+          "mean_delay_all_s": 5.700355,
+          "p95_delay_all_s": 14.892268,
+          "contact_pairs": 0,
+          "cohort_sha256": "39b12ebf02314c03ccd5eb46a05dcabeb98f97996b14405ace217b26a7253d0a",
+          "new_contact_pairs_vs_boundary": [],
+          "removed_contact_pair_count_vs_boundary": 0,
+          "identical_pairs_and_first_contact_times_to_boundary": true,
+          "new_unfinished_ids_vs_boundary": [],
+          "newly_completed_count_vs_boundary": 0,
+          "trips_with_exactly_same_delay_as_boundary": 117
+        },
+        "v3": {
+          "trips": 117,
+          "completed": 117,
+          "mean_delay_all_s": 5.700355,
+          "p95_delay_all_s": 14.892268,
+          "contact_pairs": 0,
+          "cohort_sha256": "39b12ebf02314c03ccd5eb46a05dcabeb98f97996b14405ace217b26a7253d0a",
+          "new_contact_pairs_vs_boundary": [],
+          "removed_contact_pair_count_vs_boundary": 0,
+          "identical_pairs_and_first_contact_times_to_boundary": true,
+          "new_unfinished_ids_vs_boundary": [],
+          "newly_completed_count_vs_boundary": 0,
+          "trips_with_exactly_same_delay_as_boundary": 117
+        }
+      }
+    },
+    "pooled": {
+      "boundary": {
+        "trips": 334,
+        "completed": 309,
+        "mean_delay_all_s": 30.950506872304555,
+        "p95_delay_all_s": 336.57954299477115,
+        "contact_pairs": 3,
+        "new_contact_pairs_vs_boundary": 0,
+        "removed_contact_pairs_vs_boundary": 0
+      },
+      "v1": {
+        "trips": 334,
+        "completed": 309,
+        "mean_delay_all_s": 30.950566983553635,
+        "p95_delay_all_s": 336.5818172190856,
+        "contact_pairs": 3,
+        "new_contact_pairs_vs_boundary": 0,
+        "removed_contact_pairs_vs_boundary": 0
+      },
+      "v2": {
+        "trips": 334,
+        "completed": 309,
+        "mean_delay_all_s": 30.950566983553635,
+        "p95_delay_all_s": 336.5818172190856,
+        "contact_pairs": 3,
+        "new_contact_pairs_vs_boundary": 0,
+        "removed_contact_pairs_vs_boundary": 0
+      },
+      "v3": {
+        "trips": 334,
+        "completed": 334,
+        "mean_delay_all_s": 6.650731797595951,
+        "p95_delay_all_s": 18.90513986129487,
+        "contact_pairs": 3,
+        "new_contact_pairs_vs_boundary": 3,
+        "removed_contact_pairs_vs_boundary": 3
+      }
+    }
+  },
+  "confirmation": {
+    "cases": {
+      "5022": {
+        "boundary": {
+          "trips": 102,
+          "completed": 102,
+          "mean_delay_all_s": 4.547761,
+          "p95_delay_all_s": 14.893636,
+          "contact_pairs": 1,
+          "cohort_sha256": "c2a7bba788332177d345a3c6781050dfd220ba3342add3277fdb1c07de5216d7",
+          "new_contact_pairs_vs_boundary": [],
+          "removed_contact_pair_count_vs_boundary": 0,
+          "identical_pairs_and_first_contact_times_to_boundary": true,
+          "new_unfinished_ids_vs_boundary": [],
+          "newly_completed_count_vs_boundary": 0,
+          "trips_with_exactly_same_delay_as_boundary": 102
+        },
+        "v3": {
+          "trips": 102,
+          "completed": 102,
+          "mean_delay_all_s": 4.547761,
+          "p95_delay_all_s": 14.893636,
+          "contact_pairs": 1,
+          "cohort_sha256": "c2a7bba788332177d345a3c6781050dfd220ba3342add3277fdb1c07de5216d7",
+          "new_contact_pairs_vs_boundary": [],
+          "removed_contact_pair_count_vs_boundary": 0,
+          "identical_pairs_and_first_contact_times_to_boundary": true,
+          "new_unfinished_ids_vs_boundary": [],
+          "newly_completed_count_vs_boundary": 0,
+          "trips_with_exactly_same_delay_as_boundary": 102
+        }
+      },
+      "5023": {
+        "boundary": {
+          "trips": 106,
+          "completed": 106,
+          "mean_delay_all_s": 4.415759,
+          "p95_delay_all_s": 9.874155,
+          "contact_pairs": 0,
+          "cohort_sha256": "42a74eeabe942df0ac8ebbc756f45b68f5ea8178ea357f3d5c777a45106bd212",
+          "new_contact_pairs_vs_boundary": [],
+          "removed_contact_pair_count_vs_boundary": 0,
+          "identical_pairs_and_first_contact_times_to_boundary": true,
+          "new_unfinished_ids_vs_boundary": [],
+          "newly_completed_count_vs_boundary": 0,
+          "trips_with_exactly_same_delay_as_boundary": 106
+        },
+        "v3": {
+          "trips": 106,
+          "completed": 106,
+          "mean_delay_all_s": 4.415759,
+          "p95_delay_all_s": 9.874155,
+          "contact_pairs": 0,
+          "cohort_sha256": "42a74eeabe942df0ac8ebbc756f45b68f5ea8178ea357f3d5c777a45106bd212",
+          "new_contact_pairs_vs_boundary": [],
+          "removed_contact_pair_count_vs_boundary": 0,
+          "identical_pairs_and_first_contact_times_to_boundary": true,
+          "new_unfinished_ids_vs_boundary": [],
+          "newly_completed_count_vs_boundary": 0,
+          "trips_with_exactly_same_delay_as_boundary": 106
+        }
+      },
+      "5027": {
+        "boundary": {
+          "trips": 115,
+          "completed": 115,
+          "mean_delay_all_s": 4.784844,
+          "p95_delay_all_s": 13.782749,
+          "contact_pairs": 1,
+          "cohort_sha256": "67f35768892addbcf1e7e9269a1c06f65f0f7870c851aa525a2b5d90e7cb4ddf",
+          "new_contact_pairs_vs_boundary": [],
+          "removed_contact_pair_count_vs_boundary": 0,
+          "identical_pairs_and_first_contact_times_to_boundary": true,
+          "new_unfinished_ids_vs_boundary": [],
+          "newly_completed_count_vs_boundary": 0,
+          "trips_with_exactly_same_delay_as_boundary": 115
+        },
+        "v3": {
+          "trips": 115,
+          "completed": 115,
+          "mean_delay_all_s": 4.784844,
+          "p95_delay_all_s": 13.782749,
+          "contact_pairs": 1,
+          "cohort_sha256": "67f35768892addbcf1e7e9269a1c06f65f0f7870c851aa525a2b5d90e7cb4ddf",
+          "new_contact_pairs_vs_boundary": [],
+          "removed_contact_pair_count_vs_boundary": 0,
+          "identical_pairs_and_first_contact_times_to_boundary": true,
+          "new_unfinished_ids_vs_boundary": [],
+          "newly_completed_count_vs_boundary": 0,
+          "trips_with_exactly_same_delay_as_boundary": 115
+        }
+      }
+    },
+    "pooled": {
+      "boundary": {
+        "trips": 323,
+        "completed": 323,
+        "mean_delay_all_s": 4.588851740253609,
+        "p95_delay_all_s": 12.79525118782037,
+        "contact_pairs": 2,
+        "new_contact_pairs_vs_boundary": 0,
+        "removed_contact_pairs_vs_boundary": 0
+      },
+      "v3": {
+        "trips": 323,
+        "completed": 323,
+        "mean_delay_all_s": 4.588851740253609,
+        "p95_delay_all_s": 12.79525118782037,
+        "contact_pairs": 2,
+        "new_contact_pairs_vs_boundary": 0,
+        "removed_contact_pairs_vs_boundary": 0
+      }
+    }
+  },
+  "mixed_feeder_5043": {
+    "target": [
+      "veh_00026",
+      "veh_00051"
+    ],
+    "cohort_sha256": "a6fd1aa64cd9a74dd3c020114dc3826226237362e6d124ff5d04461e485cf939",
+    "specs_sha256": "1a91bfa4ca9266ec5780821bc369188c524a7e75435757537e01b47ed2554704",
+    "schedule_sha256": "cd65eec68289f28c03ee030adc9a1fd2556403251d841b4646adfde4960e3ead",
+    "model_sha256": {
+      "dbn_updater_v22.pt": "15e85acb0f341badd8b04ab4a15f5fb2121808bb1418b1f0b84132391f275257",
+      "dbn_updater_v22_meta.json": "a25f3fa5cdbae6ed5b3b1ec0ab0216143b9e46b6191738084e6e6fa9b88ceb79",
+      "weaving_policy_v22.pt": "f420d1329a5a01a4074ab6fd48a3f1128839418982c3f9eec5d044cfe6ad3ceb",
+      "weaving_policy_v22_meta.json": "b78fe3d9f20e0923de3fc6bad1ed1c42a2cd205cd97018abd2c7c219af59fad8"
+    },
+    "boundary_archive_exact": true,
+    "boundary": {
+      "metrics": {
+        "n_total": 66,
+        "n_completed": 66,
+        "collision_pairs": 0,
+        "mean_delay_all_s": 6.544662,
+        "p95_delay_all_s": 19.280289,
+        "mean_external_wait_s": 12.944334984848485,
+        "teleport_count": 0,
+        "nan_detected": false
+      },
+      "contacts": [],
+      "target_first_contact_s": null,
+      "minimum_target_separation_at_physics_endpoints": {
+        "t_s": 96.06,
+        "signed_hull_distance_m": 3.846133,
+        "speeds_mps": {
+          "veh_00026": 2.32469,
+          "veh_00051": 5.60986
+        }
+      },
+      "sim_time_s": 163.7,
+      "target_delays_s": {
+        "veh_00026": 20.560187877906458,
+        "veh_00051": 12.627149747480374
+      },
+      "target_completions": {
+        "veh_00026": true,
+        "veh_00051": true
+      }
+    },
+    "v3": {
+      "metrics": {
+        "n_total": 66,
+        "n_completed": 66,
+        "collision_pairs": 0,
+        "mean_delay_all_s": 6.544662,
+        "p95_delay_all_s": 19.280289,
+        "mean_external_wait_s": 12.944334984848485,
+        "teleport_count": 0,
+        "nan_detected": false
+      },
+      "contacts": [],
+      "target_first_contact_s": null,
+      "minimum_target_separation_at_physics_endpoints": {
+        "t_s": 96.06,
+        "signed_hull_distance_m": 3.846133,
+        "speeds_mps": {
+          "veh_00026": 2.32469,
+          "veh_00051": 5.60986
+        }
+      },
+      "sim_time_s": 163.7,
+      "target_delays_s": {
+        "veh_00026": 20.560187877906458,
+        "veh_00051": 12.627149747480374
+      },
+      "target_completions": {
+        "veh_00026": true,
+        "veh_00051": true
+      }
+    },
+    "individual_delays_exactly_equal": true,
+    "completion_order_exactly_equal": true
+  },
+  "berlin_19_23_encounter_clearance": {
+    "through_s": 80.0,
+    "min_sampled_separation_and_t": [
+      0.01661664921324831,
+      71.78
+    ],
+    "min_over_interpolated_substeps_65_to_80_s_and_t": [
+      0.016616649212739937,
+      71.80499999999999
+    ],
+    "contact_events": []
+  },
+  "variants": {
+    "v1": "The occupant discounts only reciprocal crossing risk from the stopped yielder at the same junction.",
+    "v2": "Include a braking yielder when one control interval of travel plus stopping distance at the current deceleration fits before the occupied entry.",
+    "v3": "Add a hold for a third car at its still-reachable stopping line when one occupied wait and an already occupied or unavoidable second crossing would close a three-car wait cycle."
+  },
+  "selection": "Chose v3 before inspecting confirmation outcomes. On seed 5024 it restored 25 completions with three colliding pairs under each controller. All three candidate pair IDs were new.",
+  "final_configuration_check": {
+    "commit": "d499f63e0a9eb14089fb845e9879f7ef374fe5d5",
+    "result": "Rejected configurations that disable the yielder stop check. Seed 5011 reproduced all v3 trip delays, completion IDs, contacts and non-runtime episode metrics."
+  }
+}
